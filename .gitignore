@@ -1,0 +1,6 @@
+# logs and temp files
+logs/
+bin/__pycache__/
+
+# deprecated
+smoke/

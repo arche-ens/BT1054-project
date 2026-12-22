@@ -1,0 +1,15 @@
+export PROJ=/home/ubuntu/Public/djy-pd10-proj
+export P="$PROJ"
+export MPNN_HOME=/home/ubuntu/Code/ProteinMPNN
+export TCR_HOME=/home/ubuntu/Code/TcrDesign
+export AF3_HOME=/home/ubuntu/Code/alphafold3
+export AF3_MODEL_DIR="$AF3_HOME/models"
+export AF3_DB_DIR="$AF3_HOME/models"
+export STD_PY=/home/ubuntu/miniconda3/bin/python
+export PYMPL_PY=/home/ubuntu/miniconda3/envs/pymol/bin/python
+export PYROSETTA_PY=/home/ubuntu/miniconda3/envs/pyrosetta/bin/python
+export MPNN_PY=/home/ubuntu/miniconda3/envs/mlfold/bin/python
+export TCR_PY=/home/ubuntu/miniconda3/envs/tcrdesign/bin/python
+export AF3_PY=/home/ubuntu/miniconda3/envs/alphafold3/bin/python
+export STITCHR_BIN=/home/ubuntu/miniconda3/envs/stitchr/bin
+export PATH="$STITCHR_BIN:$PATH"
