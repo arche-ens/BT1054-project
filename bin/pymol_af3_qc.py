@@ -57,14 +57,28 @@ def main():
     ref = json.loads(args.ref_json.read_text()) if args.ref_json.exists() else {}
     alpha = ref.get("D", "")
     beta = ref.get("E", "")
-    a_cdr3 = range(alpha.index("CAEISTSGTYKYIF") + 1,
-                   alpha.index("CAEISTSGTYKYIF") + len("CAEISTSGTYKYIF") + 1) if "CAEISTSGTYKYIF" in alpha else []
-    b_cdr3 = range(beta.index("CASSLGGTGGIYNEQFF") + 1,
-                   beta.index("CASSLGGTGGIYNEQFF") + len("CASSLGGTGGIYNEQFF") + 1) if "CASSLGGTGGIYNEQFF" in beta else []
+    seq_map = {"parent": (alpha, beta)}
+    cdr3_map = {"parent": ("CAEISTSGTYKYIF", "CASSLGGTGGIYNEQFF")}
+    shortlist = Path("tcr/shortlist.tsv")
+    if shortlist.exists():
+        with shortlist.open() as f:
+            for r in csv.DictReader(f, delimiter="\t"):
+                cdr3_map[r["tag"]] = (r["alphaCDR3"], r["betaCDR3"])
+    denovo = Path("tcr/denovo.tsv")
+    if denovo.exists():
+        for line in denovo.read_text().splitlines():
+            if line.strip():
+                tag, a_seq, b_seq = line.split("\t")
+                seq_map[tag] = (a_seq, b_seq)
     args.out.mkdir(parents=True, exist_ok=True)
     rows = []
     for model_path in args.models:
         label = label_from_path(model_path)
+        base_tag = re.sub(r"_(MT|WT)$", "", label.split("_seed")[0])
+        a_seq, b_seq = seq_map.get(base_tag, seq_map["parent"])
+        a_cdr3_str, b_cdr3_str = cdr3_map.get(base_tag, cdr3_map["parent"])
+        a_cdr3 = range(a_seq.index(a_cdr3_str) + 1, a_seq.index(a_cdr3_str) + len(a_cdr3_str) + 1) if a_cdr3_str in a_seq else []
+        b_cdr3 = range(b_seq.index(b_cdr3_str) + 1, b_seq.index(b_cdr3_str) + len(b_cdr3_str) + 1) if b_cdr3_str in b_seq else []
         sub = args.out / label
         sub.mkdir(parents=True, exist_ok=True)
         cmd.reinitialize()

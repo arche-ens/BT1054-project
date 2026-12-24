@@ -1,0 +1,9 @@
+tag	n_models	D_cdr3_plddt_median_median	E_cdr3_plddt_median_median	D_cdr3_contacts_P458_median	E_cdr3_contacts_P458_median	n_CDR3_contacts_P458_median
+denovo1_MT	5	63.200	63.920	0.000	0.000	0.000
+denovo1_WT	5	60.970	67.020	0.000	0.000	0.000
+denovo2_MT	5	34.130	44.490	0.000	0.000	0.000
+denovo2_WT	5	34.870	45.105	0.000	0.000	0.000
+denovo3_MT	5	27.400	36.525	0.000	0.000	0.000
+denovo3_WT	5	27.760	33.120	0.000	0.000	0.000
+parent_MT	5	35.690	32.560	0.000	0.000	0.000
+parent_WT	5	34.945	32.240	0.000	0.000	0.000
