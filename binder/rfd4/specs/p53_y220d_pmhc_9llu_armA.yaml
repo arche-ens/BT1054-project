@@ -1,0 +1,18 @@
+p53_y220d_pmhc_9llu_armA:
+  input: /home/ubuntu/Public/djy-pd10-proj/raw/9LLU.cif
+  contig: "A2-276, /0, B1-100, /0, C1-9, /0, 55-90"
+  conditions:
+    C_CRDGRP:
+      1:
+        - select: "sel('A/*/*/[N,CA,C,O]') and not has_nan_coord()"
+        - select: "sel('B/*/*/[N,CA,C,O]') and not has_nan_coord()"
+        - select: "sel('C/*/*/[N,CA,C,O]') and not has_nan_coord()"
+    C_SEQ:
+      true:
+        - select: "sel('A')"
+        - select: "sel('B')"
+        - select: "sel('C')"
+    C_HOT:
+      true:
+        - select: "sel('C/*/4/[CG,OD1,OD2]')"
+        - select: "sel('C/*/5/[CD,OE1,OE2]')"
