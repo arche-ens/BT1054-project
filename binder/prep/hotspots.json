@@ -1,0 +1,32 @@
+{
+  "C:4 ASP": {
+    "chain": "C",
+    "resnum": 4,
+    "resname": "ASP",
+    "atoms": [
+      "CG",
+      "OD1",
+      "OD2"
+    ]
+  },
+  "C:5 GLU": {
+    "chain": "C",
+    "resnum": 5,
+    "resname": "GLU",
+    "atoms": [
+      "CD",
+      "OE1",
+      "OE2"
+    ]
+  },
+  "C:8 GLU": {
+    "chain": "C",
+    "resnum": 8,
+    "resname": "GLU",
+    "atoms": [
+      "CD",
+      "OE1",
+      "OE2"
+    ]
+  }
+}
