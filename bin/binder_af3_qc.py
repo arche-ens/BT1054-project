@@ -404,7 +404,7 @@ def main(argv=None):
         cid, state, confirm = parse_tag(tag_dir.name)
         if cid is None or confirm != want_confirm:
             continue
-        for model_dir in sorted([p for p in tag_dir.iterdir() if p.is_dir()]):
+        for model_dir in sorted([p for p in tag_dir.rglob("seed-*_sample-*") if p.is_dir()]):
             m = re.match(r"seed-(\d+)_sample-(\d+)$", model_dir.name)
             if not m:
                 continue

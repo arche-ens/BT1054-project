@@ -41,7 +41,9 @@ def find_model(af3_out, cid, state):
         if not tdir.exists():
             continue
         best = None
-        for mdir in sorted(tdir.glob("seed-*_sample-*")):
+        for mdir in sorted(tdir.rglob("seed-*_sample-*")):
+            if not mdir.is_dir():
+                continue
             mfiles = sorted(mdir.glob("*_model.cif"))
             if not mfiles:
                 continue
