@@ -49,7 +49,7 @@ def keyed(rows, key="candidate_id"):
 
 
 def evaluate_candidate(rfd4, mt, wt, aa, contrast, cofold, rosetta,
-                       contact_min_frac=2.0 / 3.0):
+                       contact_min_frac=2.0 / 3.0, rescue=False):
     mt = mt or {}
     wt = wt or {}
     aa = aa or {}
@@ -58,6 +58,7 @@ def evaluate_candidate(rfd4, mt, wt, aa, contrast, cofold, rosetta,
     rosetta = rosetta or {}
     rfd4 = rfd4 or {}
     reasons = []
+    extra_missing = []
     # Hard structural / developability gates
     if not truthy(rfd4.get("target_preserved")):
         reasons.append("target not preserved")
@@ -101,8 +102,13 @@ def evaluate_candidate(rfd4, mt, wt, aa, contrast, cofold, rosetta,
         mt_ok = False; reasons.append("MT binder pLDDT<80 or missing")
     if mt_iptm is None or mt_iptm < 0.80:
         mt_ok = False; reasons.append("MT ipTM<0.80 or missing")
-    if mt_ipae is None or mt_ipae > 1.5:
-        mt_ok = False; reasons.append("MT min_ipae>1.5 or missing")
+    if mt_ipae is None:
+        mt_ok = False; reasons.append("MT min_ipae missing")
+    elif mt_ipae > 1.5:
+        if rescue:
+            extra_missing.append("AF3 min_ipae>1.5 (template-rescue PAE scale)")
+        else:
+            mt_ok = False; reasons.append("MT min_ipae>1.5 or missing")
     if mt_rmsd is None or mt_rmsd > 2.5:
         mt_ok = False; reasons.append("MT binder_rmsd>2.5 or missing")
     if mt_p4 is None or mt_p4 < contact_min_frac - 1e-9:
@@ -116,7 +122,7 @@ def evaluate_candidate(rfd4, mt, wt, aa, contrast, cofold, rosetta,
         iptm = flt(s.get("iptm_median"))
         intf = flt(s.get("interface_plddt_median"))
         p4 = flt(s.get("contact_P4_frac"))
-        conf = (iptm is not None and iptm >= 0.80) or (intf is not None and intf >= 80.0)
+        conf = (iptm is not None and iptm >= 0.80) and (intf is None or intf >= 75.0)
         return bool(conf and p4 is not None and p4 >= 0.66)
     if high_retention(wt):
         reasons.append("WT high-confidence retention with P4 contact")
@@ -141,7 +147,7 @@ def evaluate_candidate(rfd4, mt, wt, aa, contrast, cofold, rosetta,
     spec_gate = af3_spec is not None and af3_spec >= 60.0
     ddg_gate = ddg is not None and ddg >= 2.0
     aa_ok = aa_p4_lost and aa_p5_lost and (aa_loss is not None and aa_loss >= 0.5)
-    missing = []
+    missing = list(extra_missing)
     if not spec_gate:
         missing.append("AF3-Specificity<60" if af3_spec is not None else "AF3-Specificity missing")
     if not wt_p4_lost:
@@ -282,6 +288,8 @@ def main(argv=None):
     ap.add_argument("--fasta", type=Path, required=True)
     ap.add_argument("--panel-size", type=int, default=12)
     ap.add_argument("--shortfall-out", type=Path, default=None)
+    ap.add_argument("--rescue", action="store_true",
+                    help="waive AF3 min_ipae gate for target-templated rescue PAE scale")
     args = ap.parse_args(argv)
     rfd4_rows = read_tsv(args.rfd4)
     af3_rows = read_tsv(args.af3)
@@ -319,11 +327,11 @@ def main(argv=None):
             contact_frac = 2.0 / 3.0
         rosetta = screen_rosetta.get(cid, {})
         ev = evaluate_candidate(rr, mt, wt, aa, contrast, cofold, rosetta,
-                                contact_min_frac=contact_frac)
+                                contact_min_frac=contact_frac, rescue=args.rescue)
         screen_ev = evaluate_candidate(rr, screen_sum.get((cid, "MT")), screen_sum.get((cid, "WT")),
                                        screen_sum.get((cid, "AA")), screen_contrast.get(cid, {}),
                                        screen_cofold.get(cid, {}), screen_rosetta.get(cid, {}),
-                                       contact_min_frac=2.0 / 3.0)
+                                       contact_min_frac=2.0 / 3.0, rescue=args.rescue)
         if use_confirm:
             if ev["tier"] == screen_ev["tier"]:
                 conf_status = "confirmed_5seed" if ev["tier"] == "A" else "confirmation_%s" % ev["tier"]
