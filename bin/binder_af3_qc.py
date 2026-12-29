@@ -691,9 +691,15 @@ def main(argv=None):
         score_rows.append(srow)
         crow = {"candidate_id": cid, "missing_states": miss}
         for k in ("delta_interface_plddt", "delta_iptm", "delta_min_ipae",
-                  "comp_interface_plddt", "comp_iptm", "comp_min_ipae", "P4_loss",
-                  "AA_loss", "wt_P4_contact_lost", "aa_P4_lost", "aa_P5_lost"):
-            crow[k] = spec_comp.get(k)
+                  "comp_interface_plddt", "comp_iptm", "comp_min_ipae",
+                  "comp_P4_loss", "comp_AA_loss", "P4_loss", "AA_loss",
+                  "wt_P4_contact_lost", "aa_P4_lost", "aa_P5_lost"):
+            if k == "comp_P4_loss":
+                crow[k] = spec_comp.get("P4_loss")
+            elif k == "comp_AA_loss":
+                crow[k] = spec_comp.get("AA_loss")
+            else:
+                crow[k] = spec_comp.get(k)
         crow["af3_specificity_score"] = spec_val
         for st, key in (("MT", "MT"), ("WT", "WT"), ("AA", "AA")):
             s = summaries.get((cid, key))
