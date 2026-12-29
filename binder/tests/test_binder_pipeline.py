@@ -144,5 +144,244 @@ class TestAF3Inputs(unittest.TestCase):
         self.assertEqual(p["pairedMsa"], "")
 
 
+class TestAF3InputsReorderedColumns(unittest.TestCase):
+    def test_reordered_selected_tsv_columns(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            rp = run_cli("refs", "--out-dir", td / "prep")
+            self.assertEqual(rp.returncode, 0, rp.stderr)
+            sel = td / "selected.tsv"
+            binder = "ACDEFGHIKLMNPQRSTVWY" * 3
+            sel.write_text("candidate_id\tarm\tseed\treplicate\tcif\tbinder_chain\tbinder_sequence\tbinder_length\tcluster_id\n"
+                           "A_s1_r01\tA\t1\t1\tx.cif\tD\t%s\t60\tc0\n" % binder)
+            proc = run_cli("af3-inputs", "--selected", sel, "--ref", td / "prep" / "ref.json",
+                           "--states", "MT", "--seeds", "11", "--out-dir", td / "in")
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            d = json.loads((td / "in" / "A_s1_r01_MT.json").read_text())
+            self.assertEqual(d["sequences"][3]["protein"]["sequence"], binder)
+
+
+THREE = {"A": "ALA", "C": "CYS", "D": "ASP", "E": "GLU", "F": "PHE", "G": "GLY",
+         "H": "HIS", "I": "ILE", "K": "LYS", "L": "LEU", "M": "MET", "N": "ASN",
+         "P": "PRO", "Q": "GLN", "R": "ARG", "S": "SER", "T": "THR", "V": "VAL",
+         "W": "TRP", "Y": "TYR"}
+
+
+def _make_chain(name, seq, base_x, atom_overrides=None):
+    ch = gemmi.Chain(name)
+    for i, aa in enumerate(seq):
+        r = gemmi.Residue()
+        r.name = THREE[aa]
+        r.seqid.num = i + 1
+        r.seqid.icode = " "
+        a = gemmi.Atom()
+        a.name = "CA"
+        a.element = gemmi.Element("C")
+        a.pos = gemmi.Position(base_x + i * 10.0, 0.0, 0.0)
+        r.add_atom(a)
+        ch.add_residue(r)
+    if atom_overrides:
+        for resnum, specs in atom_overrides.items():
+            r = ch[resnum - 1]
+            for aname, xyz in specs:
+                a = gemmi.Atom()
+                a.name = aname
+                a.element = gemmi.Element("O" if aname.startswith("O") else "C")
+                a.pos = gemmi.Position(*xyz)
+                r.add_atom(a)
+    return ch
+
+
+def _make_design(path, ref, binder_seq, peptide_override=None, extra_chain=False):
+    st = gemmi.Structure()
+    model = gemmi.Model("1")
+    model.add_chain(_make_chain("A", ref["A"], 10000.0))
+    model.add_chain(_make_chain("B", ref["B"], 20000.0))
+    pep = peptide_override or ref["C"]
+    # P4 ASP OD1 at 3.0 A from binder CA (residue 10), P5 GLU OE1 at 4.4 A, P8 GLU OE1 at 4.6 A
+    overrides = {4: [("CG", (3.8, 0.0, 0.0)), ("OD1", (3.0, 0.0, 0.0)), ("OD2", (3.4, 0.4, 0.0))],
+                 5: [("CD", (-4.8, 0.0, 0.0)), ("OE1", (-4.4, 0.0, 0.0)), ("OE2", (-4.4, 0.8, 0.0))],
+                 8: [("CD", (0.0, 4.6, 0.0)), ("OE1", (0.0, 4.6, 0.0)), ("OE2", (0.0, 4.7, 0.0))]}
+    model.add_chain(_make_chain("C", pep, 30000.0, overrides))
+    bch = _make_chain("D", binder_seq, 100.0)
+    # put binder residue 10 CA at origin (it is at 90.0 by default)
+    bch[9][0].pos = gemmi.Position(0.0, 0.0, 0.0)
+    model.add_chain(bch)
+    if extra_chain:
+        model.add_chain(_make_chain("E", "ACDEFGHIKLMNPQRSTVWY", 40000.0))
+    st.add_model(model)
+    doc = st.make_mmcif_document()
+    doc.write_file(str(path))
+
+
+class TestRFD4Summary(unittest.TestCase):
+    def test_valid_mutant_extra_chain_and_hotspot_contacts(self):
+        ref = json.loads((ROOT / "binder" / "prep" / "ref.json").read_text())
+        binder = "ACDEFGHIKLMNPQRSTVWY" * 3
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            rdir = td / "runs" / "9llu_armA_seed201" / "inference_samples" / "x"
+            rdir.mkdir(parents=True)
+            _make_design(rdir / "x_0_generated.cif", ref, binder)
+            _make_design(rdir / "x_1_generated.cif", ref, binder, peptide_override="VVPYEPPEV")
+            _make_design(rdir / "x_2_generated.cif", ref, binder, extra_chain=True)
+            out = td / "rfd4_designs.tsv"
+            sel = td / "rfd4_selected.tsv"
+            proc = run_cli("rfd4_summary", "--runs-dir", td / "runs",
+                           "--ref", ROOT / "binder" / "prep" / "ref.json",
+                           "--out", out, "--selected-out", sel, "--max-screen", "40") if False else None
+            # run the actual script path
+            script = ROOT / "bin" / "binder_rfd4_summary.py"
+            proc = subprocess.run([PY, str(script), "--runs-dir", str(td / "runs"),
+                                   "--ref", str(ROOT / "binder" / "prep" / "ref.json"),
+                                   "--out", str(out), "--selected-out", str(sel),
+                                   "--max-screen", "40"], cwd=ROOT, text=True, capture_output=True)
+            self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
+            import csv as _csv
+            with out.open() as fh:
+                rows = list(_csv.DictReader(fh, delimiter="\t"))
+            by_rep = {r["replicate"].lstrip("0") or "0": r for r in rows}
+            self.assertEqual(len(rows), 3)
+            valid = by_rep["0"]
+            self.assertEqual(valid["target_preserved"], "True")
+            self.assertEqual(valid["binder_sequence"], binder)
+            self.assertEqual(valid["binder_chain"], "D")
+            self.assertAlmostEqual(float(valid["hotspot_P4_min_A"]), 3.0, places=2)
+            self.assertAlmostEqual(float(valid["hotspot_P5_min_A"]), 4.4, places=2)
+            self.assertEqual(valid["hotspot_P4_contact"], "True")
+            self.assertEqual(valid["hotspot_P5_contact"], "True")
+            self.assertEqual(valid["hotspot_P8_contact"], "False")
+            self.assertEqual(by_rep["1"]["target_preserved"], "False")
+            self.assertEqual(by_rep["2"]["target_preserved"], "False")
+            with sel.open() as fh:
+                selected = list(_csv.DictReader(fh, delimiter="\t"))
+            self.assertEqual([r["binder_sequence"] for r in selected], [binder])
+
+    def test_clash_counter_ignores_adjacent_residue_bond(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("brs", ROOT / "bin" / "binder_rfd4_summary.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        ref = json.loads((ROOT / "binder" / "prep" / "ref.json").read_text())
+        st = gemmi.Structure()
+        model = gemmi.Model("1")
+        model.add_chain(_make_chain("A", ref["A"], 10000.0))
+        model.add_chain(_make_chain("B", ref["B"], 20000.0))
+        model.add_chain(_make_chain("C", ref["C"], 30000.0))
+        b = gemmi.Chain("D")
+        for i in range(2):
+            r = gemmi.Residue(); r.name = "ALA"; r.seqid.num = i + 1
+            a = gemmi.Atom(); a.name = "CA"; a.element = gemmi.Element("C")
+            a.pos = gemmi.Position(1.33 * i, 0.0, 0.0)
+            r.add_atom(a); b.add_residue(r)
+        model.add_chain(b); st.add_model(model)
+        chains = {c.name: c for c in st[0]}
+        self.assertEqual(mod.count_clashes(chains), 0)
+
+
+class TestAF3ScoreArithmetic(unittest.TestCase):
+    def _mod(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("baq", ROOT / "bin" / "binder_af3_qc.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
+    def test_cis_exact_and_missing(self):
+        mod = self._mod()
+        mt = {"iptm": 0.9, "interface_plddt": 90.0, "min_ipae": 1.5,
+              "binder_rmsd": 2.0, "frac_P4": 1.0, "frac_P5": 1.0,
+              "frac_any_peptide": 1.0}
+        score, comps = mod.compute_cis(mt, apo_plddt=90.0, apo_holo_rmsd=1.0)
+        self.assertAlmostEqual(score, 100.0, places=4)
+        self.assertAlmostEqual(comps["interface_confidence"], 40.0, places=4)
+        self.assertAlmostEqual(comps["design_agreement"], 20.0, places=4)
+        self.assertAlmostEqual(comps["hotspot_engagement"], 25.0, places=4)
+        self.assertAlmostEqual(comps["apo_self_consistency"], 15.0, places=4)
+        mt2 = {"iptm": 0.45, "interface_plddt": 75.0, "min_ipae": 3.25,
+               "binder_rmsd": 3.0, "frac_P4": 0.5, "frac_P5": 0.0,
+               "frac_any_peptide": 1.0}
+        score2, _ = mod.compute_cis(mt2, apo_plddt=75.0, apo_holo_rmsd=2.0)
+        self.assertAlmostEqual(score2, 47.5, places=4)
+        score3, comps3 = mod.compute_cis(mt, apo_plddt=None, apo_holo_rmsd=1.0)
+        self.assertIsNone(score3)
+        self.assertIn("apo", comps3.get("missing", []))
+
+    def test_specificity_exact_and_missing(self):
+        mod = self._mod()
+        mt = {"interface_plddt": 85.0, "iptm": 0.85, "min_ipae": 1.0,
+              "frac_P4": 0.67, "frac_P5": 0.67}
+        wt = {"interface_plddt": 70.0, "iptm": 0.65, "min_ipae": 3.0,
+              "frac_P4": 0.0, "frac_P5": 0.0}
+        aa = {"interface_plddt": 70.0, "iptm": 0.70, "min_ipae": 3.0,
+              "frac_P4": 0.0, "frac_P5": 0.0}
+        score, comps = mod.compute_specificity(mt, wt, aa)
+        self.assertAlmostEqual(score, 100.0, places=4)
+        self.assertEqual(comps["P4_loss"], 1.0)
+        self.assertEqual(comps["AA_loss"], 1.0)
+        score2, comps2 = mod.compute_specificity(mt, wt, None)
+        self.assertIsNone(score2)
+        self.assertIn("AA", comps2.get("missing", []))
+
+
+class TestRankingLogic(unittest.TestCase):
+    def _mod(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("brk", ROOT / "bin" / "binder_rank.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
+    def _inputs(self):
+        rfd4 = {"candidate_id": "A_s1_r00", "arm": "A", "binder_sequence": "ACDEFGHIKLMNPQRSTVWY" * 3,
+                "binder_length": 60, "target_preserved": True, "clash_count": 0,
+                "gravy": -0.2, "net_charge": 0.0, "cys_count": 0, "n_glyc_motif": False,
+                "low_complexity_flag": False, "cluster_id": "c0"}
+        mt = {"binder_plddt_median": 85.0, "iptm_median": 0.85,
+              "min_ipae_binder_to_target_median": 1.0,
+              "binder_rmsd_to_design_median": 1.5,
+              "contact_P4_frac": 1.0, "contact_P5_frac": 1.0,
+              "n_models": 3, "n_clash_seeds": 0}
+        wt = {"iptm_median": 0.4, "interface_plddt_median": 50.0, "contact_P4_frac": 0.0}
+        aa = {"iptm_median": 0.4, "interface_plddt_median": 50.0,
+              "contact_P4_frac": 0.0, "contact_P5_frac": 0.0}
+        contrast = {"wt_P4_contact_lost": True, "aa_P4_lost": True, "aa_P5_lost": True,
+                    "comp_AA_loss": 1.0, "af3_specificity_score": 80.0}
+        cofold = {"AF3-CIS_MT": 80.0, "AF3-Specificity": 80.0, "missing_states": ""}
+        rosetta = {"ddG_WT_minus_MT": 3.0, "status": "ok"}
+        return rfd4, mt, wt, aa, contrast, cofold, rosetta
+
+    def test_tier_a_and_b_and_rejected(self):
+        mod = self._mod()
+        rfd4, mt, wt, aa, contrast, cofold, rosetta = self._inputs()
+        res = mod.evaluate_candidate(rfd4, mt, wt, aa, contrast, cofold, rosetta)
+        self.assertEqual(res["tier"], "A")
+        # Tier B: WT contrast / ddG fails but MT criteria pass
+        contrast_b = dict(contrast, af3_specificity_score=35.0, wt_P4_contact_lost=False)
+        cofold_b = dict(cofold, **{"AF3-Specificity": 35.0})
+        rosetta_b = {"ddG_WT_minus_MT": 0.2, "status": "ok"}
+        res_b = mod.evaluate_candidate(rfd4, mt, wt, aa, contrast_b, cofold_b, rosetta_b)
+        self.assertEqual(res_b["tier"], "B")
+        # MT confidence failure
+        mt_bad = dict(mt, binder_plddt_median=70.0)
+        self.assertEqual(mod.evaluate_candidate(rfd4, mt_bad, wt, aa, contrast, cofold, rosetta)["tier"], "Rejected")
+        # target not preserved
+        rfd4_bad = dict(rfd4, target_preserved=False)
+        self.assertEqual(mod.evaluate_candidate(rfd4_bad, mt, wt, aa, contrast, cofold, rosetta)["tier"], "Rejected")
+        # P4/P5 contact missing
+        mt_contact = dict(mt, contact_P4_frac=0.0)
+        self.assertEqual(mod.evaluate_candidate(rfd4, mt_contact, wt, aa, contrast, cofold, rosetta)["tier"], "Rejected")
+
+    def test_cluster_cap_and_arm_balance(self):
+        mod = self._mod()
+        rows = []
+        for i in range(4):
+            rows.append({"candidate_id": "A_s1_r%02d" % i, "arm": "A", "tier": "A",
+                         "score": 90.0 - i, "cluster_id": "c0", "binder_sequence": "ACDEFGHIKLMNPQRSTVWY" * 3})
+        sel = mod.select_panel(rows, panel_size=12)
+        self.assertLessEqual(len(sel), 2)
+        self.assertEqual(len({r["cluster_id"] for r in sel}), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

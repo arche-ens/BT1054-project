@@ -213,13 +213,15 @@ def af3_inputs(args):
     rows = []
     with selected.open() as fh:
         header = fh.readline().rstrip("\n").split("\t")
-        if header[:2] != ["candidate_id", "binder_sequence"]:
-            raise ValueError("selected TSV must start with candidate_id,binder_sequence columns")
+        if "candidate_id" not in header or "binder_sequence" not in header:
+            raise ValueError("selected TSV must contain candidate_id and binder_sequence columns")
+        ci = header.index("candidate_id")
+        si = header.index("binder_sequence")
         for line in fh:
             if not line.strip():
                 continue
             parts = line.rstrip("\n").split("\t")
-            cid, seq = parts[0], parts[1].strip().upper()
+            cid, seq = parts[ci], parts[si].strip().upper()
             if not cid:
                 raise ValueError("empty candidate_id")
             if not seq or any(a not in AA for a in seq):
