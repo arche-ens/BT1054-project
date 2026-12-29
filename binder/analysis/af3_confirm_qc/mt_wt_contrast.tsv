@@ -1,0 +1,2 @@
+candidate_id	delta_interface_plddt	delta_iptm	delta_min_ipae	MT_contact_P4_frac	WT_contact_P4_frac	AA_contact_P4_frac	MT_contact_P5_frac	WT_contact_P5_frac	AA_contact_P5_frac	wt_P4_contact_lost	aa_P4_lost	aa_P5_lost	af3_specificity_score	comp_interface_plddt	comp_iptm	comp_min_ipae	comp_P4_loss	comp_AA_loss	missing_states
+B_s301_r06	3.5479	0.0300	6.1484	0.8000	0.8000	0.4000	0.8000	0.8000	0.2000	False	False	True	27.7305	0.2365	0.1500	1.0000	0.0000	0.0000	
