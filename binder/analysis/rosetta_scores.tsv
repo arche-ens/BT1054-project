@@ -1,0 +1,2 @@
+candidate_id	mt_model	wt_model	interface_dG_MT	interface_dG_WT	ddG_WT_minus_MT	sc_MT	sc_WT	bsa_MT	bsa_WT	interface_hbonds_MT	interface_hbonds_WT	P4Y_min_dist	status
+B_s301_r06	binder/af3_template/out/B_s301_r06_MT/B_s301_r06_MT/seed-11_sample-0/B_s301_r06_MT_seed-11_sample-0_model.cif	binder/af3_template/out/B_s301_r06_WT/B_s301_r06_WT/seed-11_sample-0/B_s301_r06_WT_seed-11_sample-0_model.cif	15.8778	43.3551	56.9404	0.5802	0.5388	1090.3004	864.5569	6	3	1.6520	ok
