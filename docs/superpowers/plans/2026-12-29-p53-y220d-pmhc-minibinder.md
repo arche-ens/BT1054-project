@@ -4,7 +4,7 @@
 
 **Goal:** Design, computationally validate, and rank de novo 55–90 aa minibinders that engage p53 Y220D–HLA-A*02:01 (VVPDEPPEV) while discriminating against wild-type p53–HLA-A*02:01 (VVPYEPPEV), using RFD4-Proteina as the core design engine.
 
-**Architecture:** RFD4-Proteina generates binder backbones and sequences against the 9LLU pMHC target (chains A/B/C) with a rigid target-backbone internal-coordinate group and atom-level P4 Asp/P5 Glu hotspots. Generated designs are prefiltered, then independently co-folded with the project's AlphaFold 3 single-sequence pipeline on MT and WT pMHC; PyRosetta supplies interface/specificity rescoring, and a deterministic ranking script produces the final panel.
+**Architecture:** RFD4-Proteina generates binder backbones and sequences against the 9LLU pMHC target (chains A/B/C) with a rigid target-backbone internal-coordinate group and atom-level P4 Asp/P5 Glu hotspots. Generated designs are prefiltered, then independently co-folded with the project's AlphaFold 3 single-sequence pipeline on MT, WT, and P4A/P5A (AA) pMHC plus a binder-only apo state; AF3-CIS and AF3-Specificity scores quantify interaction quality and selectivity, PyRosetta supplies interface/specificity rescoring, and a deterministic ranking script produces the final panel.
 
 **Tech Stack:** RFD4-Proteina (`.venv`, CUDA 12, BT1054), Gemmi/PyMOL Python for structural parsing, AlphaFold 3 (`af3` conda env, empty MSA single-sequence mode), PyRosetta 4 (`pyrosetta` conda env), Python 3 + NumPy/matplotlib; optional ProteinMPNN (`mlfold`) only for sequence rescue.
 
@@ -17,6 +17,7 @@
 - Target is 9LLU chains A/B/C only: HLA-A*02:01 heavy chain (275 aa), β2m (100 aa), MT peptide `VVPDEPPEV` (9 aa). Never include TCR chains D/E in a binder design or AF3 validation input.
 - Core generation uses RFD4-Proteina. The BT1054 RFD4 install has no OpenFold3/AF3 oracle container; do not enable `*_refolding` metrics in RFD4 runs.
 - Independent validation uses the project's AF3 installation in empty-MSA, single-sequence mode: every chain JSON entry has `"templates": []`, `"unpairedMsa": ""`, `"pairedMsa": ""`, and CLI uses `--run_data_pipeline=False --num_diffusion_samples=1`.
+- AF3 co-folding is the independent interaction test: run MT (`VVPDEPPEV`), WT (`VVPYEPPEV`), AA negative control (`VVPAAPPEV`, P4A/P5A), and binder-only apo states; compute the `AF3-CIS` interaction score and `AF3-Specificity` score defined in the spec. These scores prioritize candidates and are not affinity measurements.
 - No mutation of existing TCR scripts/outputs. New work lives under `binder/`, `bin/binder_*.py`, and `docs/superpowers/`.
 - Use `$P`/`$PYMPL_PY`/`$PYROSETTA_PY`/`$AF3_PY` from `source /home/ubuntu/Public/djy-pd10-proj/env.sh`; RFD4 commands run from `/home/ubuntu/Code/RFD4-Proteina` with `.venv` activated.
 - Large generated structures/logs stay out of git unless explicitly named below. Commit authored scripts, specs, small TSV summaries, and final panel files only.
@@ -26,7 +27,8 @@
 - **Target-chain identity:** a generated CIF that silently drops/reorders A, B, or C, or includes TCR D/E, must fail before AF3. Check chain roles, sequences, and hotspot residue identities, not just atom counts.
 - **HLA-only binding:** high interface confidence or large buried surface alone is not success. Require direct P4 Asp and P5 Glu side-chain contacts in MT models and test their loss in WT.
 - **Wrong peptide geometry:** P4 Asp→Tyr changes P5 Glu position. Compare against 21EX WT and keep the optional 21GJ apo-MT control; do not treat a single 9LLU-model score as proof of cellular cross-reactivity.
-- **AF3 single-sequence artifacts:** a low WT confidence alone does not prove no binding. Record both MT and WT confidence, contacts, PAE, and PyRosetta mutation evidence; a candidate with high WT confidence and retained P4/P5 contacts is rejected.
+- **AF3 single-sequence artifacts:** a low WT confidence alone does not prove no binding. Record MT, WT, and AA confidence, contacts, PAE, apo foldability, and PyRosetta mutation evidence; a candidate with high WT/AA confidence and retained P4/P5 contacts is rejected. The same binder must be used across MT, WT, AA, and apo runs.
+- **Score arithmetic and missing states:** `AF3-CIS` requires a valid apo model and `AF3-Specificity` requires both WT and AA models. A missing/failed co-fold state must make that score missing and fail Tier A; it must never be imputed as zero or as a pass.
 - **Memory/throughput on 16 GB:** pMHC + binder is a ~450-residue complex. Run `batch_size=1`, verify the smoke run, and abort/scale down rather than allowing OOM or silent partial outputs.
 - **Diversity collapse:** do not fill the panel with near-identical sequences from one cluster. Cluster binder sequences/structures before selecting the final 12 and keep at most two per cluster.
 
@@ -35,13 +37,14 @@
 - `binder/rfd4/specs/p53_y220d_pmhc_9llu_armA.yaml` — primary RFD4 condition spec: P4D/P5E hotspots, 55–90 aa binder.
 - `binder/rfd4/specs/p53_y220d_pmhc_9llu_armB.yaml` — secondary spec: P4D/P5E/P8E hotspots.
 - `binder/rfd4/specs/p53_y220d_pmhc_21gj_armA.yaml` — optional 21GJ apo-MT conformation-control spec.
+- `binder/af3/in/` — screen AF3 JSONs for MT, WT, AA, and apo states; `binder/af3/confirm_in/` — 5-seed confirmation JSONs.
 - `binder/rfd4/prepared/<spec>.cif` — materialized, validated annotated CIFs.
 - `binder/rfd4/runs/<batch>/` — generated CIFs, `per_example_metrics.csv`, chain-of-interest CIFs.
 - `binder/prep/` — frozen target reference PDBs, `ref.json`, `hotspots.json` generated by `bin/binder_prepare.py`.
 - `bin/binder_prepare.py` — reference extraction/validation, AF3 JSON generation, optional CIF inspection.
 - `bin/binder_rfd4_summary.py` — parse RFD4 runs, compute design contacts/properties, deduplicate/cluster, select AF3 screen set.
 - `binder/run_af3_binder.sh` — sequential AF3 runner with mandatory single-sequence flags and new-output-dir guard.
-- `bin/binder_af3_qc.py` — AF3 pLDDT/PAE/contact/interface/RMSD QC and MT-vs-WT contrast.
+- `bin/binder_af3_qc.py` — AF3 pLDDT/PAE/contact/interface/RMSD QC, MT/WT/AA contrast, apo-vs-holo consistency, and `AF3-CIS`/`AF3-Specificity` scoring.
 - `bin/binder_rosetta.py` — PyRosetta interface and P4 Asp→Tyr specificity rescoring.
 - `bin/binder_rank.py` — hard filters, composite score, clusters, tiering, final panel.
 - `bin/binder_pymol_sessions.py` — PyMOL target-aligned sessions and RMSD table for final candidates.
@@ -113,7 +116,7 @@ git commit -m "vendor RFD4-Proteina skills for BT1054" -- .opencode/skills
 - Consumes: `raw/9LLU.cif`, `raw/21GJ.cif`, `raw/21EX.cif` (sequence/geometry provenance) and the standardized assembled PDBs `prep/B.pdb`, `prep/U_D.pdb`, `prep/U_Y.pdb` (source for clean A/B/C reference PDBs)
 - Produces:
   - `python bin/binder_prepare.py refs --out-dir binder/prep`
-  - `python bin/binder_prepare.py af3-inputs --selected <tsv> --states MT,WT --seeds 11,37,71 --out-dir binder/af3/in [--tag-suffix _confirm]`
+  - `python bin/binder_prepare.py af3-inputs --selected <tsv> --states MT,WT,AA --seeds 11,37,71 --out-dir binder/af3/in [--tag-suffix _confirm] [--include-apo]`
   - `python bin/binder_prepare.py self-test`
 
 `ref.json` must contain chain roles, target sequences, label residue ranges, and hotspot descriptors (`C:4 ASP`, `C:5 GLU`, `C:8 GLU`). `target_*.pdb` contain only chains A/B/C with those exact chain ids and residue numbering.
@@ -124,7 +127,8 @@ In `binder/tests/test_binder_pipeline.py`, add `unittest.TestCase` assertions (t
 - MT peptide is `VVPDEPPEV` and WT peptide is `VVPYEPPEV`;
 - target A/B/C lengths are 275/100/9, chain C residues 4/5/8 are ASP/GLU/GLU;
 - 9LLU-derived target has no D/E chains;
-- a generated AF3 JSON has chains A/B/C/D, all four protein entries have empty MSA and no templates, and `modelSeeds` equals the requested list.
+- an MT/WT/AA AF3 JSON has chains A/B/C/D (AA peptide `VVPAAPPEV`), all four protein entries have empty MSA and no templates, and `modelSeeds` equals the requested list;
+- an apo AF3 JSON has only chain D and the same single-sequence/template-empty settings.
 
 Run it before implementation:
 ```bash
@@ -138,7 +142,7 @@ Expected: FAIL because `bin/binder_prepare.py`/its CLI does not exist yet.
 Implement `bin/binder_prepare.py` with Gemmi (run under `$PYMPL_PY`) and subcommands `refs`, `af3-inputs`, `self-test`:
 - `refs` reads the standardized prepared PDBs (`prep/B.pdb` for 9LLU, `prep/U_D.pdb` for 21GJ, `prep/U_Y.pdb` for 21EX), selects only chains A/B/C, drops TCR D/E and solvent, renumbers output chains contiguously if needed so A/B/C are 275/100/9 aa with peptide C1–C9, verifies the peptide sequences against the raw structures, and writes the three target PDBs plus `ref.json` and `hotspots.json`.
 - It must fail loudly if any required hotspot atom is missing (`C:4 ASP` OD1/OD2, `C:5 GLU` OE1/OE2, `C:8 GLU` OE1/OE2) or if the peptide sequence differs.
-- `af3-inputs` reads a TSV with columns `candidate_id,binder_sequence` and writes one JSON per candidate/state with chain A = 9LLU target HLA sequence (275 aa), B = β2m (100 aa), C = MT or WT peptide, D = binder; `dialect="alphafold3"`, `version=3`, `name=<candidate>_<state><tag_suffix>` (default suffix empty), and each protein entry has `templates=[]`, `unpairedMsa=""`, `pairedMsa=""`. The optional `--tag-suffix _confirm` prevents confirmation runs from colliding with screen output directories.
+- `af3-inputs` reads a TSV with columns `candidate_id,binder_sequence` and writes one JSON per candidate/state with chain A = 9LLU target HLA sequence (275 aa), B = β2m (100 aa), C = MT (`VVPDEPPEV`), WT (`VVPYEPPEV`), or AA (`VVPAAPPEV`) peptide, D = binder; `dialect="alphafold3"`, `version=3`, `name=<candidate>_<state><tag_suffix>` (default suffix empty), and each protein entry has `templates=[]`, `unpairedMsa=""`, `pairedMsa=""`. With `--include-apo`, also write `<candidate>_apo` containing only chain D. The optional `--tag-suffix _confirm` prevents confirmation runs from colliding with screen output directories.
 
 - [ ] **Step 3: Run reference generation and self-tests**
 
@@ -402,14 +406,14 @@ git commit -m "summarize and select RFD4 minibinder designs" -- bin/binder_rfd4_
 
 **Files:**
 - Create: `binder/run_af3_binder.sh`
-- Inputs: `binder/af3/in/<candidate>_MT.json`, `binder/af3/in/<candidate>_WT.json`
-- Outputs: `binder/af3/out/<candidate>_MT/`, `binder/af3/out/<candidate>_WT/`, `binder/logs/<candidate>_<state>.af3.log`
+- Inputs: `binder/af3/in/<candidate>_{MT,WT,AA,apo}.json`
+- Outputs: `binder/af3/out/<candidate>_{MT,WT,AA,apo}/`, `binder/logs/<candidate>_<state>.af3.log`
 
 **Interfaces:**
 - Consumes: `binder/analysis/rfd4_selected.tsv`, `binder/prep/ref.json`, AF3 env variables
 - Produces: `python bin/binder_prepare.py af3-inputs ...`; `bash binder/run_af3_binder.sh <json_path> [<json_path> ...]`
 
-- [ ] **Step 1: Generate MT and WT JSONs for all selected candidates**
+- [ ] **Step 1: Generate MT, WT, AA, and apo JSONs for all selected candidates**
 
 Run:
 ```bash
@@ -417,12 +421,12 @@ cd /home/ubuntu/Public/djy-pd10-proj
 source /home/ubuntu/Public/djy-pd10-proj/env.sh
 "$PYMPL_PY" bin/binder_prepare.py af3-inputs \
   --selected binder/analysis/rfd4_selected.tsv \
-  --states MT,WT --seeds 11,37,71 \
+  --states MT,WT,AA --seeds 11,37,71 --include-apo \
   --out-dir binder/af3/in
 ls binder/af3/in/*.json | wc -l
 "$PYMPL_PY" bin/binder_prepare.py self-test
 ```
-Expected: `2 × selected_count` JSON files; all use chains A/B/C/D, empty MSA/templates, and seeds 11/37/71; self-test passes.
+Expected: `4 × selected_count` JSON files (MT, WT, AA, apo); MT/WT/AA use chains A/B/C/D, apo uses chain D only, all have empty MSA/templates, and seeds 11/37/71; self-test passes.
 
 - [ ] **Step 2: Implement the guarded AF3 runner**
 
@@ -445,7 +449,7 @@ Expected: 24 confidence JSONs (8 candidates × 3 seeds), ranking CSVs exist, and
 
 - [ ] **Step 4: Run remaining MT jobs and verify completeness**
 
-Expected: every selected candidate has 3 model CIFs and 3 confidence JSONs under `binder/af3/out/<candidate>_MT/`; no failed/empty output directory. Do not run WT for a candidate until Task 8 identifies it as an MT screen passer.
+Expected: every selected candidate has 3 model CIFs and 3 confidence JSONs under `binder/af3/out/<candidate>_MT/`; no failed/empty output directory. Do not run WT, AA, or apo for a candidate until Task 8 identifies it as an MT screen passer.
 
 - [ ] **Step 5: Commit the runner and small input metadata**
 
@@ -457,11 +461,11 @@ If generated JSONs make the commit noisy, commit only `binder/run_af3_binder.sh`
 
 ---
 
-### Task 8: QC AF3 MT models and run the WT counter-screen
+### Task 8: QC AF3 co-folded complexes, compute AF3-CIS/AF3-Specificity, and run WT/AA/apo counter-screens
 
 **Files:**
 - Create: `bin/binder_af3_qc.py`
-- Output: `binder/analysis/af3_qc/qc_models.tsv`, `qc_summary.tsv`, `mt_wt_contrast.tsv`, `mt_screen_pass.tsv`, per-model `plddt.png`, `pae.png`, `contacts.tsv`
+- Output: `binder/analysis/af3_qc/qc_models.tsv`, `qc_summary.tsv`, `mt_wt_contrast.tsv`, `af3_cofold_scores.tsv`, `mt_screen_pass.tsv`, per-model `plddt.png`, `pae.png`, `contacts.tsv`
 
 **Interfaces:**
 - Consumes: `binder/af3/out`, `binder/prep/ref.json`, `binder/prep/target_MT_9LLU.pdb`
@@ -469,14 +473,15 @@ If generated JSONs make the commit noisy, commit only `binder/run_af3_binder.sh`
 
 - [ ] **Step 1: Implement the AF3 QC script**
 
-For every `seed-*_sample-*` under each tag directory ending in `_MT`, `_MT_confirm`, `_WT`, or `_WT_confirm` (parse the candidate id, state, and confirmation flag from the suffix):
-- Parse the model CIF with header-aware mmCIF fields; use chain ids A (HLA), B (β2m), C (peptide), D (binder); CA B-factor is pLDDT. Parse the companion `_confidences.json` for `ptm`, `iptm`, `ranking_score`, `has_clash`, `fraction_disordered`, and the PAE matrix.
-- Per-model columns: `candidate_id,state,seed,sample,model_path,plddt_A,plddt_B,plddt_C,plddt_D,binder_plddt,peptide_plddt,binder_plddt_min,ptm,iptm,ranking_score,has_clash,fraction_disordered,interface_plddt,pae_median_binder_to_target,pae_median_target_to_binder,min_ipae_binder_to_target,binder_rmsd_to_design,peptide_rmsd_to_ref,P4_CA_deviation,P5_CA_deviation,P8_CA_deviation,contact_P4,contact_P5,contact_P8,min_dist_P4,min_dist_P5,min_dist_P8,binder_peptide_contacts,binder_HLA_contacts`.
-- Contact criterion: non-hydrogen heavy atoms within 4.0 Å; `contact_P4/P5/P8` refer to binder–peptide side-chain contacts. `binder_rmsd_to_design` is CA RMSD of binder after aligning target A/B/C CA atoms to the RFD4 design CIF; `peptide_rmsd_to_ref` and P4/P5/P8 CA deviations are after aligning A/B/C CA atoms to `target_MT_9LLU.pdb`. For WT models, use reference target_MT_9LLU for alignment and interpret peptide RMSD as WT-vs-MT geometry.
+For every `seed-*_sample-*` under each tag directory ending in `_MT`, `_MT_confirm`, `_WT`, `_WT_confirm`, `_AA`, `_AA_confirm`, `_apo`, or `_apo_confirm` (parse the candidate id, state, and confirmation flag from the suffix):
+- Parse the model CIF with header-aware mmCIF fields; use chain ids A (HLA), B (β2m), C (peptide), D (binder) for MT/WT/AA, and chain D only for apo; CA B-factor is pLDDT. Parse the companion `_confidences.json` for `ptm`, `iptm`, `ranking_score`, `has_clash`, `fraction_disordered`, and the PAE matrix.
+- Per-model columns: `candidate_id,state,seed,sample,model_path,plddt_A,plddt_B,plddt_C,plddt_D,binder_plddt,peptide_plddt,binder_plddt_min,ptm,iptm,ranking_score,has_clash,fraction_disordered,interface_plddt,pae_median_binder_to_target,pae_median_target_to_binder,min_ipae_binder_to_target,binder_rmsd_to_design,binder_rmsd_to_design_apo,peptide_rmsd_to_ref,P4_CA_deviation,P5_CA_deviation,P8_CA_deviation,contact_P4,contact_P5,contact_P8,min_dist_P4,min_dist_P5,min_dist_P8,binder_peptide_contacts,binder_HLA_contacts`. For apo, interface/target-derived columns are NA and `binder_plddt` is the single-chain D pLDDT; `binder_rmsd_to_design_apo` is apo-vs-holo binder CA RMSD after aligning binder chain D of apo to chain D of the representative MT model.
+- Contact criterion: non-hydrogen heavy atoms within 4.0 Å; `contact_P4/P5/P8` refer to binder–peptide side-chain contacts. `binder_rmsd_to_design` is CA RMSD of binder after aligning target A/B/C CA atoms to the RFD4 design CIF; `peptide_rmsd_to_ref` and P4/P5/P8 CA deviations are after aligning A/B/C CA atoms to `target_MT_9LLU.pdb`. For WT and AA models, use reference target_MT_9LLU for alignment and interpret peptide RMSD as WT/AA-vs-MT geometry. For AA, P4/P5 contacts are to the alanine side chains and are expected to be lost.
 - `min_ipae_binder_to_target` is the minimum over binder residues of mean PAE to all A/B/C target residues; report directions separately. `interface_plddt` is mean pLDDT over binder residues having any target heavy atom within 8 Å.
-- Aggregate per candidate/state across seeds (median and fraction of seeds meeting contact criteria) into `qc_summary.tsv`. Write `mt_wt_contrast.tsv` with `delta_interface_plddt`, `delta_iptm`, `MT_contact_P4_frac`, `WT_contact_P4_frac`, `MT_contact_P5_frac`, `WT_contact_P5_frac`, `wt_P4_contact_lost` (MT fraction ≥0.66 and WT fraction ≤0.33), and `mt_min_ipae`, `wt_min_ipae`.
+- Aggregate per candidate/state across seeds (median and contact fractions) into `qc_summary.tsv`. Write `mt_wt_contrast.tsv` with `delta_interface_plddt`, `delta_iptm`, `delta_min_ipae`, `MT_contact_P4_frac`, `WT_contact_P4_frac`, `AA_contact_P4_frac`, `MT_contact_P5_frac`, `WT_contact_P5_frac`, `AA_contact_P5_frac`, `wt_P4_contact_lost`, `aa_P4_lost`, `aa_P5_lost`, `af3_specificity_score`, and the component values.
+- Compute `AF3-CIS_MT` exactly from the spec (interface confidence 40 + design agreement 20 + hotspot engagement 25 + apo self-consistency 15) and write one row per candidate to `af3_cofold_scores.tsv` with every component, `AF3-CIS_MT`, `AF3-CIS_WT`, `AF3-CIS_AA`, and `AF3-Specificity`. `AF3-CIS_WT`/`AF3-CIS_AA` use the same formula with the corresponding state's interface metrics/contacts (apo term comes from the candidate's apo run). If a required state is missing, leave the affected score NA and record the missing state.
 
-Screen pass definition for MT (`mt_screen_pass.tsv`): binder median pLDDT ≥75, ipTM ≥0.70, min_ipae_binder_to_target ≤2.5 Å, binder RMSD to design ≤3.0 Å, and both P4 and P5 contacted in at least one of three seeds, with no more than one clash-flagged seed.
+Screen pass definition for MT (`mt_screen_pass.tsv`): binder median pLDDT ≥75, ipTM ≥0.70, min_ipae_binder_to_target ≤2.5 Å, binder RMSD to design ≤3.0 Å, and both P4 and P5 contacted in at least one of three seeds, with no more than one clash-flagged seed. Full `AF3-CIS_MT` and `AF3-Specificity` are evaluated after the WT/AA/apo co-folds for MT passers.
 
 - [ ] **Step 2: Run MT QC and verify the screen table**
 
@@ -491,23 +496,24 @@ source /home/ubuntu/Public/djy-pd10-proj/env.sh
 ```
 Expected: `qc_models.tsv` has rows for every MT seed/sample, `qc_summary.tsv` has one row per candidate/state, `mt_screen_pass.tsv` lists candidates meeting the screen definition; all non-NA fields are finite. Inspect at least one `plddt.png`, `pae.png`, and `contacts.tsv` from the pilot.
 
-- [ ] **Step 3: Run WT AF3 only for MT screen passers**
+- [ ] **Step 3: Run WT, AA, and apo AF3 only for MT screen passers
 
 Generate the JSONs if needed and run:
 ```bash
 for id in $(tail -n +2 binder/analysis/af3_qc/mt_screen_pass.tsv | cut -f1); do
-  bash binder/run_af3_binder.sh "binder/af3/in/${id}_WT.json"
+  for state in WT AA apo; do
+    bash binder/run_af3_binder.sh "binder/af3/in/${id}_${state}.json"
+  done
 done
 ```
-Expected: one WT output directory per MT passer, 3 model/confidence files each; rerun `bin/binder_af3_qc.py` and confirm `mt_wt_contrast.tsv` has one row per candidate with both states.
+Expected: one WT, one AA, and one apo output directory per MT passer; each has 3 model/confidence files (apo is single-chain D). Rerun `bin/binder_af3_qc.py`; confirm `mt_wt_contrast.tsv` has one row per candidate with all states and `af3_cofold_scores.tsv` has finite `AF3-CIS_MT` and `AF3-Specificity` (or explicit missing-state NA, which fails Tier A).
 
 - [ ] **Step 4: Commit the QC script and summary tables**
 
 ```bash
-git add -- bin/binder_af3_qc.py binder/analysis/af3_qc/qc_summary.tsv binder/analysis/af3_qc/mt_wt_contrast.tsv binder/analysis/af3_qc/mt_screen_pass.tsv
-git commit -m "add binder AF3 QC and MT/WT counter-screen" -- bin/binder_af3_qc.py binder/analysis/af3_qc/qc_summary.tsv binder/analysis/af3_qc/mt_wt_contrast.tsv binder/analysis/af3_qc/mt_screen_pass.tsv
+git add -- bin/binder_af3_qc.py binder/analysis/af3_qc/qc_summary.tsv binder/analysis/af3_qc/mt_wt_contrast.tsv binder/analysis/af3_qc/af3_cofold_scores.tsv binder/analysis/af3_qc/mt_screen_pass.tsv
+git commit -m "add binder AF3 co-fold QC and interaction scoring" -- bin/binder_af3_qc.py binder/analysis/af3_qc/qc_summary.tsv binder/analysis/af3_qc/mt_wt_contrast.tsv binder/analysis/af3_qc/af3_cofold_scores.tsv binder/analysis/af3_qc/mt_screen_pass.tsv
 ```
-
 ---
 
 ### Task 9: PyRosetta interface and P4 Asp→Tyr specificity rescoring
@@ -555,7 +561,7 @@ git commit -m "score binder interface and P4 specificity with PyRosetta" -- bin/
 - Output: `binder/analysis/final_ranking.tsv`, `binder/final/panel.tsv`, `binder/final/panel.fasta`
 
 **Interfaces:**
-- Consumes: `binder/analysis/rfd4_designs.tsv`, `binder/analysis/af3_qc/qc_summary.tsv`, `mt_wt_contrast.tsv`, `binder/analysis/rosetta_scores.tsv`
+- Consumes: `binder/analysis/rfd4_designs.tsv`, `binder/analysis/af3_qc/qc_summary.tsv`, `mt_wt_contrast.tsv`, `af3_cofold_scores.tsv`, `binder/analysis/rosetta_scores.tsv`
 - Produces: ranked table, up to 12 panel rows, FASTA with headers `>candidate_id|arm|tier|cluster_id`
 
 - [ ] **Step 1: Add unit tests for tier logic first**
@@ -576,6 +582,7 @@ Implement `bin/binder_rank.py` with CLI:
   --rfd4 binder/analysis/rfd4_designs.tsv \
   --af3 binder/analysis/af3_qc/qc_summary.tsv \
   --contrast binder/analysis/af3_qc/mt_wt_contrast.tsv \
+  --cofold binder/analysis/af3_qc/af3_cofold_scores.tsv \
   --rosetta binder/analysis/rosetta_scores.tsv \
   --out binder/analysis/final_ranking.tsv \
   --panel binder/final/panel.tsv \
@@ -583,18 +590,20 @@ Implement `bin/binder_rank.py` with CLI:
 ```
 
 Provisional criteria (3-seed screen; final tiers are updated after 5-seed confirmation in Task 11):
-- **Tier A (provisional):** binder pLDDT ≥80, ipTM ≥0.80, min_ipae ≤1.5 Å, binder RMSD to design ≤2.5 Å, P4 and P5 side-chain contacts in ≥2 of 3 screen seeds; WT loses P4 contact and has ≥10-point interface pLDDT drop or ≥0.10 ipTM drop; `ddG_WT_minus_MT ≥2 REU`; developability gates (GRAVY ≤0.1, −10 ≤ charge ≤+10, Cys ≤1, no N-glyc motif, no low-complexity flag); no clash.
-- **Tier B (provisional):** passes MT criteria and developability/clash, but WT contrast or ΔΔG is incomplete. Keep as backup only.
-- **Rejected:** fails target preservation, MT criteria, P4/P5 contact, clash, or has WT high-confidence retention with P4 contact.
+- **Tier A (provisional):** binder pLDDT ≥80, ipTM ≥0.80, min_ipae ≤1.5 Å, binder RMSD to design ≤2.5 Å, P4 and P5 side-chain contacts in ≥2 of 3 screen seeds; `AF3-CIS_MT ≥70`; WT loses P4 contact and `AF3-Specificity ≥60`; AA loses P4/P5 contacts and meets the AA-loss condition; `ddG_WT_minus_MT ≥2 REU`; developability gates (GRAVY ≤0.1, −10 ≤ charge ≤+10, Cys ≤1, no N-glyc motif, no low-complexity flag); no clash.
+- **Tier B (provisional):** passes MT criteria and developability/clash, but AF3 specificity or ΔΔG is incomplete. Keep as backup only.
+- **Rejected:** fails target preservation, MT criteria, P4/P5 contact, clash, AF3-CIS/specificity gates, or has WT/AA high-confidence retention with P4 contact.
 
 Composite score (0–100):
 ```text
-engagement = mean(binder_plddt/100, iptm, clip((3.0-min_ipae)/2.5,0,1), clip((3.0-binder_rmsd)/1.5,0,1))
-specificity = mean(clip(delta_interface_plddt/15,0,1), clip(delta_iptm/0.20,0,1), clip(ddG/4,0,1), 1 if wt_P4_contact_lost else 0)
-hotspot = fraction of P4/P5 contacts (+ P8 for Arm B)
-developability = mean(gravy_ok, charge_ok, cys_ok, no_n_glyc, no_low_complexity)
-score = 40*engagement + 35*specificity + 15*hotspot + 10*developability
+AF3_CIS_MT          = 0-100 co-folding interaction score from Task 8 (not rescaled)
+AF3_Specificity     = 0-100 MT-vs-WT/AA specificity score from Task 8
+Rosetta_specificity = 100 * clip(ddG_WT_minus_MT / 4.0, 0, 1)
+Developability      = 100 * mean(gravy_ok, charge_ok, cys_ok, no_n_glyc, no_low_complexity)
+score = 0.40*AF3_CIS_MT + 0.30*AF3_Specificity
+      + 0.15*Rosetta_specificity + 0.15*Developability
 ```
+The panel score is computed only for candidates passing the hard filters; it ranks candidates within Tier A/B and does not override the Tier A gates.
 Cluster at 70% sequence identity; select up to 12, max two per cluster, preferring higher score and arm balance (at least 6 Arm A when available). If fewer than 12 Tier A/B pass, write the smaller panel and an explicit shortfall note; never promote rejected candidates.
 
 - [ ] **Step 3: Run, test, and inspect the panel**
@@ -605,13 +614,14 @@ source /home/ubuntu/Public/djy-pd10-proj/env.sh
 "$PYMPL_PY" bin/binder_rank.py --rfd4 binder/analysis/rfd4_designs.tsv \
   --af3 binder/analysis/af3_qc/qc_summary.tsv \
   --contrast binder/analysis/af3_qc/mt_wt_contrast.tsv \
+  --cofold binder/analysis/af3_qc/af3_cofold_scores.tsv \
   --rosetta binder/analysis/rosetta_scores.tsv \
   --out binder/analysis/final_ranking.tsv \
   --panel binder/final/panel.tsv --fasta binder/final/panel.fasta --panel-size 12
 "$PYMPL_PY" -m unittest discover -s binder/tests -p 'test_binder_pipeline.py' -v
 head -15 binder/final/panel.tsv
 ```
-Expected: unittest passes; `panel.tsv` has ≤12 rows, unique sequences, ≤2 per cluster; every panel row has a provisional tier (finalized in Task 11), MT/WT/Rosetta/developability evidence or an explicit Tier-B missing-evidence note.
+Expected: unittest passes; `panel.tsv` has ≤12 rows, unique sequences, ≤2 per cluster; every panel row has a provisional tier (finalized in Task 11), AF3-CIS/AF3-Specificity/MT/WT/Rosetta/developability evidence or an explicit Tier-B missing-evidence note.
 
 - [ ] **Step 4: Commit ranking code and panel tables**
 
@@ -626,7 +636,7 @@ git commit -m "rank p53 Y220D pMHC minibinder candidates and select panel" -- bi
 
 **Files:**
 - Create: `bin/binder_pymol_sessions.py`
-- Outputs: `binder/af3/confirm_in/`, `binder/af3/out/<candidate>_MT_confirm/`, `<candidate>_WT_confirm/`, `binder/analysis/af3_confirm_qc/`, `binder/final/candidates/`, `binder/final/handoff.md`
+- Outputs: `binder/af3/confirm_in/`, `binder/af3/out/<candidate>_{MT,WT,AA,apo}_confirm/`, `binder/analysis/af3_confirm_qc/`, `binder/final/candidates/`, `binder/final/handoff.md`
 
 **Interfaces:**
 - Consumes: final panel top 8, AF3/QC scripts, PyMOL environment
@@ -637,12 +647,12 @@ git commit -m "rank p53 Y220D pMHC minibinder candidates and select panel" -- bi
 Create a top-8 TSV from `binder/final/panel.tsv` (columns `candidate_id,binder_sequence`), then:
 ```bash
 "$PYMPL_PY" bin/binder_prepare.py af3-inputs \
-  --selected binder/final/top8.tsv --states MT,WT \
-  --seeds 11,23,37,53,71 --tag-suffix _confirm \
+  --selected binder/final/top8.tsv --states MT,WT,AA \
+  --seeds 11,23,37,53,71 --tag-suffix _confirm --include-apo \
   --out-dir binder/af3/confirm_in
 for j in binder/af3/confirm_in/*.json; do bash binder/run_af3_binder.sh "$j"; done
 ```
-Expected: 16 output directories (8 candidates × MT/WT), 5 model/confidence files each, no failed seeds. Rerun `bin/binder_af3_qc.py` with `--af3-out binder/af3/out --out binder/analysis/af3_confirm_qc` (the script must include the `_confirm` tag family and keep it separate from the 3-seed screen tables) and compare the 5-seed summary with the 3-seed screen. Update `binder/final/panel.tsv` with final tiers: Tier A requires all Task 10 criteria plus 5-seed P4/P5 contacts in ≥3/5 seeds, binder pLDDT ≥80, ipTM ≥0.80, and min_ipae ≤1.5 Å; downgrade any regression to Tier B or remove it and record `confirmation_status`/`downgrade_reason`.
+Expected: 32 output directories (8 candidates × MT/WT/AA/apo), 5 model/confidence files each (apo is single-chain D), no failed seeds. Rerun `bin/binder_af3_qc.py` with `--af3-out binder/af3/out --out binder/analysis/af3_confirm_qc` (the script must include the `_confirm` tag family and keep it separate from the 3-seed screen tables) and compare the 5-seed summary with the 3-seed screen. Update `binder/final/panel.tsv` with final tiers: Tier A requires all Task 10 criteria plus 5-seed P4/P5 contacts in ≥3/5 seeds, binder pLDDT ≥80, ipTM ≥0.80, min_ipae ≤1.5 Å, `AF3-CIS_MT ≥70`, and `AF3-Specificity ≥60`; downgrade any regression to Tier B or remove it and record `confirmation_status`/`downgrade_reason`.
 
 - [ ] **Step 2: Generate PyMOL sessions for the final candidates**
 
@@ -653,22 +663,22 @@ Implement `bin/binder_pymol_sessions.py` with CLI:
   --ref binder/prep/target_MT_9LLU.pdb \
   --out binder/final/candidates
 ```
-For each panel candidate, load representative MT and WT models, align target A/B/C Cα atoms to `target_MT_9LLU.pdb`, color chains A/B/C/D distinctly, show peptide P4/P5/P8 as sticks, save `<candidate>/<candidate>.pse`, and write `binder/final/candidates/pymol_metrics.tsv` with target-alignment RMSD, peptide RMSD, and P4/P5/P8 CA deviations. Expected: one session and one metrics row per panel candidate; all target-alignment RMSDs <1.5 Å or flagged for review.
+For each panel candidate, load representative MT, WT, and AA models (and optionally the apo binder), align target A/B/C Cα atoms to `target_MT_9LLU.pdb`, color chains A/B/C/D distinctly, show peptide P4/P5/P8 as sticks, save `<candidate>/<candidate>.pse`, and write `binder/final/candidates/pymol_metrics.tsv` with target-alignment RMSD, peptide RMSD, and P4/P5/P8 CA deviations. Expected: one session and one metrics row per panel candidate; all target-alignment RMSDs <1.5 Å or flagged for review.
 
 - [ ] **Step 3: Write the handoff document**
 
 Create `binder/final/handoff.md` containing:
 - target definition and PDB provenance (`9LLU`, `21GJ`, `21EX`);
-- final panel table with candidate id, binder sequence, tier, MT/WT AF3 metrics, P4/P5 contacts, Rosetta ddG, developability flags, and clone-ready FASTA pointer;
-- confirmation status for each candidate (5-seed pass/regression), PyMOL session path, and caveats (AF3 is not affinity; WT counter-screen is computational);
+- final panel table with candidate id, binder sequence, tier, `AF3-CIS_MT`, `AF3-Specificity`, MT/WT/AA AF3 metrics, apo foldability/self-consistency, P4/P5 contacts, Rosetta ddG, developability flags, and clone-ready FASTA pointer;
+- confirmation status for each candidate (5-seed pass/regression), PyMOL session path, and caveats (AF3 is not affinity; WT and AA counter-screens are computational);
 - recommended experimental order: Tier A first, Tier B backups; include a short list of controls (MT pMHC, WT pMHC) and note that experimental SPR/yeast-display specificity is required.
 Expected: every panel row has a corresponding FASTA record, candidate directory, and explicit evidence or missing-evidence note.
 
 - [ ] **Step 4: Commit the handoff artifacts**
 
 ```bash
-git add -- bin/binder_pymol_sessions.py binder/final/panel.tsv binder/final/panel.fasta binder/final/handoff.md binder/final/candidates/pymol_metrics.tsv binder/analysis/af3_confirm_qc/qc_summary.tsv
-git commit -m "confirm and package p53 Y220D pMHC minibinder panel" -- bin/binder_pymol_sessions.py binder/final/panel.tsv binder/final/panel.fasta binder/final/handoff.md binder/final/candidates/pymol_metrics.tsv binder/analysis/af3_confirm_qc/qc_summary.tsv
+git add -- bin/binder_pymol_sessions.py binder/final/panel.tsv binder/final/panel.fasta binder/final/handoff.md binder/final/candidates/pymol_metrics.tsv binder/analysis/af3_confirm_qc/qc_summary.tsv binder/analysis/af3_confirm_qc/af3_cofold_scores.tsv
+git commit -m "confirm and package p53 Y220D pMHC minibinder panel" -- bin/binder_pymol_sessions.py binder/final/panel.tsv binder/final/panel.fasta binder/final/handoff.md binder/final/candidates/pymol_metrics.tsv binder/analysis/af3_confirm_qc/qc_summary.tsv binder/analysis/af3_confirm_qc/af3_cofold_scores.tsv
 ```
 
 ---
@@ -698,7 +708,7 @@ Expected: py_compile succeeds; unittest passes; panel/FASTA/handoff non-empty; F
 
 - [ ] **Step 2: Check scientific gates against the final panel**
 
-Verify for every Tier-A row: binder length 55–90, MT binder pLDDT ≥80, MT ipTM ≥0.80, MT min_ipae ≤1.5 Å, P4/P5 contacts in ≥3/5 confirmation seeds, WT P4 contact lost, `ddG_WT_minus_MT ≥2`, developability gates pass, and ≤2 per cluster. Verify every Tier-B row has an explicit missing-evidence note. Verify no panel candidate fails target preservation or includes TCR D/E.
+Verify for every Tier-A row: binder length 55–90, MT binder pLDDT ≥80, MT ipTM ≥0.80, MT min_ipae ≤1.5 Å, P4/P5 contacts in ≥3/5 confirmation seeds, `AF3-CIS_MT ≥70`, `AF3-Specificity ≥60`, AA P4/P5 contact loss, WT P4 contact lost, `ddG_WT_minus_MT ≥2`, developability gates pass, and ≤2 per cluster. Verify every Tier-B row has an explicit missing-evidence note. Verify no panel candidate fails target preservation or includes TCR D/E.
 
 - [ ] **Step 3: Report result and stop without modifying existing TCR work**
 

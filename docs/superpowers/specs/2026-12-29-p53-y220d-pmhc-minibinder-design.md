@@ -42,6 +42,11 @@ Primary binding site: the central peptide surface around P4 Asp and P5 Glu,
 with optional inclusion of P8 Glu in a secondary arm. The design should require
 direct peptide engagement; an HLA-only binder is not a successful pMHC binder.
 
+AF3 co-folding controls use the same target chains A/B/C and binder chain D with
+three peptide states: MT `VVPDEPPEV`, WT `VVPYEPPEV`, and the double-alanine
+negative control AA `VVPAAPPEV` (P4 Ala/P5 Ala). A binder-only apo co-fold is also
+run to test foldability and apo-to-holo self-consistency.
+
 ## 3. Goals, non-goals, and success criteria
 
 ### Goals
@@ -51,8 +56,11 @@ direct peptide engagement; an HLA-only binder is not a successful pMHC binder.
 2. Prefer binders that directly contact P4 Asp and P5 Glu and discriminate MT
    from WT pMHC.
 3. Validate candidate sequences with the project's AlphaFold 3 single-sequence
-   co-folding pipeline on both MT and WT pMHC.
-4. Deliver a final ranked panel of up to 12 diverse candidates with sequences,
+   co-folding pipeline on MT, WT, and P4A/P5A negative-control pMHC, plus a
+   binder-only apo fold.
+4. Score co-folded complexes with explicit, reproducible interaction and
+   specificity metrics (AF3-CIS and AF3-Specificity) before ranking.
+5. Deliver a final ranked panel of up to 12 diverse candidates with sequences,
    structures, QC plots, interface scores, specificity evidence, and a handoff
    table for experimental testing.
 
@@ -72,14 +80,15 @@ A candidate is **Tier A** when all of the following hold:
 - RFD4 design is valid: 55–90 aa binder, canonical protein sequence, target
   A/B/C preserved, zero 1.5 Å inter-residue clashes, and hotspot contact to P4
   Asp and P5 Glu.
-- MT AF3 validation (5 seeds): binder median pLDDT ≥80, interface ipTM ≥0.80,
-  minimum binder→target interface PAE ≤1.5 Å, binder RMSD after target
-  alignment to the RFD4 design ≤2.5 Å, and P4 Asp plus P5 Glu side-chain
-  contacts in at least 3 of 5 seeds.
-- WT counter-screen: loss of the P4 Asp/P5 Glu contact pattern and either a
-  ≥10-point drop in interface pLDDT or ≥0.10 drop in interface ipTM, supported
-  by a PyRosetta P4 Asp→Tyr interface destabilization of at least 2 REU where
-  the calculation is well behaved.
+- MT AF3 co-folding validation (5 seeds): binder median pLDDT ≥80, interface
+  ipTM ≥0.80, minimum binder→target interface PAE ≤1.5 Å, binder RMSD after
+  target alignment to the RFD4 design ≤2.5 Å, P4 Asp plus P5 Glu side-chain
+  contacts in at least 3 of 5 seeds, and AF3 co-folding interaction score
+  `AF3-CIS_MT ≥70`.
+- Specificity counter-screens: WT and P4A/P5A (AA) co-folds lose the P4/P5
+  contact pattern and have lower interface confidence; `AF3-Specificity ≥60`
+  using the MT-versus-WT contrast defined below, supported by a PyRosetta P4
+  Asp→Tyr interface destabilization of at least 2 REU where well behaved.
 - Developability triage: GRAVY ≤0.1, net charge between −10 and +10, ≤1 Cys,
   no N-glycosylation sequon, and no low-complexity/homopolymer red flag.
 - Cluster diversity: at most two Tier-A designs from one sequence/structure
@@ -143,11 +152,72 @@ expandable new chain of length 55–90.
 2. Deduplicate and cluster; select up to 40 diverse candidates for AF3-MT.
 3. Run AF3-MT initially with 3 seeds (11, 37, 71), one diffusion sample per
    seed, sequence-only inputs with empty MSA/templates.
-4. Run AF3-WT only for MT screen passers. Compare interface metrics, hotspot
-   contact loss, and peptide contacts.
-5. Rescore MT and WT models with PyRosetta and run sequence developability.
-6. Rank, cluster, select 12 candidates, and run 5-seed AF3 confirmation on the
-   top 8 before final handoff.
+4. Run AF3-WT, AF3-AA, and binder-only apo co-folds only for MT screen passers.
+   Compare interface metrics, hotspot contact loss, and peptide contacts.
+5. Compute AF3-CIS (interaction quality) and AF3-Specificity (MT versus WT/AA)
+   from the co-folded models; rescore with PyRosetta and run developability.
+6. Rank, cluster, select 12 candidates, and run 5-seed AF3 confirmation
+   (MT, WT, AA, and apo) on the top 8 before final handoff.
+
+### AF3 co-folding verification and scores
+
+AF3 co-folding is the independent interaction test; the RFD4 generated pose is
+not itself counted as validation evidence. For each candidate, AF3 is run in
+single-sequence empty-MSA mode with one diffusion sample per seed on:
+
+- **MT:** chains A/B/C (HLA-A*02:01, β2m, `VVPDEPPEV`) plus binder D;
+- **WT:** chains A/B/C (`VVPYEPPEV`) plus binder D;
+- **AA:** chains A/B/C (`VVPAAPPEV`, P4 Ala/P5 Ala) plus binder D;
+- **apo:** binder D alone.
+
+Screen runs use seeds 11/37/71; final confirmation uses seeds 11/23/37/53/71.
+For every state, parse binder and interface pLDDT, ipTM, PAE matrix, paired
+confidence, contacts within 4.0 Å, P4/P5/P8 side-chain contact fractions across
+seeds, binder RMSD after target A/B/C alignment to the RFD4 design, apo binder
+pLDDT, and apo-to-holo binder CA RMSD after binder alignment.
+
+**AF3 co-folding interaction score (`AF3-CIS`, 0–100; higher is better):**
+
+```text
+interface_confidence = 20*clip(iptm/0.90,0,1)
+                     + 10*clip((interface_plddt-60)/30,0,1)
+                     + 10*clip((5.0-min_ipae)/3.5,0,1)
+design_agreement     = 20*clip((4.0-binder_rmsd)/2.0,0,1)
+hotspot_engagement   = 10*frac_P4 + 10*frac_P5 + 5*frac_any_peptide_contact
+apo_self_consistency = 10*clip((apo_plddt-60)/30,0,1)
+                     + 5*clip((3.0-apo_holo_rmsd)/2.0,0,1)
+AF3-CIS              = interface_confidence + design_agreement
+                     + hotspot_engagement + apo_self_consistency
+```
+
+`clip(x,0,1)` truncates to [0,1]. `frac_P4`, `frac_P5`, and
+`frac_any_peptide_contact` are fractions of seeds with a binder-to-peptide
+side-chain heavy-atom contact within 4.0 Å. `min_ipae` is the minimum over
+binder residues of mean PAE to target A/B/C residues in Å. The same formula is
+evaluated for WT and AA as `AF3-CIS_WT` and `AF3-CIS_AA` using each state's
+interface/contact terms and the candidate's apo term; only `AF3-CIS_MT` is a
+Tier-A gate, while the WT/AA values are retained as comparators.
+
+**AF3 specificity score (`AF3-Specificity`, 0–100):**
+
+```text
+delta_interface_plddt = MT_interface_plddt - WT_interface_plddt
+delta_iptm             = MT_iptm - WT_iptm
+delta_min_ipae         = WT_min_ipae - MT_min_ipae
+P4_loss                = 1 if MT_frac_P4 >= 0.66 and WT_frac_P4 <= 0.33 else 0
+AA_loss                = 1 if (MT_interface_plddt - AA_interface_plddt >= 10
+                              or MT_iptm - AA_iptm >= 0.10)
+                              and AA_frac_P4 <= 0.33 and AA_frac_P5 <= 0.33 else 0
+AF3-Specificity = 100 * mean(clip(delta_interface_plddt/15,0,1),
+                             clip(delta_iptm/0.20,0,1),
+                             clip(delta_min_ipae/2.0,0,1),
+                             P4_loss, AA_loss)
+```
+
+Tier A also requires `AF3-CIS_MT ≥70` and `AF3-Specificity ≥60`; the composite
+ranking uses AF3-CIS, AF3-Specificity, PyRosetta specificity, and
+developability. These scores prioritize computational candidates and are not
+affinity measurements.
 
 ## 6. Constraints and risks
 
