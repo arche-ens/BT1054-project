@@ -7,7 +7,9 @@ if [ "$#" -lt 1 ]; then
 fi
 source /home/ubuntu/Public/djy-pd10-proj/env.sh
 P="${P:-/home/ubuntu/Public/djy-pd10-proj}"
-mkdir -p "$P/binder/af3/out" "$P/binder/logs"
+OUT_ROOT="${AF3_OUT_ROOT:-$P/binder/af3/out}"
+LOG_DIR="${AF3_LOG_DIR:-$P/binder/logs}"
+mkdir -p "$OUT_ROOT" "$LOG_DIR"
 for j in "$@"; do
   json_path=$(realpath "$j")
   if [ ! -f "$json_path" ]; then
@@ -15,12 +17,12 @@ for j in "$@"; do
     exit 1
   fi
   tag=$(basename "$json_path" .json)
-  outdir="$P/binder/af3/out/$tag"
+  outdir="$OUT_ROOT/$tag"
   if [ -e "$outdir" ]; then
     echo "ERROR: refusing to overwrite existing output directory: $outdir" >&2
     exit 1
   fi
-  log="$P/binder/logs/${tag}.af3.log"
+  log="$LOG_DIR/${tag}.af3.log"
   echo "AF3 START $tag $(date -Iseconds)"
   (
     cd "$AF3_HOME"

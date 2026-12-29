@@ -1,0 +1,21 @@
+{
+ "name": "B_s301_r06_apo",
+ "dialect": "alphafold3",
+ "version": 3,
+ "modelSeeds": [
+  11,
+  37,
+  71
+ ],
+ "sequences": [
+  {
+   "protein": {
+    "id": "D",
+    "sequence": "LREEVKTFLEMLTEKLTDTATQIAKTLYKEAEDSTTVEQFAQDLVTKFTSLGYSTSADIVKETYDEYLAN",
+    "templates": [],
+    "unpairedMsa": "",
+    "pairedMsa": ""
+   }
+  }
+ ]
+}
