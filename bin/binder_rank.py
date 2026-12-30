@@ -49,7 +49,7 @@ def keyed(rows, key="candidate_id"):
 
 
 def evaluate_candidate(rfd4, mt, wt, aa, contrast, cofold, rosetta,
-                       contact_min_frac=2.0 / 3.0, rescue=False):
+                       contact_min_frac=2.0 / 3.0, rescue=False, min_ipae_max=1.5):
     mt = mt or {}
     wt = wt or {}
     aa = aa or {}
@@ -104,11 +104,14 @@ def evaluate_candidate(rfd4, mt, wt, aa, contrast, cofold, rosetta,
         mt_ok = False; reasons.append("MT ipTM<0.80 or missing")
     if mt_ipae is None:
         mt_ok = False; reasons.append("MT min_ipae missing")
-    elif mt_ipae > 1.5:
-        if rescue:
+    elif rescue:
+        if mt_ipae > 1.5:
             extra_missing.append("AF3 min_ipae>1.5 (template-rescue PAE scale)")
-        else:
-            mt_ok = False; reasons.append("MT min_ipae>1.5 or missing")
+    elif mt_ipae > float(min_ipae_max):
+        mt_ok = False
+        reasons.append("MT min_ipae>%g or missing" % float(min_ipae_max))
+    elif mt_ipae > 1.5:
+        extra_missing.append("AF3 min_ipae=%.2f>1.5 (native AF3 PAE scale; configured gate %.1f A)" % (mt_ipae, float(min_ipae_max)))
     if mt_rmsd is None or mt_rmsd > 2.5:
         mt_ok = False; reasons.append("MT binder_rmsd>2.5 or missing")
     if mt_p4 is None or mt_p4 < contact_min_frac - 1e-9:
@@ -290,6 +293,8 @@ def main(argv=None):
     ap.add_argument("--shortfall-out", type=Path, default=None)
     ap.add_argument("--rescue", action="store_true",
                     help="waive AF3 min_ipae gate for target-templated rescue PAE scale")
+    ap.add_argument("--min-ipae-max", type=float, default=1.5,
+                    help="MT min_ipae gate in Angstrom (native LocalFold AF3 PAE calibration)")
     args = ap.parse_args(argv)
     rfd4_rows = read_tsv(args.rfd4)
     af3_rows = read_tsv(args.af3)
@@ -327,11 +332,13 @@ def main(argv=None):
             contact_frac = 2.0 / 3.0
         rosetta = screen_rosetta.get(cid, {})
         ev = evaluate_candidate(rr, mt, wt, aa, contrast, cofold, rosetta,
-                                contact_min_frac=contact_frac, rescue=args.rescue)
+                                contact_min_frac=contact_frac, rescue=args.rescue,
+                                min_ipae_max=args.min_ipae_max)
         screen_ev = evaluate_candidate(rr, screen_sum.get((cid, "MT")), screen_sum.get((cid, "WT")),
                                        screen_sum.get((cid, "AA")), screen_contrast.get(cid, {}),
                                        screen_cofold.get(cid, {}), screen_rosetta.get(cid, {}),
-                                       contact_min_frac=2.0 / 3.0, rescue=args.rescue)
+                                       contact_min_frac=2.0 / 3.0, rescue=args.rescue,
+                                       min_ipae_max=args.min_ipae_max)
         if use_confirm:
             if ev["tier"] == screen_ev["tier"]:
                 conf_status = "confirmed_5seed" if ev["tier"] == "A" else "confirmation_%s" % ev["tier"]

@@ -1,0 +1,1 @@
+candidate_id	arm	tier	score	AF3-CIS_MT	AF3-Specificity	ddG_WT_minus_MT	developability	rosetta_specificity	mt_binder_plddt_median	mt_iptm_median	mt_min_ipae_median	mt_binder_rmsd_median	mt_contact_P4_frac	mt_contact_P5_frac	wt_P4_contact_lost	aa_P4_lost	aa_P5_lost	cluster_id	reason	missing_evidence	confirmation_status	downgrade_reason	binder_sequence	binder_length

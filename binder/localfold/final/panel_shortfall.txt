@@ -1,0 +1,1 @@
+Panel shortfall: selected 0 of requested 12 candidates; 0 Tier A/B eligible.
