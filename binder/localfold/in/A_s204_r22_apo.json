@@ -1,0 +1,21 @@
+{
+ "name": "A_s204_r22_apo",
+ "dialect": "alphafold3",
+ "version": 3,
+ "modelSeeds": [
+  11,
+  37,
+  71
+ ],
+ "sequences": [
+  {
+   "protein": {
+    "id": "D",
+    "sequence": "APSNLSATVSGSSVTLTWDPASLSTFYRVYYRKQGEDWKSTDVSSSTSITLTDLSSGLYEFFVKDNHDKWSEPSKTTV",
+    "templates": [],
+    "unpairedMsa": "",
+    "pairedMsa": ""
+   }
+  }
+ ]
+}

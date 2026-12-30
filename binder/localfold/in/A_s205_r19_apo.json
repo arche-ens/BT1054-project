@@ -1,0 +1,21 @@
+{
+ "name": "A_s205_r19_apo",
+ "dialect": "alphafold3",
+ "version": 3,
+ "modelSeeds": [
+  11,
+  37,
+  71
+ ],
+ "sequences": [
+  {
+   "protein": {
+    "id": "D",
+    "sequence": "SLTLTAPSSVAFGQPLTLHWEAHDFEPTHYLLYRRKSSETAWTQLARLPPSQTSYTVESGLEPNTTYFYKLVAYNGTKFLESEPVSVTVS",
+    "templates": [],
+    "unpairedMsa": "",
+    "pairedMsa": ""
+   }
+  }
+ ]
+}
