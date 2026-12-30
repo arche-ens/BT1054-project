@@ -35,10 +35,25 @@ def fmt(v):
     return str(v)
 
 
-def find_model(af3_out, cid, state):
+def find_model(af3_out, cid, state, layout="af3"):
     for tag in ("%s_%s_confirm" % (cid, state), "%s_%s" % (cid, state)):
         tdir = Path(af3_out) / tag
         if not tdir.exists():
+            continue
+        if layout == "localfold":
+            best = None
+            for seed, sample, mp, cp, sp, rel in qc.localfold_seed_models(tdir):
+                score = -1e9
+                spath = Path(sp)
+                if spath.exists():
+                    try:
+                        score = float(json.loads(spath.read_text()).get("ranking_score", -1e9))
+                    except Exception:
+                        pass
+                if best is None or score > best[0]:
+                    best = (score, mp)
+            if best is not None:
+                return best[1]
             continue
         best = None
         for mdir in sorted(tdir.rglob("seed-*_sample-*")):
@@ -64,7 +79,7 @@ def find_model(af3_out, cid, state):
 
 
 def alignment_metrics(model_path, ref_ca):
-    residues = qc.parse_model_cif(model_path)
+    residues = qc.parse_model(model_path)
     try:
         m_tgt = np.vstack([qc.ca_coords(qc.ordered_residues(residues, ch)) for ch in ("A", "B", "C")])
         r_tgt = np.vstack([ref_ca[ch] for ch in ("A", "B", "C")])
@@ -89,6 +104,7 @@ def main(argv=None):
     ap.add_argument("--panel", type=Path, required=True)
     ap.add_argument("--af3-out", type=Path, required=True)
     ap.add_argument("--ref", type=Path, required=True)
+    ap.add_argument("--layout", choices=["af3", "localfold"], default="af3")
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args(argv)
     with args.panel.open() as fh:
@@ -100,7 +116,7 @@ def main(argv=None):
     rows = []
     for row in panel:
         cid = row["candidate_id"]
-        models = {st: find_model(args.af3_out, cid, st) for st in ("MT", "WT", "AA", "apo")}
+        models = {st: find_model(args.af3_out, cid, st, layout=args.layout) for st in ("MT", "WT", "AA", "apo")}
         mrow = {"candidate_id": cid}
         for st in ("MT", "WT", "AA", "apo"):
             mrow["%s_model" % st.lower()] = models[st] or ""
