@@ -1,0 +1,6 @@
+source	chain	fractional_operation	note
+9LLU	A	x,y,z	pMHC heavy chain reference frame
+9LLU	B	x,y,z	beta2m reference frame
+9LLU	C	x,y,z	MT peptide reference frame
+9LLU	D	-x,y,-z	TCR alpha; crystal symmetry applied
+9LLU	E	-x-1/2,y-1/2,-z-1/2	TCR beta; crystal symmetry applied

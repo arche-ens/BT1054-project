@@ -1,0 +1,5939 @@
+{
+  "metadata": {
+    "file_suffix": "pdf",
+    "producer": {
+      "name": "mineru",
+      "version": "4.1.3"
+    },
+    "document": {
+      "title": "Structural basis for T-cell receptor recognition of p53Y220D, a human cancer neoantigen",
+      "authors": [
+        "Duan, Z.",
+        "Zhao, J.",
+        "Wu, J.",
+        "Zhang, Y.",
+        "Yuan, P.",
+        "Zeng, Y.",
+        "Jin, H.",
+        "Mariuzza, R.A.",
+        "Wu, D."
+      ],
+      "subject": "T-CELL RECEPTORS",
+      "keywords": [
+        "T-CELL RECEPTORS",
+        "CANCER NEOANTIGENS",
+        "MHC",
+        "X-RAY CRYSTALLOGRAPHY",
+        "P53"
+      ],
+      "description": "Adoptive cell therapy (ACT) with tumor-specific T cells can mediate durable cancer regression. The main target of tumor-specific T cells are neoantigens resulting from mutations in self-antigens over the course of malignant transformation. To understand T-cell recognition of cancer neoantigens at the atomic level, we studied a T-cell receptor (TCR 4414A) that recognizes a neoepitope arising from a driver mutation in the p53 oncogene (p53Y220D) presented by HLA-A2. Here, we report the structure of TCR 4414A bound to HLA-A2 and p53Y220D, as well as structures of unbound wild-type and mutant p53–HLA-A2 ligands. The structures reveal that the Y220D mutation induces a conformational change in the p53Y220D neoepitope that is detected by TCR 4414A, thereby rendering a normally cryptic self-peptide visible to T cells. The TCR minimizes interactions with the N- and C-terminal portions of p53Y220D, which are identical in mutant and wild-type peptides, and instead focuses on the Y220D driver mutation at the peptide center. In this way, TCR 4414A achieves highly specific recognition of mutant over wild-type p53, a critical parameter for avoiding off-target toxicities in ACT.",
+      "languages": [
+        "en"
+      ],
+      "identifiers": [
+        "doi:10.1107/S2059798326007564"
+      ],
+      "publisher": "International Union of Crystallography",
+      "created_at": "2026-08-14T12:00:00Z",
+      "modified_at": "2026-08-28T17:06:04+01:00",
+      "creator_application": "pdftk 3.0.0 - www.pdftk.com",
+      "producer_application": "International Union of Crystallography",
+      "page_count": 11,
+      "page_count_kind": "physical"
+    }
+  },
+  "extensions": {
+    "mineru": {
+      "tier": "standard",
+      "parse_mode": "txt"
+    },
+    "docvortex_layout": {
+      "version": 1,
+      "pages": [
+        {
+          "page_idx": 0,
+          "width_pt": 609.676025390625,
+          "height_pt": 793.7009887695312
+        },
+        {
+          "page_idx": 1,
+          "width_pt": 609.676025390625,
+          "height_pt": 793.7009887695312
+        },
+        {
+          "page_idx": 2,
+          "width_pt": 609.676025390625,
+          "height_pt": 793.7009887695312
+        },
+        {
+          "page_idx": 3,
+          "width_pt": 609.676025390625,
+          "height_pt": 793.7009887695312
+        },
+        {
+          "page_idx": 4,
+          "width_pt": 609.676025390625,
+          "height_pt": 793.7009887695312
+        },
+        {
+          "page_idx": 5,
+          "width_pt": 609.676025390625,
+          "height_pt": 793.7009887695312
+        },
+        {
+          "page_idx": 6,
+          "width_pt": 609.676025390625,
+          "height_pt": 793.7009887695312
+        },
+        {
+          "page_idx": 7,
+          "width_pt": 609.676025390625,
+          "height_pt": 793.7009887695312
+        },
+        {
+          "page_idx": 8,
+          "width_pt": 609.676025390625,
+          "height_pt": 793.7009887695312
+        },
+        {
+          "page_idx": 9,
+          "width_pt": 609.676025390625,
+          "height_pt": 793.7009887695312
+        },
+        {
+          "page_idx": 10,
+          "width_pt": 609.676025390625,
+          "height_pt": 793.7009887695312
+        }
+      ]
+    }
+  },
+  "pages": [
+    {
+      "page_idx": 0,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.07,
+            0.044,
+            0.246,
+            0.064
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "research papers"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "index": 1,
+          "bbox": [
+            0.884,
+            0.03,
+            0.928,
+            0.064
+          ],
+          "content": []
+        },
+        {
+          "type": "image",
+          "index": 2,
+          "bbox": [
+            0.071,
+            0.089,
+            0.133,
+            0.143
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 2,
+              "bbox": [
+                0.071,
+                0.089,
+                0.133,
+                0.143
+              ],
+              "image_path": "images/page_0_image_2.jpg",
+              "content": ""
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 3,
+          "bbox": [
+            0.139,
+            0.099,
+            0.24,
+            0.132
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "STRUCTURAL BIOLOGY"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 4,
+          "bbox": [
+            0.07,
+            0.147,
+            0.157,
+            0.159
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "ISSN 2059-7983"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 5,
+          "bbox": [
+            0.068,
+            0.225,
+            0.19,
+            0.251
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Received 6 June 2026 Accepted 23 July 2026"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 6,
+          "bbox": [
+            0.068,
+            0.273,
+            0.301,
+            0.298
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Edited by B. Kobe, University of Queensland, Australia"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 7,
+          "bbox": [
+            0.069,
+            0.311,
+            0.258,
+            0.324
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "‡ These authors contributed equally."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 8,
+          "bbox": [
+            0.068,
+            0.336,
+            0.311,
+            0.362
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Keywords:",
+              "styles": [
+                "bold"
+              ]
+            },
+            {
+              "type": "text",
+              "content": " "
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/full_search?words=T-cell%20receptors&Action=Search",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "T-cell receptors;"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": " "
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/full_search?words=cancer%20neoantigens&Action=Search",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "cancer neoantigens;"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": " "
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/full_search?words=MHC&Action=Search",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "MHC;"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": " "
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/full_search?words=X-ray%20crystallography&Action=Search",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "X-ray crystallography;"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": " "
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/full_search?words=p53&Action=Search",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "p53."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 9,
+          "bbox": [
+            0.068,
+            0.372,
+            0.31,
+            0.412
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "PDB references:",
+              "styles": [
+                "bold"
+              ]
+            },
+            {
+              "type": "text",
+              "content": " "
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdb&pdbId=21ex",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "p53"
+                },
+                {
+                  "type": "text",
+                  "content": "WT",
+                  "styles": [
+                    "superscript"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "–HLA-A2, 21ex"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "; "
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdb&pdbId=21gj",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "p53"
+                },
+                {
+                  "type": "text",
+                  "content": "Y220D",
+                  "styles": [
+                    "superscript"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "–HLA-A2, 21gj"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "; "
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdb&pdbId=9llu",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "TCR 4414A bound to p53"
+                },
+                {
+                  "type": "text",
+                  "content": "Y220D",
+                  "styles": [
+                    "superscript"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "–HLA-A2, 9llu"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 10,
+          "bbox": [
+            0.068,
+            0.423,
+            0.295,
+            0.45
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Supporting information:",
+              "styles": [
+                "bold"
+              ]
+            },
+            {
+              "type": "text",
+              "content": " this article has supporting information at journals.iucr.org/d"
+            }
+          ]
+        },
+        {
+          "type": "doc_title",
+          "index": 11,
+          "bbox": [
+            0.334,
+            0.085,
+            0.907,
+            0.132
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Structural basis for T-cell receptor recognition of p53"
+            },
+            {
+              "type": "text",
+              "content": "Y220D",
+              "styles": [
+                "superscript"
+              ]
+            },
+            {
+              "type": "text",
+              "content": ", a human cancer neoantigen"
+            }
+          ],
+          "level": 1
+        },
+        {
+          "type": "text",
+          "index": 12,
+          "bbox": [
+            0.333,
+            0.149,
+            0.88,
+            0.182
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/citedin?search_on=name&author_name=Duan,%20Z.",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Zhihui Duan",
+                  "styles": [
+                    "bold"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": ",",
+              "styles": [
+                "bold"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "a",
+              "styles": [
+                "bold",
+                "superscript"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "‡",
+              "styles": [
+                "bold"
+              ]
+            },
+            {
+              "type": "text",
+              "content": " "
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/citedin?search_on=name&author_name=Zhao,%20J.",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Jianfeng Zhao",
+                  "styles": [
+                    "bold"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": ",",
+              "styles": [
+                "bold"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "b",
+              "styles": [
+                "bold",
+                "superscript"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "‡",
+              "styles": [
+                "bold"
+              ]
+            },
+            {
+              "type": "text",
+              "content": " "
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/citedin?search_on=name&author_name=Wu,%20J.",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Junping Wu",
+                  "styles": [
+                    "bold"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": ",",
+              "styles": [
+                "bold"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "a",
+              "styles": [
+                "bold",
+                "superscript"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "‡",
+              "styles": [
+                "bold"
+              ]
+            },
+            {
+              "type": "text",
+              "content": " "
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/citedin?search_on=name&author_name=Zhang,%20Y.",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Yue Zhang",
+                  "styles": [
+                    "bold"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": ",a",
+              "styles": [
+                "bold"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "‡ "
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/citedin?search_on=name&author_name=Yuan,%20P.",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Ping Yuan"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": ", "
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/citedin?search_on=name&author_name=Zeng,%20Y.",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Yayun Zeng",
+                  "styles": [
+                    "bold"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": ",",
+              "styles": [
+                "bold"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "a",
+              "styles": [
+                "bold",
+                "superscript"
+              ]
+            },
+            {
+              "type": "text",
+              "content": " ",
+              "styles": [
+                "bold"
+              ]
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/citedin?search_on=name&author_name=Jin,%20H.",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Huimin Jin",
+                  "styles": [
+                    "bold"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": ",",
+              "styles": [
+                "bold"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "a",
+              "styles": [
+                "bold",
+                "superscript"
+              ]
+            },
+            {
+              "type": "text",
+              "content": " ",
+              "styles": [
+                "bold"
+              ]
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/citedin?search_on=name&author_name=Mariuzza,%20R.A.",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Roy A. Mariuzza",
+                  "styles": [
+                    "bold"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "c,d",
+              "styles": [
+                "bold",
+                "superscript"
+              ]
+            },
+            {
+              "type": "text",
+              "content": " "
+            },
+            {
+              "type": "text",
+              "content": "and",
+              "styles": [
+                "bold"
+              ]
+            },
+            {
+              "type": "text",
+              "content": " "
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/citedin?search_on=name&author_name=Wu,%20D.",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Daichao Wu",
+                  "styles": [
+                    "bold"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "a",
+              "styles": [
+                "bold",
+                "superscript"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "*"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 13,
+          "bbox": [
+            0.332,
+            0.195,
+            0.928,
+            0.259
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "a",
+              "styles": [
+                "superscript"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "Laboratory of Structural Immunology, Hengyang Medical School, University of South China, Hengyang, Hunan 421001, People’s Republic of China, "
+            },
+            {
+              "type": "text",
+              "content": "b",
+              "styles": [
+                "superscript"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "Institute of Neuroscience, Hengyang Medical College, University of South China, Hengyang, Hunan 421001, People’s Republic of China, "
+            },
+            {
+              "type": "text",
+              "content": "c",
+              "styles": [
+                "superscript"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "University of Maryland Institute for Bioscience and Biotechnology Research, Rockville, MD 20850, USA, and "
+            },
+            {
+              "type": "text",
+              "content": "d",
+              "styles": [
+                "superscript"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "Department of Cell Biology and Molecular Genetics, University of Maryland, College Park, MD 20742, USA. *Correspondence e-mail: "
+            },
+            {
+              "type": "hyperlink",
+              "url": "mailto:wudaichao@usc.edu.cn",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "wudaichao@usc.edu.cn"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 14,
+          "bbox": [
+            0.332,
+            0.279,
+            0.872,
+            0.522
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Adoptive cell therapy (ACT) with tumor-specific T cells can mediate durable cancer regression. The main target of tumor-specific T cells are neoantigens resulting from mutations in self-antigens over the course of malignant transformation. To understand T-cell recognition of cancer neoantigens at the atomic level, we studied a T-cell receptor (TCR 4414A) that recognizes a neoepitope arising from a driver mutation in the p53 oncogene (p53"
+            },
+            {
+              "type": "text",
+              "content": "Y220D",
+              "styles": [
+                "superscript"
+              ]
+            },
+            {
+              "type": "text",
+              "content": ") presented by HLA-A2. Here, we report the structure of TCR 4414A bound to HLA-A2 and p53"
+            },
+            {
+              "type": "text",
+              "content": "Y220D",
+              "styles": [
+                "superscript"
+              ]
+            },
+            {
+              "type": "text",
+              "content": ", as well as structures of unbound wild-type and mutant p53–HLA-A2 ligands. The structures reveal that the Y220D mutation induces a conformational change in the p53"
+            },
+            {
+              "type": "text",
+              "content": "Y220D",
+              "styles": [
+                "superscript"
+              ]
+            },
+            {
+              "type": "text",
+              "content": " neoepitope that is detected by TCR 4414A, thereby rendering a normally cryptic self-peptide visible to T cells. The TCR minimizes interactions with the N- and C-terminal portions of p53"
+            },
+            {
+              "type": "text",
+              "content": "Y220D",
+              "styles": [
+                "superscript"
+              ]
+            },
+            {
+              "type": "text",
+              "content": ", which are identical in mutant and wild-type peptides, and instead focuses on the Y220D driver mutation at the peptide center. In this way, TCR 4414A achieves highly specific recognition of mutant over wild-type p53, a critical parameter for avoiding off-target toxicities in ACT."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 15,
+          "bbox": [
+            0.335,
+            0.548,
+            0.455,
+            0.564
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "1. Introduction"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "image",
+          "index": 16,
+          "bbox": [
+            0.072,
+            0.783,
+            0.309,
+            0.943
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 16,
+              "bbox": [
+                0.072,
+                0.783,
+                0.309,
+                0.943
+              ],
+              "image_path": "images/page_0_image_16.jpg",
+              "content": ""
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 17,
+          "bbox": [
+            0.332,
+            0.569,
+            0.754,
+            0.856
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Adoptive cell therapy (ACT) using tumor-infiltrating lymphocytes (TILs) expanded ex vivo has been found to mediate durable cancer regression of tumors in patients with colon cancer, metastatic melanoma, breast cancer, cervical cancer and cholangiocarcinoma (Rosenberg & Restifo, 2015; Tran et al., 2016; Zacharakis et al., 2018; Stevanović et al., 2017; Pearlman et al., 2021). The therapeutic effect is primarily dependent on CD8 cytotoxic T cells (Dudley et al., 2013), which target cancer neoantigens generated by DNA alterations during malignant transformation. This targeting process is initiated by the interaction of T-cell receptors (TCRs) with peptide–MHC (pMHC) complexes, leading to T-cell proliferation and activation, and the secretion of cytokines, granzymes and perforin (Chruściel et al., 2020). Of special interest for ACT are neoantigens derived from oncogenes such as TP53 and KRAS that bear driver mutations because these mutations are tumor-specific, essential for tumor progression and generally present in every cell within the cancer (Martinov & Greenberg, 2023)."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 18,
+          "bbox": [
+            0.332,
+            0.855,
+            0.754,
+            0.947
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "TP53, which encodes the tumor suppressor p53, is inactivated in the large majority of human cancers (Gerstung et al., 2020) and is the most frequently mutated gene across all cancers (Sabapathy & Lane, 2018). Driver mutations in TP53 cause most of the hallmarks of cancer cells, including proliferation, genomic instability and metastasis (Gao et al., 2013;"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 19,
+          "bbox": [
+            0.072,
+            0.959,
+            0.118,
+            0.974
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "1082"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 20,
+          "bbox": [
+            0.133,
+            0.961,
+            0.393,
+            0.975
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://doi.org/10.1107/S2059798326007564",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "https://doi.org/10.1107/S2059798326007564"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 21,
+          "bbox": [
+            0.715,
+            0.961,
+            0.929,
+            0.975
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Acta Cryst. (2026). D82, 1082–1092"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 1,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.753,
+            0.044,
+            0.929,
+            0.064
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "research papers"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 1,
+          "bbox": [
+            0.067,
+            0.087,
+            0.489,
+            0.253
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Zehir et al., 2017). Hotspot positions include Arg175, Tyr220, Arg248, Gly245, Arg273 and Arg282, which cluster in the central DNA-binding domain of p53 and alter its DNA-binding properties (Sabapathy & Lane, 2018). Mutations at these sites are attractive candidates for targeted immunotherapy because they confer a growth advantage to cancer cells and are associated with malignant progression. In a recent clinical trial of ACT, a breast cancer patient treated with a T-cell clone specific for a neoepitope arising from the R175H driver mutation in the TP53 oncogene experienced 55% tumor regression that lasted six months (Kim et al., 2022)."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 2,
+          "bbox": [
+            0.067,
+            0.253,
+            0.49,
+            0.57
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "The immunogenicity of p53 mutations in cancer patients has been demonstrated by the detection of T-cell responses against several p53 neoepitopes, including R175H, Y220C and Y220D (Kim et al., 2022; Malekzadeh et al., 2019; Lo et al., 2019). In particular, the Y220D mutation has been validated as a statistically significant recurrent hotspot in epithelial cancer patients (Kim et al., 2022; Bauer et al., 2020). This mutation substantially compromises p53 protein stability, which causes loss of transcription capacity and defective cell proliferation suppression, and is strongly associated with a poorer patient prognosis (Bauer et al., 2020; Kato et al., 2003). Several TCRs have been isolated from TILs of epithelial cancer patients that specifically recognize a neoepitope corresponding to residues 217–225 of "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathrm { p } 5 3 ^ { \\mathrm { \\widetilde { Y } 2 2 0 D } }"
+            },
+            {
+              "type": "text",
+              "content": " (Kim et al., 2022). This neoepitope includes the Tyr-to-Asp mutation at position 220 "
+            },
+            {
+              "type": "equation_inline",
+              "content": "( \\mathrm { { } ^ { 2 \\dot { 1 } 7 } V \\dot { V } P }"
+            },
+            {
+              "type": "text",
+              "content": " "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathbf { D } \\mathrm { E P P E V } ^ { 2 2 5 }"
+            },
+            {
+              "type": "text",
+              "content": " ; mutant amino acid in bold). The TCRs are restricted by the prevalent MHC class I allele HLA-A*02:01 and do not recognize the wild-type p53 epitope. These TCRs, when transduced into a patient’s peripheral blood lymphocytes for ACT, may prove effective in eliminating tumors expressing HLA-A2 and the "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathtt { p } 5 3 ^ { \\mathrm { Y 2 2 0 D } }"
+            },
+            {
+              "type": "text",
+              "content": " mutation."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 3,
+          "bbox": [
+            0.067,
+            0.569,
+            0.49,
+            0.752
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "With the objective of understanding TCR recognition of cancer neoantigens at the molecular level (Mariuzza et al., 2023), we previously determined crystal structures of "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathtt { p } 5 3 ^ { \\widehat { \\mathrm { R } 1 7 5 \\mathrm { H } } }"
+            },
+            {
+              "type": "text",
+              "content": " -specific TCRs in complex with HLA-A2 and the neoepitope "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathtt { p } 5 3 ^ { \\mathrm { R } 1 7 5 \\mathrm { H } }"
+            },
+            {
+              "type": "text",
+              "content": " (Wu et al., 2020; Wu, Gowathaman et al., 2022). Here, we report the structure of a "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathtt { p } 5 3 ^ { \\mathrm { Y 2 2 0 D } }"
+            },
+            {
+              "type": "text",
+              "content": " -specific TCR (TCR 4414A) bound to HLA-A2 and "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathrm { p } 5 3 ^ { \\mathrm { Y } 2 2 \\mathrm { 0 D } }"
+            },
+            {
+              "type": "text",
+              "content": " , as well as structures of unbound wild-type and mutant p53–HLA-A2 ligands. The structures reveal how the Y220D mutation renders a cryptic self-antigen visible to T cells and how the TCR is able to discriminate between mutant and wild-type p53 epitopes with exquisite specificity."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 4,
+          "bbox": [
+            0.068,
+            0.77,
+            0.284,
+            0.786
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "2. Experimental procedures"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "paragraph_title",
+          "index": 5,
+          "bbox": [
+            0.068,
+            0.79,
+            0.243,
+            0.806
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "2.1. Protein preparation"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 6,
+          "bbox": [
+            0.067,
+            0.809,
+            0.49,
+            0.948
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "The isolation and characterization of "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathrm { p } 5 3 ^ { \\mathrm { Y } 2 2 0 \\mathrm { D } } \\mathrm { - H L A } \\mathrm { - A } 2 \\mathrm { - }"
+            },
+            {
+              "type": "text",
+              "content": " specific TCR 4414A from patients with rectal cancer has been described previously (Kim et al., 2022). Soluble TCR 4414A for affinity measurement and structure determination was produced by in vitro folding from inclusion bodies expressed in Escherichia coli. Codon-optimized genes encoding the � and "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\beta"
+            },
+            {
+              "type": "text",
+              "content": " chains (residues 1–200 and 1–245, respectively) were synthesized ("
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://doi.org/10.1107/S2059798326007564",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Supplementary Table S5"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": ") and cloned into the expression vector pET-22b (GenScript). An interchain disul-"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 7,
+          "bbox": [
+            0.508,
+            0.087,
+            0.932,
+            0.449
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "fide "
+            },
+            {
+              "type": "equation_inline",
+              "content": "( \\mathrm { C } \\alpha \\mathrm { C y s } 1 6 1 \\mathrm { - C } \\beta \\mathrm { C y s } 1 7 3 )"
+            },
+            {
+              "type": "text",
+              "content": " was engineered to increase the folding yield of �� TCR heterodimers. The engineered � and "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\beta"
+            },
+            {
+              "type": "text",
+              "content": " chains were expressed separately as inclusion bodies in BL21(DE3) E. coli cells (Agilent Technologies). Bacteria were grown at 37�C in LB medium to an "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathrm { O D _ { 6 0 0 } }"
+            },
+            {
+              "type": "text",
+              "content": " of 0.6–0.8 and were induced with 1 mM isopropyl �-d-1-thiogalactopyranoside. After incubation for 3 h, the bacteria were harvested by centrifugation and resuspended in 50 mM Tris–HCl pH 8.0 containing 0.1 M NaCl and 2 mM EDTA. Cells were disrupted by sonication. Inclusion bodies were washed with 50 mM Tris– HCl pH 8.0, 5%(v/v) Triton X-100 and then dissolved in 8 M urea, 50 mM Tris–HCl pH 8.0, 10 mM EDTA, 10 mM DTT. For in vitro folding, the TCR � (45 mg) and � (35 mg) chains were mixed and diluted into 1 l folding buffer consisting of 5 M urea, 0.4 M l-arginine–HCl, 100 mM Tris–HCl pH 8.0, 3.7 mM cystamine, 6.6 mM cysteamine. After dialysis against 10 mM Tris–HCl pH 8.0 for 72 h at "
+            },
+            {
+              "type": "equation_inline",
+              "content": "4 ^ { \\circ } \\mathrm { C } ,"
+            },
+            {
+              "type": "text",
+              "content": " the folding mixture was concentrated 20-fold and dialyzed against 50 mM MES buffer pH 6.0. Following centrifugation to remove precipitate, the supernatant was dialyzed against 50 mM Tris–HCl pH 8.0 and concentrated 400-fold. Disulfide-linked TCR 4414A was purified using sequential Superdex 200 (20 mM Tris–HCl pH 8.0, 20 mM NaCl) and Mono Q (20 mM Tris–HCl pH 8.0, 0–1.0 M NaCl gradient) FPLC columns (GE Healthcare)."
+            }
+          ],
+          "continues_prev": true
+        },
+        {
+          "type": "text",
+          "index": 8,
+          "bbox": [
+            0.508,
+            0.449,
+            0.932,
+            0.751
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Soluble HLA-A2 loaded with wild-type p53 peptide (VVPYEPPEV) or mutant "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathtt { p } 5 3 ^ { \\mathrm { Y 2 2 0 D } }"
+            },
+            {
+              "type": "text",
+              "content": " peptide (VVPDEPPEV) was prepared by in vitro folding. The HLA-A*02:01 heavy chain (residues 1–275) and "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\beta _ { 2 1 }"
+            },
+            {
+              "type": "text",
+              "content": " microglobulin (residues 1–99) were produced separately as inclusion bodies in BL21(DE3) E. coli cells transformed by pET-26b containing the corresponding genes. Inclusion bodies were dissolved in 8 M urea, 50 mM Tris–HCl pH 8.0, 10 mM EDTA, 10 mM DTT. For in vitro folding, the HLA-A*02:01 heavy chain (40 mg), �2- microglobulin (20 mg) and wild-type or mutant p53 peptide (10 mg) (GenScript) were mixed and added dropwise to 1 l icecold folding buffer consisting of 5 M urea, 0.4 M l-arginine– HCl, 100 mM Tris–HCl pH 8.0, 5 mM EDTA, 3.7 mM cystamine, 6.6 mM cysteamine. The folding mixture was dialyzed against distilled water for 24 h and then swapped into 10 mM Tris–HCl pH 8.0 for 48 h at 4�C. After concentration, correctly folded p53–HLA-A2 and "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathtt { p } 5 3 ^ { \\mathrm { Y 2 2 0 D } } ."
+            },
+            {
+              "type": "text",
+              "content": " –HLA-A2 complexes were purified using consecutive Superdex 200 (20 mM Tris–HCl pH 8.0, 20 mM NaCl) and Mono Q columns (20 mM Tris–HCl pH 8.0, 0–1.0 M NaCl gradient)."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 9,
+          "bbox": [
+            0.508,
+            0.75,
+            0.932,
+            0.872
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "To prepare biotinylated HLA-A2, a 17-amino-acid tag (GGGLNDIFEAQKIEWHE) was added to the C-terminus of the HLA-A*0201 heavy chain. The tagged p53–HLA-A2 and "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathrm { p } 5 3 ^ { \\mathrm { Y } 2 2 \\mathrm { 0 D } } \\mathrm { - H L A } \\mathrm { - A } 2"
+            },
+            {
+              "type": "text",
+              "content": " proteins were produced as described above. Biotinylation was carried out using BirA biotin ligase (Avidity). Biotinylated proteins were separated from excess biotin on a Superdex 200 column (20 mM Tris–HCl pH 8.0, 20 mM NaCl)."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 10,
+          "bbox": [
+            0.509,
+            0.895,
+            0.794,
+            0.911
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "2.2. Surface plasmon resonance analysis"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 11,
+          "bbox": [
+            0.509,
+            0.916,
+            0.93,
+            0.947
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "The interactions of TCR 4414A with p53–HLA-A2 and "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathrm { p } 5 3 ^ { \\mathrm { Y } 2 2 \\mathrm { 0 D } } \\mathrm { - H L A } \\mathrm { - A } 2"
+            },
+            {
+              "type": "text",
+              "content": " were assessed by surface plasmon reso-"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 12,
+          "bbox": [
+            0.069,
+            0.961,
+            0.285,
+            0.975
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Acta Cryst. (2026). D82, 1082–1092"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 13,
+          "bbox": [
+            0.515,
+            0.961,
+            0.866,
+            0.975
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Zhihui Duan et al. � T-cell receptor recognition of p53"
+            },
+            {
+              "type": "text",
+              "content": "Y220D",
+              "styles": [
+                "superscript"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 14,
+          "bbox": [
+            0.881,
+            0.959,
+            0.929,
+            0.974
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "1083"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 2,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.07,
+            0.044,
+            0.246,
+            0.064
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "research papers"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "index": 3,
+          "bbox": [
+            0.069,
+            0.133,
+            0.927,
+            0.529
+          ],
+          "content": [
+            {
+              "type": "table_caption",
+              "index": 1,
+              "bbox": [
+                0.069,
+                0.099,
+                0.309,
+                0.113
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Data-collection and refinement statistics."
+                }
+              ]
+            },
+            {
+              "type": "table_caption",
+              "index": 2,
+              "bbox": [
+                0.07,
+                0.119,
+                0.423,
+                0.132
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Values in parentheses correspond to the highest resolution shell."
+                }
+              ]
+            },
+            {
+              "type": "table_body",
+              "index": 3,
+              "bbox": [
+                0.069,
+                0.133,
+                0.927,
+                0.529
+              ],
+              "image_path": "images/page_2_table_3.jpg",
+              "content": "<table><tbody><tr><td></td><td>p53<sup>Y220D</sup>-HLA-A2</td><td>p53<sup>WT</sup>-HLA-A2</td><td>TCR 4414A-p53<sup>Y220D</sup>-HLA-A2</td></tr><tr><td>PDB code</td><td>21gj</td><td>21ex</td><td>9llu</td></tr><tr><td>Data collection</td><td></td><td></td><td></td></tr><tr><td>Resolution range (A˚ )</td><td>48.14-1.83 (1.85-1.83)</td><td>43.64-2.02 (2.09-2.02)</td><td>34.77-2.87 (2.97-2.87)</td></tr><tr><td>Space group</td><td>P12<sub>1</sub>1</td><td>C121</td><td>I121</td></tr><tr><td>a, b, c (A˚ )</td><td>55.8, 79.7, 57.6</td><td>112.1, 79.5, 60.4</td><td>108.6, 44.1, 207.9</td></tr><tr><td>�, �, � (�)</td><td>90, 116.3, 90</td><td>90, 97.3, 90</td><td>90, 104.6, 90</td></tr><tr><td>Total reflections</td><td>268954 (25948)</td><td>173333 (16185)</td><td>295306 (30076)</td></tr><tr><td>Unique reflections</td><td>42236 (4306)</td><td>34454 (3352)</td><td>22341 (2206)</td></tr><tr><td>Multiplicity</td><td>6.2 (6.0)</td><td>5.0 (4.8)</td><td>13.2 (13.6)</td></tr><tr><td>Completeness (%)</td><td>97.8 (90.4)</td><td>99.8 (98.2)</td><td>99.8 (100.00)</td></tr><tr><td>Mean I/�(I)</td><td>15.3 (2.1)</td><td>21.5 (7.2)</td><td>9.6 (4.5)</td></tr><tr><td>Wilson B factor (A˚ <sup>2</sup>)</td><td>21.4</td><td>21.8</td><td>54.7</td></tr><tr><td>R<sub>merge</sub>†</td><td>0.051 (0.199)</td><td>0.070 (0.206)</td><td>0.203 (0.344)</td></tr><tr><td>CC1/2</td><td>0.999 (0.958)</td><td>0.997 (0.962)</td><td>0.993 (0.968)</td></tr><tr><td>Refinement</td><td></td><td></td><td></td></tr><tr><td>Reflections used in refinement</td><td>39341 (37490)</td><td>34445 (32738)</td><td>42595 (38767)</td></tr><tr><td>R<sub>work</sub>‡</td><td>0.164 (0.284)</td><td>0.160 (0.179)</td><td>0.266 (0.3390)</td></tr><tr><td>R<sub>free</sub>‡</td><td>0.194 (0.300)</td><td>0.188 (0.224)</td><td>0.270 (0.3676)</td></tr><tr><td>No. of protein atoms</td><td>3515</td><td>3543</td><td>6610</td></tr><tr><td>No. of waters</td><td>377</td><td>426</td><td>0</td></tr><tr><td>Protein residues</td><td>382</td><td>384</td><td>820</td></tr><tr><td>R.m.s.d. from ideality</td><td></td><td></td><td></td></tr><tr><td>Bond lengths (A˚ )</td><td>0.006</td><td>0.008</td><td>0.009</td></tr><tr><td>Bond angles (�)</td><td>1.01</td><td>1.20</td><td>2.01</td></tr><tr><td>Ramachandran plot statistics</td><td></td><td></td><td></td></tr><tr><td>Favored (%)</td><td>99</td><td>99</td><td>85</td></tr><tr><td>Allowed (%)</td><td>1</td><td>1</td><td>11.7</td></tr><tr><td>Disallowed (%)</td><td>0</td><td>0</td><td>3.3</td></tr><tr><td>Clashscore</td><td>3.1</td><td>2.2</td><td>15.9</td></tr><tr><td>Average B factor (A˚ <sup>2</sup>)</td><td></td><td></td><td></td></tr><tr><td>Overall</td><td>28.2</td><td>25.1</td><td>63.0</td></tr><tr><td>Protein</td><td>27.0</td><td>23.9</td><td>63.0</td></tr><tr><td>Waters</td><td>37.6</td><td>33.9</td><td></td></tr></tbody></table>"
+            },
+            {
+              "type": "table_footnote",
+              "index": 4,
+              "bbox": [
+                0.068,
+                0.532,
+                0.927,
+                0.556
+              ],
+              "content": [
+                {
+                  "type": "equation_inline",
+                  "content": "\\begin{array} { r } { \\mathrm { ~ i ~ } R _ { \\mathrm { m e r g e } }   =   \\sum _ { h k l } \\sum _ { i } \\left| I _ { i } ( h k l ) - \\langle I ( h k l ) \\rangle \\right| / { \\sum _ { h k l } \\sum _ { i } } } \\end{array}"
+                },
+                {
+                  "type": "text",
+                  "content": " I"
+                },
+                {
+                  "type": "text",
+                  "content": "i",
+                  "styles": [
+                    "subscript"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "ðhklÞ, where I"
+                },
+                {
+                  "type": "text",
+                  "content": "i",
+                  "styles": [
+                    "subscript"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "(hkl) is the intensity of an individual reflection and hI(hkl)i is the average intensity of that reflection. "
+                },
+                {
+                  "type": "equation_inline",
+                  "content": "活  $R _ { \\mathrm { w o r k } } \\left( R _ { \\mathrm { f r e e } } \\right) =$"
+                },
+                {
+                  "type": "text",
+                  "content": " "
+                },
+                {
+                  "type": "equation_inline",
+                  "content": "\\sum_{hkl} \\left| \\left| F_{obs} \\right| - \\left| F_{ called } \\right| \\right| / \\sum_{hkl} \\left| F_{obs} \\right| ; 5.0\\%"
+                },
+                {
+                  "type": "text",
+                  "content": " of data were used to calculate "
+                },
+                {
+                  "type": "equation_inline",
+                  "content": "R _ { \\mathrm { f r e e } } ,"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 5,
+          "bbox": [
+            0.067,
+            0.571,
+            0.489,
+            0.737
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "nance (SPR) using a BIAcore 8K+ at "
+            },
+            {
+              "type": "equation_inline",
+              "content": "2 5 ^ { \\circ } \\mathrm { C } ."
+            },
+            {
+              "type": "text",
+              "content": " Biotinylated p53–HLA-A2 or "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathrm{p}53^{\\mathrm{Y}220\\mathrm{D}}-\\mathrm{HLA}-\\mathrm{A}2"
+            },
+            {
+              "type": "text",
+              "content": " was immobilized on a streptavidin-coated BIAcore SA chip (Cytiva) at 1000 resonance units (RU). The remaining streptavidin sites were blocked with 20 mM biotin solution. An additional flow cell was injected with free biotin alone to serve as a blank control. For analysis of TCR binding, solutions containing different concentrations of TCR 4414A were flowed sequentially over chips immobilized with "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathrm{p}53-\\mathrm{HLA}-\\mathrm{A}2,\\mathrm{p}53^{\\mathrm{Y}220}-\\mathrm{HLA}-\\mathrm{A}2"
+            },
+            {
+              "type": "text",
+              "content": " or the blank. Both equilibrium and kinetic data were fitted with a 1:1 binding model using the BIAevaluation 3.1 software."
+            }
+          ],
+          "continues_prev": true
+        },
+        {
+          "type": "paragraph_title",
+          "index": 6,
+          "bbox": [
+            0.068,
+            0.76,
+            0.343,
+            0.775
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "2.3. Crystallization and data collection"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 7,
+          "bbox": [
+            0.067,
+            0.78,
+            0.49,
+            0.948
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "For crystallization of the TCR–pMHC complex, TCR 4414A was mixed with "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathtt { p } 5 3 ^ { \\mathrm { Y } 2 2 0 \\mathrm { D } } \\mathtt { - H L A } \\mathtt { - A } 2"
+            },
+            {
+              "type": "text",
+              "content": " in a 1:1 molar ratio and concentrated to 10.9 mg ml . Crystals were obtained at room temperature by vapor diffusion in hanging or sitting drops. The TCR "
+            },
+            {
+              "type": "equation_inline",
+              "content": "4414\\mathrm{A}-\\mathrm{p}53^{\\mathrm{Y}220\\mathrm{D}}-\\mathrm{HLA}-\\mathrm{A}2"
+            },
+            {
+              "type": "text",
+              "content": " complex crystallized in 22%(w/v) polyethylene glycol 2000, 0.1 M imidazole pH 7.5, 0.2 M potassium citrate. Crystals of p53–HLA-A2 and "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathrm{p}53^{\\mathrm{Y}220\\mathrm{D}}-\\mathrm{HLA}-\\mathrm{A}2"
+            },
+            {
+              "type": "text",
+              "content": " (12.5 mg ml\u0000 1) grew in 20%(w/v) polyethylene glycol 3350, 0.1 M bis-Tris propane pH 7.5, 0.2 M sodium malonate. Before data collection, all crystals were cryoprotected with 20%(w/v) glycerol and flash-cooled. X-ray"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 8,
+          "bbox": [
+            0.508,
+            0.57,
+            0.93,
+            0.662
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "diffraction data for TCR "
+            },
+            {
+              "type": "equation_inline",
+              "content": "4414\\mathrm{A}-\\mathrm{p}53^{\\mathrm{Y}220\\mathrm{D}}-\\mathrm{HLA}-\\mathrm{A}2"
+            },
+            {
+              "type": "text",
+              "content": " p53– HLA-A2 and "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathtt { p } 5 3 ^ { \\mathrm { Y } 2 2 0 \\mathrm { D } } \\mathtt { - H L A } \\mathtt { - A } 2"
+            },
+            {
+              "type": "text",
+              "content": " were collected at 100 K on beamline BL02U1 of the Shanghai Synchrotron Radiation Facility. Diffraction data were indexed, integrated and scaled using HKL-3000 (Otwinowski & Minor, 1997). Data-collection statistics are shown in Table 1."
+            }
+          ],
+          "continues_prev": true
+        },
+        {
+          "type": "paragraph_title",
+          "index": 9,
+          "bbox": [
+            0.509,
+            0.685,
+            0.822,
+            0.7
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "2.4. Structure determination and refinement"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 10,
+          "bbox": [
+            0.507,
+            0.705,
+            0.932,
+            0.948
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Before structure determination and refinement, all data reductions were performed using the CCP4 software suite (Agirre et al., 2023). Structures were determined by molecular replacement with Phaser (Storoni et al., 2004) and refined with Phenix (Liebschner et al., 2019) and REFMAC (Murshudov et al., 1997). The models were further refined by manual model building with Coot (Emsley et al., 2010) based on "
+            },
+            {
+              "type": "equation_inline",
+              "content": "2 F _ { \\mathrm { o } } - F _ { \\mathrm { c } }"
+            },
+            {
+              "type": "text",
+              "content": " and "
+            },
+            {
+              "type": "equation_inline",
+              "content": "F _ { \\mathrm { o } }   -   F _ { \\mathrm { c } }"
+            },
+            {
+              "type": "text",
+              "content": " maps. The � chain of anti-HIV TCR AGA1 (PDB entry 2ypl; Stewart-Jones et al., 2012), the � chain of anti-HIV TCR 589 (PDB entry 6bj2; Sibener et al., 2018) and YLQ– HLA-A2 (PDB entry 7n1a; Wu, Kolesnikov et al., 2022) were used as search models with the CDRs and peptide removed to determine the orientation and position of the TCR 4414A– "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathrm { p } 5 3 ^ { \\mathrm { Y } 2 2 \\mathrm { 0 D } } \\mathrm { - H L A } \\mathrm { - A } 2"
+            },
+            {
+              "type": "text",
+              "content": " complex. The orientation and position parameters of unbound p53–HLA-A2 and p53"
+            },
+            {
+              "type": "text",
+              "content": "Y220D",
+              "styles": [
+                "superscript"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "–HLA-A2 were obtained using the corresponding components of the"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 11,
+          "bbox": [
+            0.071,
+            0.959,
+            0.119,
+            0.974
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "1084"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 12,
+          "bbox": [
+            0.133,
+            0.96,
+            0.483,
+            0.975
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Zhihui Duan et al. � T-cell receptor recognition of p53"
+            },
+            {
+              "type": "text",
+              "content": "Y220D",
+              "styles": [
+                "superscript"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 13,
+          "bbox": [
+            0.715,
+            0.961,
+            0.929,
+            0.975
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Acta Cryst. (2026). D82, 1082–1092"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 3,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.753,
+            0.044,
+            0.929,
+            0.064
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "research papers"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 1,
+          "bbox": [
+            0.067,
+            0.085,
+            0.489,
+            0.18
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "TCR "
+            },
+            {
+              "type": "equation_inline",
+              "content": "4414\\mathrm{A}-\\mathrm{p}53^{\\mathrm{Y}220\\mathrm{D}}-\\mathrm{HLA}-\\mathrm{A}2"
+            },
+            {
+              "type": "text",
+              "content": " complex. Refinement statistics are summarized in Table 1. Contact residues were identified with CONTACT (Agirre et al., 2023) and were defined as residues containing an atom 4.0 Å or less from a residue of the binding partner. PyMOL ("
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://pymol.org/",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "https://pymol.org/"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": ") was used to prepare figures."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 2,
+          "bbox": [
+            0.068,
+            0.192,
+            0.337,
+            0.207
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "2.5. Computational structural analysis"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 3,
+          "bbox": [
+            0.067,
+            0.211,
+            0.49,
+            0.486
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Previously determined structures of TCR complexes and their binding parameters were obtained from TCR3d ("
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://tcr3d.ibbr.umd.edu",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "https://tcr3d.ibbr.umd.edu"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "; Gowthaman & Pierce, 2019). Calculation of docking and incident angles was performed as described previously (Pierce & Weng, 2013). Calculation of "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\Delta \\Delta G"
+            },
+            {
+              "type": "text",
+              "content": " for peptide point mutations was performed using Rosetta (release 2019.45) following a previously reported computational mutagenesis protocol (Kortemme et al., 2004). This protocol was executed as a Rosetta script, for which the code is available on Github from the Kortemme-Lab ddg repository ("
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://github.com/Kortemme-Lab/ddg/",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "https://github.com/Kortemme-Lab/ddg/"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "), as part of the ‘alanine-scanning’ protocol capture. The updated ‘REF15’ scoring function in Rosetta (Alford et al., 2017) was used for packing and minimization during computational mutagenesis, and interaction ��G values were calculated with Rosetta’s ‘interface’ weights. Calculations of solvent-accessible surface areas were performed using the ‘solvent-accessible surface areas’ program in the CCP4 suite (Agirre et al., 2023)."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 4,
+          "bbox": [
+            0.068,
+            0.507,
+            0.15,
+            0.522
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "3. Results"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "paragraph_title",
+          "index": 5,
+          "bbox": [
+            0.068,
+            0.528,
+            0.489,
+            0.544
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "3.1. TCR 4414A is highly specific for the mutant p53 peptide"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 6,
+          "bbox": [
+            0.067,
+            0.547,
+            0.489,
+            0.716
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "TCR 4414A was isolated by screening TILs from patients with metastatic rectal cancer for reactivity towards mutated "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathrm { p } ^ { 5 3 }"
+            },
+            {
+              "type": "text",
+              "content": " neoantigens (Kim et al., 2022). This HLA-A2-restricted TCR recognizes the "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathtt { p } 5 3 ^ { \\mathrm { Y 2 2 0 D } }"
+            },
+            {
+              "type": "text",
+              "content": " neoepitope using gene segments TRAV5 and TRAJ40 for the � chain (CDR3�: CAEISTSG-TYKYIF) and TRBV5-4 and TRBJ2-1 for the "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\beta"
+            },
+            {
+              "type": "text",
+              "content": " chain (CDR3�: CASSLGGTGGIYNEQFF) (Kim et al., 2022). We used surface plasmon resonance (SPR) to measure the affinity of TCR 4414A for HLA-A2 loaded with wild-type or mutant p53 peptides. Recombinant TCR and pMHC proteins were expressed by in vitro folding from bacterial inclusion bodies."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 7,
+          "bbox": [
+            0.508,
+            0.086,
+            0.932,
+            0.374
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Biotinylated wild-type p53–HLA-A2 or "
+            },
+            {
+              "type": "equation_inline",
+              "content": "p 53^{ Y 220D } -HLA-A 2"
+            },
+            {
+              "type": "text",
+              "content": " was directionally coupled to a streptavidin-coated biosensor surface and different concentrations of TCR 4414A were flowed sequentially over the immobilized pMHC ligand. TCR 4414A bound mutant "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathrm { p } 5 3 ^ { \\mathrm { Y } 2 2 \\mathrm { 0 D } } \\mathrm { - H L A } \\mathrm { - } \\mathrm { A } 2 ."
+            },
+            {
+              "type": "text",
+              "content": " with a dissociation constant "
+            },
+            {
+              "type": "equation_inline",
+              "content": "( K _ { \\mathrm { d } } )"
+            },
+            {
+              "type": "text",
+              "content": " of around "
+            },
+            {
+              "type": "equation_inline",
+              "content": "1 4 7 \\; \\mu M"
+            },
+            {
+              "type": "text",
+              "content": " (Fig. 1a). Although this relatively low affinity is outside the range of TCRs specific for microbial or other foreign antigens "
+            },
+            {
+              "type": "equation_inline",
+              "content": "( K _ { \\mathrm { d } } = 1 { - } 1 0 0 \\; \\mu M ;"
+            },
+            {
+              "type": "text",
+              "content": " Yin et al., 2012), it is within the range of TCRs that recognize cancer neoantigens (1–200 mM; Mariuzza et al., 2023). More importantly, T cells transduced with TCR 4414A can be activated by antigen-presenting cells pulsed with nanomolar concentrations of "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathrm { \\bar { p } } 5 3 ^ { \\mathrm { Y 2 2 0 D } }"
+            },
+            {
+              "type": "text",
+              "content": " peptide (Kim et al., 2022), demonstrating high sensitivity for the mutant epitope. By contrast, no activation by wild-type p53 peptide was observed. This exquisite specificity for "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathrm { p } 5 3 ^ { \\mathrm { Y } 2 \\bar { 2 } \\mathrm { 0 D } }"
+            },
+            {
+              "type": "text",
+              "content": " compared with p53 is consistent with SPR measurements showing no apparent interaction between TCR 4414A and p53–HLA-A2, even at high concentrations (up to 60 mM) of TCR (Fig. 1b)."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 8,
+          "bbox": [
+            0.508,
+            0.374,
+            0.932,
+            0.525
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Although the affinity of TCR 4414A is lower than for "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathtt { p } 5 3 ^ { \\mathrm { R } 1 7 5 \\mathrm { H } } ."
+            },
+            {
+              "type": "text",
+              "content": " -reactive TCRs (1–50 mM), T cells transduced with TCR 4414A can be activated by nanomolar peptide concentrations, similar to T cells transduced with "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathtt { p } \\overset { \\mathtt { r } } { 5 } 3 ^ { \\overset { \\mathtt { r } } { \\mathtt { R } } 1 7 5 \\mathrm { H } } ."
+            },
+            {
+              "type": "text",
+              "content": " -reactive TCRs (Mariuzza et al., 2023). Hence, "
+            },
+            {
+              "type": "equation_inline",
+              "content": "K _ { \\mathrm { d } }"
+            },
+            {
+              "type": "text",
+              "content": " values are not always reliable predictors of activation sensitivity. As another example, the melanoma-specific TCRs E8 and G4 manifested highly tumor-reactive properties, despite very low affinity for mutant triosephosphate isomerase–HLA-DR1 "
+            },
+            {
+              "type": "equation_inline",
+              "content": "(>200 $\\mu M ;$"
+            },
+            {
+              "type": "text",
+              "content": " Mariuzza et al., 2023)."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 9,
+          "bbox": [
+            0.508,
+            0.543,
+            0.93,
+            0.574
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "3.2. The Y220D mutation induces conformational changes in the "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathtt { p 5 3 ^ { Y 2 2 0 D } }"
+            },
+            {
+              "type": "text",
+              "content": " neoantigen"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 10,
+          "bbox": [
+            0.508,
+            0.578,
+            0.931,
+            0.716
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "To understand how the tyrosine-to-aspartate mutation in "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathtt { p } 5 3 ^ { \\mathrm { Y 2 2 0 D } } ,"
+            },
+            {
+              "type": "text",
+              "content": " , which replaces a neutral amino acid with a negatively charged one, renders this peptide immunogenic, we determined the structures of the wild-type p53–HLA-A2 and mutant "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathrm { p } 5 3 ^ { \\mathrm { Y } 2 2 \\mathrm { 0 D } } \\mathrm { - H L A } \\mathrm { - A } 2"
+            },
+            {
+              "type": "text",
+              "content": " complexes to 2.02 and 1.83 Å resolution, respectively (Table 1). Clear and continuous electron density extending along the entire length of both MHC-bound peptides permitted the confident identification of all peptide atoms (Figs. 2a and 2b). In both p53–HLA-A2 and"
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "index": 11,
+          "bbox": [
+            0.069,
+            0.732,
+            0.354,
+            0.883
+          ],
+          "content": [
+            {
+              "type": "chart_body",
+              "index": 11,
+              "bbox": [
+                0.069,
+                0.732,
+                0.354,
+                0.883
+              ],
+              "image_path": "images/page_3_chart_11.jpg",
+              "content": ""
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "index": 12,
+          "bbox": [
+            0.359,
+            0.734,
+            0.642,
+            0.884
+          ],
+          "content": [
+            {
+              "type": "chart_body",
+              "index": 12,
+              "bbox": [
+                0.359,
+                0.734,
+                0.642,
+                0.884
+              ],
+              "image_path": "images/page_3_chart_12.jpg",
+              "content": ""
+            },
+            {
+              "type": "chart_caption",
+              "index": 13,
+              "bbox": [
+                0.339,
+                0.883,
+                0.36,
+                0.896
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "(a)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "index": 14,
+          "bbox": [
+            0.65,
+            0.732,
+            0.928,
+            0.882
+          ],
+          "content": [
+            {
+              "type": "chart_body",
+              "index": 14,
+              "bbox": [
+                0.65,
+                0.732,
+                0.928,
+                0.882
+              ],
+              "image_path": "images/page_3_chart_14.jpg",
+              "content": ""
+            },
+            {
+              "type": "chart_caption",
+              "index": 15,
+              "bbox": [
+                0.798,
+                0.883,
+                0.818,
+                0.896
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "(b)"
+                }
+              ]
+            },
+            {
+              "type": "chart_caption",
+              "index": 16,
+              "bbox": [
+                0.068,
+                0.906,
+                0.93,
+                0.947
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "SPR analysis of TCR binding to "
+                },
+                {
+                  "type": "equation_inline",
+                  "content": "\\mathrm{p}53^{\\mathrm{Y}220\\mathrm{D}\\_\\mathrm{HILA}-\\mathrm{A}2}"
+                },
+                {
+                  "type": "text",
+                  "content": " and p53–HLA-A2. (a) Left: TCR 4414A at concentrations of 0.47, 0.94, 1.88, 3.75, 7.5, 15, 30 and 60 mM was injected over immobilized p53"
+                },
+                {
+                  "type": "text",
+                  "content": "Y220D",
+                  "styles": [
+                    "superscript"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "–HLA-A2 (1000 RU). Right: fitting curve for equilibrium binding that resulted in a "
+                },
+                {
+                  "type": "equation_inline",
+                  "content": "K _ { \\mathrm { d } }"
+                },
+                {
+                  "type": "text",
+                  "content": " of around 147 mM. (b) TCR 4414A at concentrations of 0.47, 0.94, 1.88, 3.75, 7.5, 15, 30 and 60 "
+                },
+                {
+                  "type": "equation_inline",
+                  "content": "\\mu M"
+                },
+                {
+                  "type": "text",
+                  "content": " was injected over immobilized p53–HLA-A2 (1000 RU)."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 17,
+          "bbox": [
+            0.07,
+            0.961,
+            0.284,
+            0.975
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Acta Cryst. (2026). D82, 1082–1092"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 18,
+          "bbox": [
+            0.517,
+            0.961,
+            0.866,
+            0.975
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Zhihui Duan et al. � T-cell receptor recognition of p53"
+            },
+            {
+              "type": "text",
+              "content": "Y220D",
+              "styles": [
+                "superscript"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 19,
+          "bbox": [
+            0.881,
+            0.959,
+            0.928,
+            0.974
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "1085"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 4,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.07,
+            0.044,
+            0.246,
+            0.064
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "research papers"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 1,
+          "bbox": [
+            0.067,
+            0.086,
+            0.489,
+            0.283
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "p53"
+            },
+            {
+              "type": "text",
+              "content": "Y220D",
+              "styles": [
+                "superscript"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "–HLA-A2, the peptide is bound in the conventional orientation with the side chains of P2 Val and P9 Val accommodated in pockets B and F, respectively, in the peptidebinding groove. Valine is among the most common residues at primary anchor positions P2 (Leu > Thr > Met � Val > Ile) and P9 (Val > Ile > Thr > Ala > Cys > Leu), and is known to confer high affinity for HLA-A2 (Drijfhout et al., 1995). The solvent-exposed side chains of P4 Tyr/Asp, P5 Glu and P8 Glu project away from the peptide-binding groove and constitute a highly featured surface for potential interactions with TCR. By contrast, the side chains of P1 Val, P3 Pro, P6 Pro and P7 Pro present a relatively featureless, nonprotruding surface that may be a difficult target for TCR recognition."
+            }
+          ],
+          "continues_prev": true
+        },
+        {
+          "type": "text",
+          "index": 2,
+          "bbox": [
+            0.067,
+            0.283,
+            0.49,
+            0.527
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Although the wild-type and mutant peptides superimpose closely overall, with root-mean-square difference (r.m.s.d.) of 0.24 Å for �-carbon atoms, they deviate at P4 (the mutation site) and P5 (Fig. 2c). In particular, P5 Glu undergoes a shift of 2.8 Å in its �-carbon position as result of the Tyr-to-Asp mutation at P4, which releases the side chain of P5 Glu from the �1 helix of HLA-A2, where it forms a bidentate salt bridge to Arg65H in wild-type p53–HLA-A2 (Fig. 2c). This conformational change elicited by P4 Asp renders P5 Glu more available for potential interactions with TCR, as described below. Therefore, structural differences between the wild-type p53–HLA-A2 and the mutant p53"
+            },
+            {
+              "type": "text",
+              "content": "Y220D",
+              "styles": [
+                "superscript"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "–HLA-A2 complexes that disclosed the naturally altered p53 self-peptide to the T cells of cancer patients occur at both the P4 mutation site and the adjacent P5 residue in the central portion of the peptide."
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 3,
+          "bbox": [
+            0.072,
+            0.548,
+            0.461,
+            0.862
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 3,
+              "bbox": [
+                0.072,
+                0.548,
+                0.461,
+                0.862
+              ],
+              "image_path": "images/page_4_image_3.jpg",
+              "content": ""
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 4,
+          "bbox": [
+            0.508,
+            0.086,
+            0.878,
+            0.118
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "3.3. Overview of the TCR 4414A–p53"
+            },
+            {
+              "type": "text",
+              "content": "Y220D",
+              "styles": [
+                "superscript"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "–HLA-A2 complex"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 5,
+          "bbox": [
+            0.507,
+            0.122,
+            0.932,
+            0.38
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "To understand how TCR 4414A discriminates between wild-type and mutant p53 epitopes with exquisite specificity (Fig. 1), we determined the structure of the TCR 4414A– "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathrm { p } 5 3 ^ { \\mathrm { Y } 2 2 \\mathrm { \\dot { 0 } D } }"
+            },
+            {
+              "type": "text",
+              "content": " –HLA-A2 complex to 2.87 Å resolution (Fig. 3a; Table 1). The interface between TCR and pMHC was in unambiguous electron density (Fig. 3b). TCR 4414A docks over "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathtt { p } \\tilde { 5 3 } ^ { \\mathrm { Y 2 2 0 D } } ."
+            },
+            {
+              "type": "text",
+              "content": " –HLA-A2 in a canonical diagonal orientation, with V� over the �2 helix and V� over the �1 helix. The crossing angle of TCR to pMHC (Rudolph et al., 2006) is 49� (Fig. 3c) and the incident angle (Pierce & Weng, 2013), which corresponds to the degree of tilt of TCR over pMHC, is 8�. As depicted by the footprint of TCR 4414A on the pMHC surface, the TCR establishes contacts with the central portion of the p53"
+            },
+            {
+              "type": "text",
+              "content": "Y220D",
+              "styles": [
+                "superscript"
+              ]
+            },
+            {
+              "type": "text",
+              "content": " peptide, which includes the mutant P4 Asp residue, mainly through the CDR1�, CDR3� and CDR3� loops, while the CDR2� loop contacts both central and C-terminal portions of the peptide (Fig. 3d)."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 6,
+          "bbox": [
+            0.509,
+            0.398,
+            0.805,
+            0.414
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "3.4. Va dominates interactions with MHC"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 7,
+          "bbox": [
+            0.507,
+            0.417,
+            0.931,
+            0.526
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "The TCR 441 "
+            },
+            {
+              "type": "equation_inline",
+              "content": "4 \\mathrm { A } { - } \\mathrm { p } 5 3 ^ { \\mathrm { Y } 2 2 0 \\mathrm { D } } ."
+            },
+            {
+              "type": "text",
+              "content": " –HLA-A2 complex buries a total solvent-accessible surface of 1736 "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\stackrel { \\circ } { \\mathrm { A } } \\stackrel { 2 } { . }"
+            },
+            {
+              "type": "text",
+              "content": " The V�and V� domains bury 57% (505 Å 2) and 43% (386 Å 2) of HLA-A2 surface area, respectively. Of the total number of contacts (66) that TCR 4414A makes with HLA-A2, excluding the "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathrm { p } ^ { 5 3 } \\mathrm { \\AA }"
+            },
+            {
+              "type": "text",
+              "content": " "
+            },
+            {
+              "type": "text",
+              "content": "Y220D",
+              "styles": [
+                "superscript"
+              ]
+            },
+            {
+              "type": "text",
+              "content": " peptide, CDR1�, CDR2� and CDR3� contribute 8%, 21% and 29%, respectively, compared with 0%, 19% and 23% for"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 8,
+          "bbox": [
+            0.506,
+            0.582,
+            0.929,
+            0.849
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 8,
+              "bbox": [
+                0.506,
+                0.582,
+                0.929,
+                0.849
+              ],
+              "image_path": "images/page_4_image_8.jpg",
+              "content": ""
+            },
+            {
+              "type": "image_caption",
+              "index": 9,
+              "bbox": [
+                0.705,
+                0.85,
+                0.726,
+                0.863
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "(c)"
+                }
+              ]
+            },
+            {
+              "type": "image_caption",
+              "index": 10,
+              "bbox": [
+                0.067,
+                0.871,
+                0.93,
+                0.947
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Conformation of wild-type and mutant p53 peptides bound to HLA-A2. (a) Electron density of wild-type p53. The "
+                },
+                {
+                  "type": "equation_inline",
+                  "content": "2 F _ { \\mathrm { o } }   -   F _ { \\mathrm { c } }"
+                },
+                {
+                  "type": "text",
+                  "content": " omit map at 2.02 Å resolution is contoured at 1�. C atoms are gray; N atoms are blue; O atoms are red. Peptide residues are identified by one-letter amino-acid designation followed by position (p) number. (b) Electron density of mutant "
+                },
+                {
+                  "type": "equation_inline",
+                  "content": "\\mathrm { p } 5 3 ^ { \\mathrm { Y } 2 2 \\mathrm { 0 D } }"
+                },
+                {
+                  "type": "text",
+                  "content": " . The "
+                },
+                {
+                  "type": "equation_inline",
+                  "content": "2 F _ { \\mathrm { o } } - F _ { \\mathrm { c } } ^ { \\vphantom { 2 } }"
+                },
+                {
+                  "type": "text",
+                  "content": " omit map at 1.83 Å resolution is contoured at 1�. (c) Top view of superposed p53–HLA-A2 and p53"
+                },
+                {
+                  "type": "text",
+                  "content": "Y220D",
+                  "styles": [
+                    "superscript"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "–HLA-A2 complexes. Wild-type and mutant p53 peptides are gray and yellow, respectively. HLA-A2 is gray (p53–HLA-A2) or yellow "
+                },
+                {
+                  "type": "equation_inline",
+                  "content": "\\mathrm{(p53^{Y220D}-HLA-A2)}"
+                },
+                {
+                  "type": "text",
+                  "content": " . The P4 mutation site and P5 are circled. The shift in P5 Glu induced by the Tyr-to-Asp mutation at P4 is indicated by a red arrow. Hydrogen bonds and salt bridges are indicated by red dashed lines."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 11,
+          "bbox": [
+            0.071,
+            0.959,
+            0.119,
+            0.974
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "1086"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 12,
+          "bbox": [
+            0.134,
+            0.961,
+            0.483,
+            0.975
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Zhihui Duan et al. � T-cell receptor recognition of p53"
+            },
+            {
+              "type": "text",
+              "content": "Y220D",
+              "styles": [
+                "superscript"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 13,
+          "bbox": [
+            0.715,
+            0.961,
+            0.929,
+            0.975
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Acta Cryst. (2026). D82, 1082–1092"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 5,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.753,
+            0.044,
+            0.929,
+            0.064
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "research papers"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 1,
+          "bbox": [
+            0.067,
+            0.087,
+            0.49,
+            0.27
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "CDR1�, CDR2� and CDR3�, respectively (Figs. 4c and 4d; Table 2). Hence, V� mediates more interactions with MHC than V� (38 of 66 contacts; 58%), with the somatically generated CDR3 loops accounting for more of the binding interface (34 of 66 contacts; 52%) than the germline-encoded CDR1 and CDR2 loops. TCR 4414A interacts more extensively with the HLA-A2 �2 helix than with the �1 helix, with which it makes 36 van der Waals contacts compared with 22 with the �1 helix (Figs. 4a and 4b; "
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://doi.org/10.1107/S2059798326007564",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Supplementary Table S1"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "). Further anchoring TCR 4414A to the HLA-A2 �2 helix are four hydrogen bonds linking the side chains of Tyr32�, Tyr49�, Tyr102� and Asn103� to Gln155H, Glu154H, His151H and"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 2,
+          "bbox": [
+            0.184,
+            0.307,
+            0.476,
+            0.824
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 2,
+              "bbox": [
+                0.184,
+                0.307,
+                0.476,
+                0.824
+              ],
+              "image_path": "images/page_5_image_2.jpg",
+              "content": ""
+            },
+            {
+              "type": "image_caption",
+              "index": 3,
+              "bbox": [
+                0.32,
+                0.827,
+                0.339,
+                0.839
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "(a)"
+                }
+              ]
+            },
+            {
+              "type": "image_caption",
+              "index": 5,
+              "bbox": [
+                0.07,
+                0.836,
+                0.129,
+                0.849
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Figure 3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 4,
+          "bbox": [
+            0.508,
+            0.087,
+            0.931,
+            0.194
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Ala150H, respectively (Fig. 4b). Computational alaninescanning mutagenesis (Kortemme & Baker, 2002; or glycine substitution for alanine MHC residues) identified four HLA-A2 residues as possible hotspots for TCR 4414A binding, of which one (Arg65H) is in the �1 helix and three (Gln155H, Ala158H and Trp167H) are in the �2 helix ("
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://doi.org/10.1107/S2059798326007564",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Supplementary Table S1"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": ")."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 6,
+          "bbox": [
+            0.509,
+            0.217,
+            0.838,
+            0.234
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "3.5. TCR 4414A targets the p53"
+            },
+            {
+              "type": "text",
+              "content": "Y220D",
+              "styles": [
+                "superscript"
+              ]
+            },
+            {
+              "type": "text",
+              "content": " mutation"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 8,
+          "bbox": [
+            0.509,
+            0.237,
+            0.93,
+            0.269
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Upon binding p53"
+            },
+            {
+              "type": "text",
+              "content": "Y220D",
+              "styles": [
+                "superscript"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "–HLA-A2, TCR 4414A buries 60% (207 Å 2) of the peptide solvent-accessible surface, which is at"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 9,
+          "bbox": [
+            0.5,
+            0.285,
+            0.812,
+            0.439
+          ],
+          "content": [
+            {
+              "type": "image_caption",
+              "index": 7,
+              "bbox": [
+                0.643,
+                0.44,
+                0.663,
+                0.453
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "(b)"
+                }
+              ]
+            },
+            {
+              "type": "image_body",
+              "index": 9,
+              "bbox": [
+                0.5,
+                0.285,
+                0.812,
+                0.439
+              ],
+              "image_path": "images/page_5_image_9.jpg",
+              "content": ""
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 10,
+          "bbox": [
+            0.523,
+            0.455,
+            0.802,
+            0.638
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 10,
+              "bbox": [
+                0.523,
+                0.455,
+                0.802,
+                0.638
+              ],
+              "image_path": "images/page_5_image_10.jpg",
+              "content": ""
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 12,
+          "bbox": [
+            0.532,
+            0.645,
+            0.793,
+            0.824
+          ],
+          "content": [
+            {
+              "type": "image_caption",
+              "index": 11,
+              "bbox": [
+                0.643,
+                0.636,
+                0.662,
+                0.648
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "(c)"
+                }
+              ]
+            },
+            {
+              "type": "image_body",
+              "index": 12,
+              "bbox": [
+                0.532,
+                0.645,
+                0.793,
+                0.824
+              ],
+              "image_path": "images/page_5_image_12.jpg",
+              "content": ""
+            },
+            {
+              "type": "image_caption",
+              "index": 13,
+              "bbox": [
+                0.643,
+                0.826,
+                0.663,
+                0.838
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "(d)"
+                }
+              ]
+            },
+            {
+              "type": "image_caption",
+              "index": 14,
+              "bbox": [
+                0.068,
+                0.846,
+                0.931,
+                0.948
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Structure of the TCR 4414 "
+                },
+                {
+                  "type": "equation_inline",
+                  "content": "\\mathrm{A}-\\mathrm{p}53^{\\mathrm{Y}220\\mathrm{D}}"
+                },
+                {
+                  "type": "text",
+                  "content": " –HLA-A2 complex. (a) Side view of the TCR "
+                },
+                {
+                  "type": "equation_inline",
+                  "content": "4414\\mathrm{A}-\\mathrm{p}53^{\\mathrm{Y}220\\mathrm{D}}-\\mathrm{HLA}-\\mathrm{A}2"
+                },
+                {
+                  "type": "text",
+                  "content": " complex (ribbon diagram). TCR � chain, green; TCR � chain, violet; HLA-A2 heavy chain, light blue; �2-microglobulin (�2"
+                },
+                {
+                  "type": "text",
+                  "content": "m",
+                  "styles": [
+                    "superscript"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "), wheat. "
+                },
+                {
+                  "type": "equation_inline",
+                  "content": "The $\\mathtt { p } 5 3 ^ { \\mathrm { Y } 2 2 \\mathrm { 0 D } }$"
+                },
+                {
+                  "type": "text",
+                  "content": " peptide is orange with the mutated P4 Asp residue highlighted in dark blue. (b) Electron density in the complex interface. The final "
+                },
+                {
+                  "type": "equation_inline",
+                  "content": "2 F _ { \\mathrm { o } } - F _ { \\mathrm { c } }"
+                },
+                {
+                  "type": "text",
+                  "content": " map at 2.87 Å resolution is contoured at 1�. V�, variable �; V�, variable �. (c) Positions of CDR loops of TCR 4414A on "
+                },
+                {
+                  "type": "equation_inline",
+                  "content": "\\mathtt { p } 5 3 ^ { \\mathrm { Y 2 2 0 D } } ."
+                },
+                {
+                  "type": "text",
+                  "content": " –HLA-A2 (top view). CDRs of TCR 4414A are shown as numbered green (1�, 2� and 3�) or violet (1�, 2� and 3�) loops. HLA-A2 is depicted as a gray surface. The green and violet spheres mark the positions of the conserved intrachain disulfide of the V� and V� domains, respectively. The red dashed line indicates the crossing angle of TCR to pMHC. (d) Footprint of TCR 4414A on "
+                },
+                {
+                  "type": "equation_inline",
+                  "content": "\\mathtt { p } 5 3 ^ { \\mathrm { Y 2 2 0 D } }"
+                },
+                {
+                  "type": "text",
+                  "content": " –HLA-A2. The top of the MHC molecule is depicted as a gray surface. The areas contacted by individual CDR loops are color-coded (1�, green; 2�, cyan; 3�, light green; 2�, brown; 3�, pink)."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 15,
+          "bbox": [
+            0.07,
+            0.961,
+            0.284,
+            0.975
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Acta Cryst. (2026). D82, 1082–1092"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 16,
+          "bbox": [
+            0.517,
+            0.961,
+            0.865,
+            0.975
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Zhihui Duan et al. � T-cell receptor recognition of p53"
+            },
+            {
+              "type": "text",
+              "content": "Y220D",
+              "styles": [
+                "superscript"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 17,
+          "bbox": [
+            0.881,
+            0.959,
+            0.927,
+            0.973
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "1087"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 6,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.07,
+            0.044,
+            0.246,
+            0.064
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "research papers"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "index": 4,
+          "bbox": [
+            0.069,
+            0.136,
+            0.486,
+            0.239
+          ],
+          "content": [
+            {
+              "type": "table_caption",
+              "index": 1,
+              "bbox": [
+                0.07,
+                0.087,
+                0.125,
+                0.1
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Table 2"
+                }
+              ]
+            },
+            {
+              "type": "table_caption",
+              "index": 2,
+              "bbox": [
+                0.069,
+                0.098,
+                0.426,
+                0.114
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "TCR CDR atomic contacts with "
+                },
+                {
+                  "type": "equation_inline",
+                  "content": "\\mathrm { p } 5 3 ^ { \\mathrm { Y 2 2 0 D } }"
+                },
+                {
+                  "type": "text",
+                  "content": " peptide and MHC."
+                }
+              ]
+            },
+            {
+              "type": "table_caption",
+              "index": 3,
+              "bbox": [
+                0.069,
+                0.118,
+                0.486,
+                0.132
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Contacts were calculated between non-H atoms with a 4.0 Å distance cutoff."
+                }
+              ]
+            },
+            {
+              "type": "table_body",
+              "index": 4,
+              "bbox": [
+                0.069,
+                0.136,
+                0.486,
+                0.239
+              ],
+              "image_path": "images/page_6_table_4.jpg",
+              "content": "<table><tr><td rowspan=\"2\"></td><td colspan=\"3\"><eq>\\alpha</eq>Chain</td><td colspan=\"3\"><eq>\\beta</eq>Chain</td><td rowspan=\"2\">Total†</td></tr><tr><td>CDR1</td><td>CDR2</td><td>CDR3</td><td>CDR1</td><td>CDR2</td><td>CDR3</td></tr><tr><td colspan=\"8\">No. of contacts</td></tr><tr><td>p53<eq>^{Y220D}</eq></td><td>5</td><td>0</td><td>5</td><td>1</td><td>7</td><td>13</td><td>31</td></tr><tr><td>MHC</td><td>5</td><td>14</td><td>19</td><td>0</td><td>13</td><td>15</td><td>66</td></tr><tr><td colspan=\"8\">No. of contacts</td></tr><tr><td>p53<eq>^{Y220D}</eq></td><td>16</td><td>0</td><td>16</td><td>3</td><td>23</td><td>42</td><td></td></tr><tr><td>MHC</td><td>8</td><td>21</td><td>29</td><td>0</td><td>19</td><td>23</td><td></td></tr></table>"
+            },
+            {
+              "type": "table_footnote",
+              "index": 5,
+              "bbox": [
+                0.069,
+                0.243,
+                0.465,
+                0.256
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "† Total contacts reflect the total number of TCR–MHC or TCR–peptide contacts."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 6,
+          "bbox": [
+            0.067,
+            0.267,
+            0.49,
+            0.451
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "the low end of the range for TCR–pMHC complexes (60–91%; Rossjohn et al., 2015). This low buried surface area may contribute to the low affinity of TCR 4414A for "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathtt { p } 5 3 ^ { \\mathrm { Y 2 2 0 D } ^ { \\circ } } -"
+            },
+            {
+              "type": "text",
+              "content": " HLA-A2 "
+            },
+            {
+              "type": "equation_inline",
+              "content": "( K _ { \\mathrm { d } } \\; = \\; 1 4 7 \\; \\mu M ;"
+            },
+            {
+              "type": "text",
+              "content": " Fig. 1a). TCR 4414A makes 31 contacts with the peptide, compared with 66 with MHC ("
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://doi.org/10.1107/S2059798326007564",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Supplementary Table S2"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "). The large majority of interactions between TCR 4414A and the "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathtt { p } 5 3 ^ { \\mathrm { Y } \\widetilde { 2 2 } \\mathrm { 0 D } }"
+            },
+            {
+              "type": "text",
+              "content": " peptide involve central residues P4 Asp (the mutation) and P5 Glu, whose protruding side chains are the most accessible to TCR: 25 of 31 van der Waals contacts and five of six hydrogen bonds "
+            },
+            {
+              "type": "equation_inline",
+              "content": "( \\mathrm { T y r } 3 2 \\alpha   \\mathrm { O } ^ { \\eta } \\mathrm { - O } ^ { \\delta 2 }"
+            },
+            {
+              "type": "text",
+              "content": " P4 Asp, Thr95� "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathrm { O ^ { \\gamma 1 } \\mathrm { - O ^ { \\delta 1 } } }"
+            },
+            {
+              "type": "text",
+              "content": " P4 Asp, Asn55� "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathrm { \\tilde { N } } ^ { \\delta 2 } \\mathrm { - O } ^ { \\varepsilon 2 }"
+            },
+            {
+              "type": "text",
+              "content": " P5 Glu, Thr98� O–O\"1 P5 Glu and Thr98� "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathrm { O } { - } \\mathrm { O } ^ { \\varepsilon 2 }"
+            },
+            {
+              "type": "text",
+              "content": " P5 Glu; Figs. 5a–5c;"
+            }
+          ],
+          "continues_prev": true
+        },
+        {
+          "type": "image",
+          "index": 7,
+          "bbox": [
+            0.097,
+            0.459,
+            0.519,
+            0.655
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 7,
+              "bbox": [
+                0.097,
+                0.459,
+                0.519,
+                0.655
+              ],
+              "image_path": "images/page_6_image_7.jpg",
+              "content": ""
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 8,
+          "bbox": [
+            0.097,
+            0.667,
+            0.53,
+            0.867
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 8,
+              "bbox": [
+                0.097,
+                0.667,
+                0.53,
+                0.867
+              ],
+              "image_path": "images/page_6_image_8.jpg",
+              "content": ""
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 9,
+          "bbox": [
+            0.508,
+            0.087,
+            0.93,
+            0.178
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://doi.org/10.1107/S2059798326007564",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Supplementary Table S3"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "). These negatively charged peptide residues are surrounded by CDR1�, CDR3�, CDR2� and CDR3�, with CDR1� and CDR3� contacting P4 Asp and CDR2� and CDR3� contacting P5 Glu (Fig. 5b). The only other peptide residue that interacts with TCR is P8 Glu, which forms a salt bridge to Arg51� (Fig. 5a)."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 10,
+          "bbox": [
+            0.508,
+            0.177,
+            0.931,
+            0.343
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "The focus on P4 Asp and P5 Glu suggests their functional importance for TCR binding. This conclusion is supported by binding-energy calculations using Rosetta (Kortemme & Baker, 2002) to predict changes in TCR affinity upon alanine substitution of all peptide residues in the complex, with large binding disruptions for both P4 and P5 alanine substitutions [��G values of 1.7 and 1.8 Rosetta Energy Units (REU), respectively; "
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://doi.org/10.1107/S2059798326007564",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Supplementary Table S4"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "]. Also energetically important is P8 Glu (1.5 REU), the only other peptide residue that contacts TCR in the TCR "
+            },
+            {
+              "type": "equation_inline",
+              "content": "441\\dot{4} A - p 53^{\\dot{ Y }220D} - HLA - A 2"
+            },
+            {
+              "type": "text",
+              "content": " structure (Fig. 5c)."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 11,
+          "bbox": [
+            0.508,
+            0.343,
+            0.931,
+            0.451
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "TCR 4414A discriminates between mutant and wild-type p53 by minimizing interactions with the N- and C-terminal portions of "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathtt { p } 5 3 ^ { \\mathrm { Y } 2 \\widetilde { 2 0 } \\mathrm { D } }"
+            },
+            {
+              "type": "text",
+              "content": " , which are identical in mutant and wildtype peptides, and instead focusing on the P4 Tyr/Asp mutation in the central portion. Of the 31 total contacts that TCR 4414A establishes with "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathtt { p } 5 3 ^ { \\mathrm { Y 2 2 0 D } }"
+            },
+            {
+              "type": "text",
+              "content": " , most (21; 68%) are mediated by V� ("
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://doi.org/10.1107/S2059798326007564",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Supplementary Table S2"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "). Thus, whereas V� dominates"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 12,
+          "bbox": [
+            0.605,
+            0.504,
+            0.888,
+            0.669
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 12,
+              "bbox": [
+                0.605,
+                0.504,
+                0.888,
+                0.669
+              ],
+              "image_path": "images/page_6_image_12.jpg",
+              "content": ""
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 13,
+          "bbox": [
+            0.59,
+            0.706,
+            0.899,
+            0.874
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 13,
+              "bbox": [
+                0.59,
+                0.706,
+                0.899,
+                0.874
+              ],
+              "image_path": "images/page_6_image_13.jpg",
+              "content": ""
+            },
+            {
+              "type": "image_caption",
+              "index": 14,
+              "bbox": [
+                0.067,
+                0.884,
+                0.93,
+                0.946
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Interactions of TCR 4414A with HLA-A2. (a) Interactions between TCR 4414A and the HLA-A2 �1 helix. The side chains of contacting residues are drawn in stick representation. The colors are as in Fig. 3. Hydrogen bonds are indicated by red dashed lines. (b) Interactions between TCR 4414A and the HLA-A2 �2 helix. (c) Schematic representation of the number of atomic contacts between CDRs of TCR 4414A and the HLA-A2 �1 helix. The thickness of the black bars corresponds to the number of contacts. (d) Schematic representation of the number of atomic contacts between CDRs of TCR 4414A and the HLA-A2 �2 helix."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 15,
+          "bbox": [
+            0.071,
+            0.959,
+            0.119,
+            0.974
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "1088"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 16,
+          "bbox": [
+            0.134,
+            0.96,
+            0.483,
+            0.975
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Zhihui Duan et al. � T-cell receptor recognition of p53"
+            },
+            {
+              "type": "text",
+              "content": "Y220D",
+              "styles": [
+                "superscript"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 17,
+          "bbox": [
+            0.715,
+            0.961,
+            0.929,
+            0.975
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Acta Cryst. (2026). D82, 1082–1092"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 7,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.753,
+            0.044,
+            0.929,
+            0.064
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "research papers"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 1,
+          "bbox": [
+            0.135,
+            0.085,
+            0.505,
+            0.258
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 1,
+              "bbox": [
+                0.135,
+                0.085,
+                0.505,
+                0.258
+              ],
+              "image_path": "images/page_7_image_1.jpg",
+              "content": ""
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 3,
+          "bbox": [
+            0.141,
+            0.273,
+            0.504,
+            0.447
+          ],
+          "content": [
+            {
+              "type": "image_caption",
+              "index": 2,
+              "bbox": [
+                0.303,
+                0.261,
+                0.323,
+                0.273
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "(a)"
+                }
+              ]
+            },
+            {
+              "type": "image_body",
+              "index": 3,
+              "bbox": [
+                0.141,
+                0.273,
+                0.504,
+                0.447
+              ],
+              "image_path": "images/page_7_image_3.jpg",
+              "content": ""
+            },
+            {
+              "type": "image_caption",
+              "index": 4,
+              "bbox": [
+                0.303,
+                0.446,
+                0.322,
+                0.458
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "(c)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 5,
+          "bbox": [
+            0.547,
+            0.107,
+            0.845,
+            0.245
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 5,
+              "bbox": [
+                0.547,
+                0.107,
+                0.845,
+                0.245
+              ],
+              "image_path": "images/page_7_image_5.jpg",
+              "content": ""
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 6,
+          "bbox": [
+            0.549,
+            0.247,
+            0.865,
+            0.456
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 6,
+              "bbox": [
+                0.549,
+                0.247,
+                0.865,
+                0.456
+              ],
+              "image_path": "images/page_7_image_6.jpg",
+              "content": ""
+            },
+            {
+              "type": "image_caption",
+              "index": 7,
+              "bbox": [
+                0.694,
+                0.447,
+                0.713,
+                0.459
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "(d)"
+                }
+              ]
+            },
+            {
+              "type": "image_caption",
+              "index": 8,
+              "bbox": [
+                0.068,
+                0.471,
+                0.93,
+                0.558
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Interactions of TCR 4414A with the "
+                },
+                {
+                  "type": "equation_inline",
+                  "content": "\\mathrm { p } 5 3 ^ { \\mathrm { Y 2 2 0 D } }"
+                },
+                {
+                  "type": "text",
+                  "content": " peptide. (a) Interactions between TCR 4414A and the "
+                },
+                {
+                  "type": "equation_inline",
+                  "content": "\\mathrm { p } 5 3 ^ { \\mathrm { Y 2 2 0 D } }"
+                },
+                {
+                  "type": "text",
+                  "content": " peptide. The side chains of contacting residues are shown in stick representation. The colors are as in Fig. 3. Hydrogen bonds are indicated by red dashed lines. (b) Schematic representation of the number of atomic contacts between CDRs of TCR 4414A and the "
+                },
+                {
+                  "type": "equation_inline",
+                  "content": "\\mathrm { p } 5 3 ^ { \\mathrm { Y } 2 2 0 \\mathrm { D } }"
+                },
+                {
+                  "type": "text",
+                  "content": " peptide. The thickness of the black bars is proportional to the number of contacts. (c) Representation of TCR "
+                },
+                {
+                  "type": "equation_inline",
+                  "content": "4 4 1 4 \\mathrm { A } { \\mathrm { - } } { \\mathrm { p } } 5 3 ^ { \\mathrm { Y } 2 2 0 \\mathrm { D } }"
+                },
+                {
+                  "type": "text",
+                  "content": " interactions. Hydrogen bonds are shown as red dotted lines and van der Waals contacts are shown as black dotted lines. For clarity, not all van der Waals contacts are shown. (d) Superposition of wild-type p53–HLA-A2 in the unbound form (peptide, gray) onto "
+                },
+                {
+                  "type": "equation_inline",
+                  "content": "\\mathrm{p}53^{\\mathrm{Y}220\\mathrm{D}}-\\mathrm{HLA}-\\mathrm{A}2^{2}"
+                },
+                {
+                  "type": "text",
+                  "content": " in complex with TCR 4414A (peptide, orange; mutated P4 Asp, dark blue). Major steric clashes, indicated by dashed black lines, are expected between the side chain of wild-type P4 Tyr and CDR3� Thr98."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 9,
+          "bbox": [
+            0.068,
+            0.569,
+            0.488,
+            0.615
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "MHC recognition, V� dominates peptide recognition, with CDR3� making a considerably greater contribution than any other CDR (42% of contacts to "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathrm { { \\tt p } } 5 3 ^ { \\mathrm { Y 2 2 0 D } } )"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 10,
+          "bbox": [
+            0.067,
+            0.615,
+            0.489,
+            0.857
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "To understand why TCR 4414A cannot recognize wild-type p53–HLA-A2, we superposed the MHC �1�2 domains of unbound p53–HLA-A2 onto those of "
+            },
+            {
+              "type": "equation_inline",
+              "content": "p 53^{ Y 220D } -HLA-A 2"
+            },
+            {
+              "type": "text",
+              "content": " in complex with TCR 4414A (Fig. 5d). This revealed major steric clashes between the bulky side chain of wild-type P4 Tyr and CDR3� Thr98, indicating that P4 Tyr cannot be easily accommodated in the interface with TCR, at least not in its unbound conformation. Moreover, P4 Tyr would be unable to replicate two mutation-specific hydrogen bonds linking P4 Asp to V�. To computationally assess the energetic effect of replacing P4 Asp by Tyr, which corresponds to reversion to the wild-type p53 peptide, we performed in silico mutagenesis using Rosetta (Kortemme & Baker, 2002). A large binding disruption is predicted (5.0 REU; "
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://doi.org/10.1107/S2059798326007564",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Supplementary Table S4"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "), in agreement with the lack of detectable interaction between TCR 4414A and p53–HLA-A2 by SPR (Fig. 1b)."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 11,
+          "bbox": [
+            0.068,
+            0.88,
+            0.488,
+            0.911
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "3.6. Conformational changes in pMHC optimize interactions with the TCR"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 12,
+          "bbox": [
+            0.069,
+            0.916,
+            0.489,
+            0.946
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Superposition of the MHC �1/�2 domains of unbound "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathrm{p}53^{\\mathrm{Y}\\bar{2}2\\mathrm{0D}}-\\mathrm{HLA}-\\mathrm{A}2"
+            },
+            {
+              "type": "text",
+              "content": " onto those of "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathrm { p } 5 3 ^ { \\mathrm { Y } 2 2 \\mathrm { 0 D } } \\mathrm { - H L A } \\mathrm { - A } 2"
+            },
+            {
+              "type": "text",
+              "content": " in"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 13,
+          "bbox": [
+            0.508,
+            0.569,
+            0.93,
+            0.751
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "complex with TCR 4414A showed small yet relevant differences in peptide conformation, corresponding to an r.m.s.d. of 0.47 Å for main-chain atoms of "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathtt { p } 5 3 ^ { \\tilde { \\mathtt { Y } } 2 2 0 \\mathrm { D } }"
+            },
+            {
+              "type": "text",
+              "content": " (Figs. 6a and 6b). Specifically, P5 Glu undergoes a shift of 1.6 Å in the position of its �-carbon, enabling the side chain of this peptide residue to form three stabilizing hydrogen bonds to TCR: Asn55� "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathrm { N } ^ { \\delta 2 } \\mathrm { - O } ^ { \\varepsilon 2 }"
+            },
+            {
+              "type": "text",
+              "content": " P5 Glu, Thr "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathrm { { \\bar { \\rho } } } 9 8 \\beta   \\mathrm { { \\bar { O } } } \\mathrm { { \\bar { - } } { \\bar { O } } } ^ { \\varepsilon 1 }"
+            },
+            {
+              "type": "text",
+              "content": " P5 Glu and "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathrm { T h r } 9 8 \\beta   \\mathrm { O } \\mathrm { - O } ^ { \\varepsilon 2 }"
+            },
+            {
+              "type": "text",
+              "content": " P5 Glu ("
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://doi.org/10.1107/S2059798326007564",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Supplementary Table S4"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "). In addition, the side chains of P4 Asp and P8 Glu rotate about their "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathbb { C } ^ { \\alpha } \\mathrm { - } \\mathbb { C } ^ { \\beta }"
+            },
+            {
+              "type": "text",
+              "content": " axes to hydrogenbond to Tyr32� and Thr95� in the case of P4 Asp and to Arg51� in the case of P8 Glu (Figs. 6a and 6b), thereby further strengthening peptide interactions with the TCR."
+            }
+          ],
+          "continues_prev": true
+        },
+        {
+          "type": "paragraph_title",
+          "index": 14,
+          "bbox": [
+            0.51,
+            0.775,
+            0.618,
+            0.79
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "4. Discussion"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 15,
+          "bbox": [
+            0.508,
+            0.795,
+            0.932,
+            0.948
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Structural and biophysical studies of TCR recognition of cancer neoantigens such as "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathrm { K R A S } ^ { \\mathrm { S 1 2 D } }"
+            },
+            {
+              "type": "text",
+              "content": " and "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathtt { p } 5 3 ^ { \\widetilde { \\mathrm { R 1 } } 7 5 \\mathrm { H } }"
+            },
+            {
+              "type": "text",
+              "content": " have demonstrated that they need to differ only slightly from their wild-type counterparts for them to overcome self-tolerance and be immunogenic in patients (Mariuzza et al., 2023). However, this physiochemical similarity presents a challenge to the immune system and at least partly explains the low frequency of T cells that are able to recognize neoantigens with sufficient avidity to mediate efficient killing of tumor cells. In some cases, the mutation improves antigen presentation by"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 16,
+          "bbox": [
+            0.07,
+            0.961,
+            0.284,
+            0.975
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Acta Cryst. (2026). D82, 1082–1092"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 17,
+          "bbox": [
+            0.516,
+            0.961,
+            0.865,
+            0.975
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Zhihui Duan et al. � T-cell receptor recognition of p53"
+            },
+            {
+              "type": "text",
+              "content": "Y220D",
+              "styles": [
+                "superscript"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 18,
+          "bbox": [
+            0.882,
+            0.959,
+            0.928,
+            0.973
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "1089"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 8,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.07,
+            0.044,
+            0.246,
+            0.064
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "research papers"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 1,
+          "bbox": [
+            0.067,
+            0.087,
+            0.489,
+            0.389
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "increasing peptide–MHC binding, as exemplified by the Gly-to-Asp mutation at P3 in the "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathrm { K R A S } ^ { \\stackrel { \\star } { \\mathrm { G } 1 2 \\mathrm { D } } }"
+            },
+            {
+              "type": "text",
+              "content": " neoepitope presented by HLA-C (Sim et al., 2020). This mutation enables P3 Asp to make a stabilizing salt bridge to Arg156 of HLA-C that wild-type P3 Gly cannot replicate. In other cases, the mutation does not affect antigen presentation, but instead increases the affinity for the TCR. This may occur through direct contacts with the TCR, as reported for an Arg-to-His mutation in the "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathtt { p } 5 3 ^ { \\mathrm { R } 1 7 5 \\mathrm { H } }"
+            },
+            {
+              "type": "text",
+              "content": " neoepitope that introduces additional interactions with the TCR (Wu et al., 2020). Increased affinity can also result from pre-organization of pMHC into a conformation optimal for TCR recognition, as in the case of the HHAT"
+            },
+            {
+              "type": "text",
+              "content": "p8F",
+              "styles": [
+                "superscript"
+              ]
+            },
+            {
+              "type": "text",
+              "content": " neoepitope, in which a Leu-to-Phe mutation at P8 causes the mutant peptide to adopt the same conformation in unbound and TCR-bound states (Devlin et al., 2020). In the case of the "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathtt { p } 5 3 ^ { \\mathrm { Y 2 2 0 D } }"
+            },
+            {
+              "type": "text",
+              "content": " neoepitope, the Tyr-to-Asp mutation at P4 induces a conformational change in P5 Glu that enables this residue to form three stabilizing hydrogen bonds and multiple van der Waals contacts with the TCR, thus increasing affinity and promoting T-cell activation."
+            }
+          ],
+          "continues_prev": true
+        },
+        {
+          "type": "text",
+          "index": 2,
+          "bbox": [
+            0.067,
+            0.389,
+            0.49,
+            0.466
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Accurate computational prediction of immunogenic neoantigens is of great interest for neoantigen-based therapeutics (Mariuzza et al., 2023). While relatively few methods have so far directly utilized structural information in neoepitope prediction, recent advances in deep learning-based"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 3,
+          "bbox": [
+            0.071,
+            0.478,
+            0.483,
+            0.678
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 3,
+              "bbox": [
+                0.071,
+                0.478,
+                0.483,
+                0.678
+              ],
+              "image_path": "images/page_8_image_3.jpg",
+              "content": ""
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 4,
+          "bbox": [
+            0.07,
+            0.69,
+            0.485,
+            0.826
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 4,
+              "bbox": [
+                0.07,
+                0.69,
+                0.485,
+                0.826
+              ],
+              "image_path": "images/page_8_image_4.jpg",
+              "content": ""
+            },
+            {
+              "type": "image_caption",
+              "index": 5,
+              "bbox": [
+                0.07,
+                0.824,
+                0.129,
+                0.838
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Figure 6"
+                }
+              ]
+            },
+            {
+              "type": "image_caption",
+              "index": 6,
+              "bbox": [
+                0.068,
+                0.837,
+                0.489,
+                0.947
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Conformational changes in pMHC upon TCR binding. (a) Superposition of "
+                },
+                {
+                  "type": "equation_inline",
+                  "content": "\\mathrm{p}53^{\\mathrm{Y}220\\mathrm{D}}-\\mathrm{HLA}-\\tilde{\\mathrm{A}2}"
+                },
+                {
+                  "type": "text",
+                  "content": " in the unbound form (peptide and HLA-A2, yellow) and in complex with TCR 4414A (peptide, orange; HLA-A2, light blue). The mutated P4 Asp residue is in dark blue. The red circle and arrow indicate sites of structural differences. Hydrogen bonds are indicated by red dashed lines. (b) Top view of superposed p53–HLA-A2 and "
+                },
+                {
+                  "type": "equation_inline",
+                  "content": "\\mathtt { p } 5 3 ^ { \\mathrm { Y } 2 2 \\breve { \\mathrm { O D } } } \\mathtt { - H L A } \\mathtt { - A } 2"
+                },
+                {
+                  "type": "text",
+                  "content": " in the unbound form and in complex with TCR 4414A. Wild-type and mutant p53 peptides in the unbound form and in complex with TCR 4414A are in gray, yellow and orange, respectively."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 7,
+          "bbox": [
+            0.507,
+            0.087,
+            0.93,
+            0.207
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "modeling, including adaptations of AlphaFold to accurately model TCR–pMHC complexes (Bradley, 2023; Yin et al., 2023), suggest that structure-based algorithims may by a promising approach. Structures of neoepitope-containing TCR–pMHC complexes, including those with mutationinduced conformational changes in pMHC such as those in the TCR 4414A–p53"
+            },
+            {
+              "type": "text",
+              "content": "Y220D",
+              "styles": [
+                "superscript"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "–HLA-A2 complex, should inform future method developments."
+            }
+          ],
+          "continues_prev": true
+        },
+        {
+          "type": "text",
+          "index": 8,
+          "bbox": [
+            0.508,
+            0.207,
+            0.932,
+            0.481
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "TCR 4414A is a potential candidate for ACT to eliminate tumors expressing HLA-A2 and the "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathtt { p } 5 3 ^ { \\mathrm { Y 2 2 0 D } }"
+            },
+            {
+              "type": "text",
+              "content": " neoepitope (Kim et al., 2022). Although highly specific for "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathtt { p } 5 3 ^ { \\mathrm { Y \\bar { 2 2 0 } D } } ,"
+            },
+            {
+              "type": "text",
+              "content": " it cannot be excluded that this TCR might also recognize other self-antigens, which may result in adverse clinical events (Bentzen & Hadrup, 2019). However, off-target recognition is unlikely for neoantigen-specific TCRs such as TCR 4414A because the parental T cells survived negative selection during T-cell ontogeny in the thymus, thereby minimizing possible cross-reactivity with self-antigens. In the well known case of a TCR targeting the MAGE-A3 melanoma antigen that unexpectedly cross-reacted with a titin epitope and caused cardiotoxicity, the TCR had been artificially affinity-matured to increase activation by MAGE-A3, which inadvertently altered its specificity (the unmodified TCR did not recognize titin; Linette et al., 2013). By contrast, the unmodified nature of TCR 4414A may help alleviate safety concerns associated with unpredictable off-target toxicities in ACT."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 9,
+          "bbox": [
+            0.509,
+            0.503,
+            0.664,
+            0.52
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Acknowledgements"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 10,
+          "bbox": [
+            0.508,
+            0.524,
+            0.931,
+            0.632
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "The results in this report are based on work performed on beamline BL19U1 of the National Facility for Protein Science in Shanghai (NFPS), Shanghai Synchrotron Radiation Facility Structural Biology Center. Author contributions were as follows. ZD, JZ, JW, YZ, PY, YZ and HJ performed the experiments and data analyses. RAM and DW conceived and supervised the project. All authors prepared the manuscript."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 11,
+          "bbox": [
+            0.51,
+            0.654,
+            0.662,
+            0.67
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Conflict of interest"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 12,
+          "bbox": [
+            0.51,
+            0.674,
+            0.812,
+            0.691
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "The authors declare no competing interests."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 13,
+          "bbox": [
+            0.51,
+            0.714,
+            0.642,
+            0.731
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Data availability"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 14,
+          "bbox": [
+            0.508,
+            0.735,
+            0.93,
+            0.797
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Atomic coordinates and structure factors have been deposited in the Protein Data Bank under accession codes 9llu (TCR "
+            },
+            {
+              "type": "equation_inline",
+              "content": "4414\\mathrm{A}-\\mathrm{p}53^{\\mathrm{Y}220\\mathrm{D}}-\\mathrm{HLA}-\\mathrm{A}2)"
+            },
+            {
+              "type": "text",
+              "content": " , 21gj "
+            },
+            {
+              "type": "equation_inline",
+              "content": "\\mathrm{(p53^{Y220D}-HLA-A2)}"
+            },
+            {
+              "type": "text",
+              "content": " and 21ex (p53–HLA-A2)."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 15,
+          "bbox": [
+            0.509,
+            0.819,
+            0.672,
+            0.836
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Funding information"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 16,
+          "bbox": [
+            0.508,
+            0.84,
+            0.932,
+            0.947
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "This work was supported by National Natural Science Foundation of China Grants 32270995 and 32100985 (to DW), National Institutes of Health Grant AI129893 (to RAM), Outstanding Youth Fund of Hunan Provincial Natural Science Foundation Grant 2023JJ10034 (to DW), Hunan Provincial Health Commission High-Level Talent Project (to DW), the University of South China Research Start-up Foundation (to"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 17,
+          "bbox": [
+            0.071,
+            0.959,
+            0.119,
+            0.974
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "1090"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 18,
+          "bbox": [
+            0.134,
+            0.961,
+            0.483,
+            0.975
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Zhihui Duan et al. � T-cell receptor recognition of p53"
+            },
+            {
+              "type": "text",
+              "content": "Y220D",
+              "styles": [
+                "superscript"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 19,
+          "bbox": [
+            0.715,
+            0.961,
+            0.929,
+            0.975
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Acta Cryst. (2026). D82, 1082–1092"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 9,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.753,
+            0.044,
+            0.929,
+            0.063
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "research papers"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 1,
+          "bbox": [
+            0.068,
+            0.087,
+            0.489,
+            0.118
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "DW) and the Research Foundation of Education Bureau of Hunan Province (Nos. 24B0409 and 24A0295)."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 2,
+          "bbox": [
+            0.069,
+            0.131,
+            0.159,
+            0.146
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "References"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "ref_text",
+          "index": 3,
+          "bbox": [
+            0.07,
+            0.151,
+            0.488,
+            0.415
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Agirre, J., Atanasova, M., Bagdonas, H., Ballard, C. B., Baslé, A., Beilsten-Edmands, J., Borges, R. J., Brown, D. G., Burgos-Mármol, "
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB1",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "J. J., Berrisford, J. M., Bond, P. S., Caballero, I., Catapano, L., Chojnowski, G., Cook, A. G., Cowtan, K. D., Croll, T. I., Debrec"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "zeni, J. É ., Devenish, N. E., Dodson, E. J., Drevon, T. R., Emsley, P., "
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB1",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Evans, G., Evans, P. R., Fando, M., Foadi, J., Fuentes-Montero, L., Garman, E. F., Gerstel, M., Gildea, R. J., Hatti, K., Hekkelman,"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": " M. L., Heuser, P., Hoh, S. W., Hough, M. A., Jenkins, H. T., Jiménez, "
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB1",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "E., Joosten, R. P., Keegan, R. M., Keep, N., Krissinel, E. B., Kolenko, P., Kovalevskiy, O., Lamzin, V. S., Lawson, D. M.,"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": " Lebedev, A. A., Leslie, A. G. W., Lohkamp, B., Long, F., Malý, M., McCoy, A. J., McNicholas, S. J., Medina, A., Millán, C., Murray, "
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB1",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "J. W., Murshudov, G. N., Nicholls, R. A., Noble, M. E. M., Oeffner, R., Pannu, N. S., Parkhurst, J. M., Pearce, N., Pereira, J., Perrakis, A., Powell, H. R., Read, R. J., Rigden, D. J., Rochira, W., Sammito,"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": " M., Sánchez Rodrı´guez, F., Sheldrick, G. M., Shelley, K. L., "
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB1",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Simkovic, F., Simpkin, A. J., Skubak, P., Sobolev, E., Steiner, R. A., Stevenson, K., Tews, I., Thomas, J. M. H., Thorn, A., Valls, J. T.,"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": " Uski, V., Usón, I., Vagin, A., Velankar, S., Vollmar, M., Walden, H., "
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB1",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Waterman, D., Wilson, K. S., Winn, M. D., Winter, G., Wojdyr, M. & Yamashita, K. (2023). Acta Cryst. D79, 449–461."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 4,
+          "bbox": [
+            0.072,
+            0.415,
+            0.488,
+            0.479
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB2",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Alford, R. F., Leaver-Fay, A., Jeliazkov, J. R., O’Meara, M. J., DiMaio, F. P., Park, H., Shapovalov, M. V., Renfrew, P. D., Mulligan, V. K., Kappel, K., Labonte, J. W., Pacella, M. S., Bonneau, R., Bradley, P., Dunbrack, R. L. Jr, Das, R., Baker, D., Kuhlman, B., Kortemme, T. & Gray, J. J. (2017). J. Chem. Theory Comput. 13, 3031–3048."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 5,
+          "bbox": [
+            0.071,
+            0.479,
+            0.487,
+            0.516
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Bauer, M. R., Krämer, A., Settanni, G., Jones, R. N., Ni, X., Tareque, "
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB3",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "R. K., Fersht, A. R., Spencer, J. & Joerger, A. C. (2020). ACS Chem. Biol. 15, 657–668."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 6,
+          "bbox": [
+            0.071,
+            0.516,
+            0.488,
+            0.541
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB4",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Bentzen, A. F. & Hadrup, S. R. (2019). Immuno-Oncol. Technol. 2, 1–10."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 7,
+          "bbox": [
+            0.071,
+            0.541,
+            0.295,
+            0.554
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB5",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Bradley, P. (2023). eLife, 12, e82813."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 8,
+          "bbox": [
+            0.071,
+            0.554,
+            0.488,
+            0.605
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Chruściel, E., Urban-Wó jciuk, Z., Arcimowicz, Ł., Kurkowiak, M., Kowalski, J., Gliwiński, M., Marjański, T., Rzyman, W., Biernat, "
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB6",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "W., Dziadziuszko, R., Montesano, C., Bernardini, R. & Marek-Trzonkowska, N. (2020). Cancers, 12, 683."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 9,
+          "bbox": [
+            0.071,
+            0.605,
+            0.487,
+            0.643
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB7",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Devlin, J. R., Alonso, J. A., Ayres, C. M., Keller, G. L. J., Bobisse, S., Vander Kooi, C. W., Coukos, G., Gfeller, D., Harari, A. & Baker, B. M. (2020). Nat. Chem. Biol. 16, 1269–1276."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 10,
+          "bbox": [
+            0.071,
+            0.643,
+            0.487,
+            0.668
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB8",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Drijfhout, J. W., Brandt, R. M., D’Amaro, J., Kast, W. M. & Melief, C. J. (1995). Hum. Immunol. 43, 1–12."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 11,
+          "bbox": [
+            0.071,
+            0.668,
+            0.488,
+            0.731
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB9",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Dudley, M. E., Gross, C. A., Somerville, R. P., Hong, Y., Schaub, N. P., Rosati, S. F., White, D. E., Nathan, D., Restifo, N. P., Steinberg, S. M., Wunderlich, J. R., Kammula, U. S., Sherry, R. M., Yang, J. C., Phan, G. Q., Hughes, M. S., Laurencot, C. M. & Rosenberg, S. A. (2013). J. Clin. Oncol. 31, 2152–2159."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 12,
+          "bbox": [
+            0.071,
+            0.731,
+            0.487,
+            0.756
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB10",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Emsley, P., Lohkamp, B., Scott, W. G. & Cowtan, K. (2010). Acta Cryst. D66, 486–501."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 13,
+          "bbox": [
+            0.071,
+            0.756,
+            0.487,
+            0.794
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB11",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Gao, J., Aksoy, B. A., Dogrusoz, U., Dresdner, G., Gross, B., Sumer, S. O., Sun, Y., Jacobsen, A., Sinha, R., Larsson, E., Cerami, E., Sander, C. & Schultz, N. (2013). Sci. Signal. 6, l1."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 14,
+          "bbox": [
+            0.071,
+            0.794,
+            0.489,
+            0.945
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB12",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Gerstung, M., Jolly, C., Leshchiner, I., Dentro, S. C., Gonzalez, S., Rosebrock, D., Mitchell, T. J., Rubanova, Y., Anur, P., Yu, K., Tarabichi, M., Deshwar, A., Wintersinger, J., Kleinheinz, K.,"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": " Vá zquez-Garcı´a, I., Haase, K., Jerman, L., Sengupta, S., Macintyre, "
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB12",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "G., Malikic, S., Donmez, N., Livitz, D. G., Cmero, M., Demeulemeester, J., Schumacher, S., Fan, Y., Yao, X., Lee, J., Schlesner, M., Boutros, P. C., Bowtell, D. D., Zhu, H., Getz, G., Imielinski, M., Beroukhim, R., Sahinalp, S. C., Ji, Y., Peifer, M., Markowetz, F., Mustonen, V., Yuan, K., Wang, W., Morris, Q. D., PCAWG Evolution & Heterogeneity Working Group, Spellman, P. T., Wedge, D. C., Van Loo, P. & PCAWG Consortium (2020). Nature, 578, 122–128."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 15,
+          "bbox": [
+            0.511,
+            0.087,
+            0.928,
+            0.102
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB13",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Gowthaman, R. & Pierce, B. G. (2019). Bioinformatics, 35, 5323–5325."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 16,
+          "bbox": [
+            0.512,
+            0.101,
+            0.928,
+            0.126
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB14",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Kato, S., Han, S. Y., Liu, W., Otsuka, K., Shibata, H., Kanamaru, R. & Ishioka, C. (2003). Proc. Natl Acad. Sci. USA, 100, 8424–8429."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 17,
+          "bbox": [
+            0.512,
+            0.126,
+            0.929,
+            0.226
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB15",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Kim, S. P., Vale, N. R., Zacharakis, N., Krishna, S., Yu, Z., Gasmi, B., Gartner, J. J., Sindiri, S., Malekzadeh, P., Deniger, D. C., Lowery, F. J., Parkhurst, M. R., Ngo, L. T., Ray, S., Li, Y. F., Hill, V., Florentin, M., Masi, R. V., Paria, B. C., Levin, N., Bera, A., Hedges, E. A., Choi, A., Chatani, P. D., Parikh, A. Y., Levi, S., Seitter, S., Lu, Y.-C., Zheng, Z., Prickett, T. D., Jia, L., Hernandez, J. M., Hoang, C. D., Robbins, P. F., Goff, S. L., Sherry, R. M., Yang, J. C. & Rosenberg, S. A. (2022). Cancer Immunol. Res. 10, 932–946."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 18,
+          "bbox": [
+            0.512,
+            0.226,
+            0.929,
+            0.251
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB16",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Kortemme, T. & Baker, D. (2002). Proc. Natl Acad. Sci. USA, 99, 14116–14121."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 19,
+          "bbox": [
+            0.512,
+            0.251,
+            0.928,
+            0.265
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "ortemme, ., m, . . a er, . ( ). c . , , p . K T Ki D E & B k D 2004 S i STKE 2004 12"
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 20,
+          "bbox": [
+            0.512,
+            0.255,
+            0.929,
+            0.353
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Liebschner, D., Afonine, P. V., Baker, M. L., Bunkó czi, G., Chen, "
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB18",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "V. B., Croll, T. I., Hintze, B., Hung, L.-W., Jain, S., McCoy, A. J., Moriarty, N. W., Oeffner, R. D., Poon, B. K., Prisant, M. G., Read, R. J., Richardson, J. S., Richardson, D. C., Sammito, M. D., Sobolev, O. V., Stockwell, D. H., Terwilliger, T. C., Urzhumtsev, A. G., Videau, L. L., Williams, C. J. & Adams, P. D. (2019). Acta Cryst. D75, 861–877."
+                }
+              ]
+            }
+          ],
+          "continues_prev": true
+        },
+        {
+          "type": "ref_text",
+          "index": 21,
+          "bbox": [
+            0.512,
+            0.352,
+            0.929,
+            0.428
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB19",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Linette, G. P., Stadtmauer, E. A., Maus, M. V., Rapoport, A. P., Levine, B. L., Emery, L., Litzky, L., Bagg, A., Carreno, B. M., Cimino, P. J., Binder-Scholl, G. K., Smethurst, D. P., Gerry, A. B., Pumphrey, N. J., Bennett, A. D., Brewer, J. E., Dukes, J., Harper, J., Tayton-Martin, H. K., Jakobsen, B. K., Hassan, N. J., Kalos, M. & June, C. H. (2013). Blood, 122, 863–871."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 22,
+          "bbox": [
+            0.512,
+            0.428,
+            0.93,
+            0.479
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB20",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Lo, W., Parkhurst, M., Robbins, P. F., Tran, E., Lu, Y.-C., Jia, L., Gartner, J. J., Pasetto, A., Deniger, D., Malekzadeh, P., Shelton, T. E., Prickett, T., Ray, S., Kivitz, S., Paria, B. C., Kriley, I., Schrump, D. S. & Rosenberg, S. A. (2019). Cancer Immunol. Res. 7, 534–543."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 23,
+          "bbox": [
+            0.512,
+            0.479,
+            0.929,
+            0.529
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB21",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Malekzadeh, P., Pasetto, A., Robbins, P. F., Parkhurst, M. R., Paria, B. C., Jia, L., Gartner, J. J., Hill, V., Yu, Z., Restifo, N. P., Sachs, A., Tran, E., Lo, W., Somerville, R. P. T., Rosenberg, S. A. & Deniger, D. C. (2019). J. Clin. Invest. 129, 1109–1114."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 24,
+          "bbox": [
+            0.512,
+            0.529,
+            0.929,
+            0.554
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB22",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Mariuzza, R. A., Wu, D. & Pierce, B. G. (2023). Front. Immunol. 14, 1303304."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 25,
+          "bbox": [
+            0.512,
+            0.554,
+            0.929,
+            0.579
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB23",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Martinov, T. & Greenberg, P. D. (2023). Annu. Rev. Cancer Biol. 7, 331–351."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 26,
+          "bbox": [
+            0.512,
+            0.58,
+            0.928,
+            0.604
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB24",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Murshudov, G. N., Vagin, A. A. & Dodson, E. J. (1997). Acta Cryst. D53, 240–255."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 27,
+          "bbox": [
+            0.512,
+            0.605,
+            0.929,
+            0.618
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB25",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Otwinowski, Z. & Minor, W. (1997). Methods Enzymol. 276, 307–326."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 28,
+          "bbox": [
+            0.512,
+            0.618,
+            0.929,
+            0.668
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB26",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Pearlman, A. H., Hwang, M. S., Konig, M. F., Hsiue, E. H., Douglass, J., DiNapoli, S. R., Mog, B. J., Bettegowda, C., Pardoll, D. M., Gabelli, S. B., Papadopoulos, N., Kinzler, K. W., Vogelstein, B. & Zhou, S. (2021). Nat. Cancer, 2, 487–497."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 29,
+          "bbox": [
+            0.512,
+            0.667,
+            0.851,
+            0.681
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB28",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Pierce, B. G. & Weng, Z. (2013). Protein Sci. 22, 35–46."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 30,
+          "bbox": [
+            0.512,
+            0.68,
+            0.886,
+            0.693
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB29",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Rosenberg, S. A. & Restifo, N. P. (2015). Science, 348, 62–68."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 31,
+          "bbox": [
+            0.512,
+            0.693,
+            0.928,
+            0.718
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB30",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Rossjohn, J., Gras, S., Miles, J. J., Turner, S. J., Godfrey, D. I. & McCluskey, J. (2015). Annu. Rev. Immunol. 33, 169–200."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 32,
+          "bbox": [
+            0.512,
+            0.718,
+            0.928,
+            0.743
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB31",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Rudolph, M. G., Stanfield, R. L. & Wilson, I. A. (2006). Annu. Rev. Immunol. 24, 419–466."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 33,
+          "bbox": [
+            0.511,
+            0.743,
+            0.929,
+            0.768
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB32",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Sabapathy, K. & Lane, D. P. (2018). Nat. Rev. Clin. Oncol. 15, 13–30."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 34,
+          "bbox": [
+            0.511,
+            0.769,
+            0.93,
+            0.831
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB33",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Sibener, L. V., Fernandes, R. A., Kolawole, E. M., Carbone, C. B., Liu, F., McAffee, D., Birnbaum, M. E., Yang, X., Su, L. F., Yu, W., Dong, S., Gee, M. H., Jude, K. M., Davis, M. M., Groves, J. T., Goddard, W. A. III, Heath, J. R., Evavold, B. D., Vale, R. D. & Garcia, K. C. (2018). Cell, 174, 672–687."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 35,
+          "bbox": [
+            0.512,
+            0.831,
+            0.929,
+            0.869
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB34",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Sim, M. J. W., Lu, J., Spencer, M., Hopkins, F., Tran, E., Rosenberg, S. A., Long, E. O. & Sun, P. D. (2020). Proc. Natl Acad. Sci. USA, 117, 12826–12835."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 36,
+          "bbox": [
+            0.512,
+            0.869,
+            0.929,
+            0.907
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Stevanović, S., Pasetto, A., Helman, S. R., Gartner, J. J., Prickett, "
+            },
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB35",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "T. D., Howie, B., Robins, H. S., Robbins, P. F., Klebanoff, C. A., Rosenberg, S. A. & Hinrichs, C. S. (2017). Science, 356, 200–205."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 37,
+          "bbox": [
+            0.512,
+            0.907,
+            0.929,
+            0.946
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB36",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Stewart-Jones, G. B., Simpson, P., Anton van der Merwe, P., Easterbrook, P., McMichael, A. J., Rowland-Jones, S. L., Jones, E. Y. & Gillespie, G. M. (2012). Proc. Natl Acad. Sci. USA, 109, e3483."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 38,
+          "bbox": [
+            0.07,
+            0.961,
+            0.284,
+            0.975
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Acta Cryst. (2026). D82, 1082–1092"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 39,
+          "bbox": [
+            0.516,
+            0.961,
+            0.865,
+            0.975
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Zhihui Duan et al. � T-cell receptor recognition of p53"
+            },
+            {
+              "type": "text",
+              "content": "Y220D",
+              "styles": [
+                "superscript"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 40,
+          "bbox": [
+            0.881,
+            0.959,
+            0.927,
+            0.974
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "1091"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 10,
+      "blocks": [
+        {
+          "type": "paragraph_title",
+          "index": 0,
+          "bbox": [
+            0.07,
+            0.044,
+            0.246,
+            0.064
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "research papers"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "ref_text",
+          "index": 1,
+          "bbox": [
+            0.07,
+            0.088,
+            0.487,
+            0.113
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB37",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Storoni, L. C., McCoy, A. J. & Read, R. J. (2004). Acta Cryst. D60, 432–438."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 2,
+          "bbox": [
+            0.071,
+            0.114,
+            0.486,
+            0.151
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB38",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Tran, E., Robbins, P. F., Lu, Y. C., Prickett, T. D., Gartner, J. J., Jia, L., Pasetto, A., Zheng, Z., Ray, S., Groh, E. M., Kriley, I. R. & Rosenberg, S. A. (2016). N. Engl. J. Med. 375, 2255–2262."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 3,
+          "bbox": [
+            0.071,
+            0.151,
+            0.486,
+            0.176
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB39",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Wu, D., Gallagher, D. T., Gowthaman, R., Pierce, B. G. & Mariuzza, R. A. (2020). Nat. Commun. 11, 2908."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 4,
+          "bbox": [
+            0.071,
+            0.176,
+            0.486,
+            0.201
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB40",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Wu, D., Gowathaman, R., Pierce, B. G. & Mariuzza, R. A. (2022). J. Biol. Chem. 298, 101684."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 5,
+          "bbox": [
+            0.071,
+            0.201,
+            0.487,
+            0.239
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB41",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Wu, D., Kolesnikov, A., Yin, R., Guest, J. D., Gowthaman, R., Shmelev, A., Serdyuk, Y., Dianov, D. V., Efimov, G. A., Pierce, B. G. & Mariuzza, R. A. (2022). Nat. Commun. 13, 19."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 6,
+          "bbox": [
+            0.071,
+            0.239,
+            0.487,
+            0.264
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB42",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Yin, R., Ribeiro-Filho, H. V., Lin, V., Gowthaman, R., Cheung, M. & Pierce, B. G. (2023). Nucleic Acids Res. 51, W569–W576."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 7,
+          "bbox": [
+            0.071,
+            0.265,
+            0.487,
+            0.289
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB43",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Yin, Y., Li, Y. & Mariuzza, R. A. (2012). Immunol. Rev. 250, 32–48."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ref_text",
+          "index": 8,
+          "bbox": [
+            0.071,
+            0.29,
+            0.488,
+            0.351
+          ],
+          "content": [
+            {
+              "type": "hyperlink",
+              "url": "https://scripts.iucr.org/cgi-bin/cr.cgi?rm=pdfbb&cnor=jb5074&bbid=BB44",
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Zacharakis, N., Chinnasamy, H., Black, M., Xu, H., Lu, Y. C., Zheng, Z., Pasetto, A., Langhan, M., Shelton, T., Prickett, T., Gartner, J., Jia, L., Trebska-McGowan, K., Somerville, R. P., Robbins, P. F., Rosenberg, S. A., Goff, S. L. & Feldman, S. A. (2018). Nat. Med. 24, 724–730."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 9,
+          "bbox": [
+            0.072,
+            0.959,
+            0.119,
+            0.974
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "1092"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 10,
+          "bbox": [
+            0.134,
+            0.961,
+            0.482,
+            0.975
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Zhihui Duan et al. � T-cell receptor recognition of p53"
+            },
+            {
+              "type": "text",
+              "content": "Y220D",
+              "styles": [
+                "superscript"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 11,
+          "bbox": [
+            0.716,
+            0.961,
+            0.929,
+            0.975
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Acta Cryst. (2026). D82, 1082–1092"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "is_full_document": true,
+  "schema": "docvortex.middle",
+  "schema_version": "2.0"
+}
