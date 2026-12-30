@@ -1,6 +1,10 @@
 # logs and temp files
+*.log
 logs/
-bin/__pycache__/
+__pycache__/
 
 # deprecated
 smoke/
+
+# trivial outputs
+af3/

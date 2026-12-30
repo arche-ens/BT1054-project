@@ -1,4 +1,4 @@
-# p53 Y220D–HLA-A*02:01 Minibinder Iterative RFD4 → LocalFold MSA-Search Plan
+# p53 Y220D–HLA-A*02:01 Minibinder Iterative RFD4 & LocalFold MSA-Search Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
