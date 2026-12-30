@@ -1,0 +1,4 @@
+candidate_id	mt_model	wt_model	interface_dG_MT	interface_dG_WT	ddG_WT_minus_MT	sc_MT	sc_WT	bsa_MT	bsa_WT	interface_hbonds_MT	interface_hbonds_WT	P4Y_min_dist	status
+A_s203_r30	binder/localfold/out/A_s203_r30_MT/fold_seed37_sample0.pdb	binder/localfold/out/A_s203_r30_WT/fold_seed37_sample0.pdb	-18.8060	-1.6442	190.4846	0.6276	0.6617	1520.2001	1531.8706	4	4	1.3934	ok
+A_s205_r09	binder/localfold/out/A_s205_r09_MT/fold_seed71_sample0.pdb	binder/localfold/out/A_s205_r09_WT/fold_seed11_sample0.pdb	-22.0956	-32.8945	100.7586	0.6618	0.6688	2139.0201	2064.9320	7	6	1.5996	ok
+B_s301_r06	binder/localfold/out/B_s301_r06_MT/fold_seed11_sample0.pdb	binder/localfold/out/B_s301_r06_WT/fold_seed71_sample0.pdb	-0.6655	22.5866	532.9963	0.6380	0.5102	1074.0571	1635.4920	4	1	0.9735	ok
