@@ -211,7 +211,7 @@ p53_y220d_pmhc_9llu_armA:
         - select: "sel('C/*/8/[CD,OE1,OE2]')"
 ```
 
-**Optional Arm C (21GJ) difference:** `input` is `raw/21GJ.cif` and `contig` is `"55-90, /0, A2-275, /0, B2-100, /0, C1-9"`; verify actual label ranges with `inspect_cif.sh` before running.
+**Optional Arm C (21GJ) difference:** `input` is `raw/21GJ.cif` and `contig` is `"A2-275, /0, B2-100, /0, C1-9, /0, 55-90"`; verify actual label ranges with `inspect_cif.sh` before running.
 
 - [ ] **Step 1: Write the three YAML files**
 
