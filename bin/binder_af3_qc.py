@@ -34,7 +34,10 @@ MODEL_COLUMNS = ["candidate_id", "state", "seed", "sample", "model_path", "plddt
                  "P4_CA_deviation", "P5_CA_deviation", "P8_CA_deviation",
                  "contact_P4", "contact_P5", "contact_P8", "min_dist_P4",
                  "min_dist_P5", "min_dist_P8", "binder_peptide_contacts",
-                 "binder_HLA_contacts", "confirm", "error"]
+                 "binder_HLA_contacts", "mean_plddt", "chain_iptm_D",
+                 "pair_iptm_D_A", "pair_iptm_D_B", "pair_iptm_D_C",
+                 "pair_pae_min_D_A", "pair_pae_min_D_B", "pair_pae_min_D_C",
+                 "confirm", "error"]
 SUMMARY_MEDIANS = ["binder_plddt", "binder_plddt_min", "peptide_plddt", "ptm", "iptm",
                    "ranking_score", "fraction_disordered", "interface_plddt",
                    "pae_median_binder_to_target", "pae_median_target_to_binder",
@@ -42,7 +45,9 @@ SUMMARY_MEDIANS = ["binder_plddt", "binder_plddt_min", "peptide_plddt", "ptm", "
                    "binder_rmsd_to_design_apo", "peptide_rmsd_to_ref",
                    "P4_CA_deviation", "P5_CA_deviation", "P8_CA_deviation",
                    "min_dist_P4", "min_dist_P5", "min_dist_P8",
-                   "binder_peptide_contacts", "binder_HLA_contacts"]
+                   "binder_peptide_contacts", "binder_HLA_contacts", "mean_plddt",
+                   "chain_iptm_D", "pair_iptm_D_A", "pair_iptm_D_B", "pair_iptm_D_C",
+                   "pair_pae_min_D_A", "pair_pae_min_D_B", "pair_pae_min_D_C"]
 
 
 def clip01(x):
@@ -206,6 +211,97 @@ def parse_model_cif(path):
         if atom == "CA":
             residues[key]["ca_plddt"] = b
     return residues
+
+
+def parse_model_pdb(path):
+    residues = {}
+    for line in Path(path).read_text().splitlines():
+        if not line.startswith("ATOM"):
+            continue
+        chain = line[21].strip() if len(line) > 21 else ""
+        if chain not in ("A", "B", "C", "D"):
+            continue
+        resname = line[17:20].strip()
+        if resname in ("HOH", "WAT"):
+            continue
+        try:
+            resnum = int(line[22:26])
+            xyz = np.array([float(line[30:38]), float(line[38:46]), float(line[46:54])])
+        except Exception:
+            continue
+        atom = line[12:16].strip()
+        element = line[76:78].strip() if len(line) >= 78 else ""
+        if not element:
+            element = atom[0] if atom else ""
+        try:
+            b = float(line[60:66])
+        except Exception:
+            b = float("nan")
+        key = (chain, resnum)
+        if key not in residues:
+            residues[key] = {"name": resname, "atoms": [], "ca_plddt": None}
+        residues[key]["atoms"].append((atom, element, xyz))
+        if atom == "CA":
+            residues[key]["ca_plddt"] = b
+    return residues
+
+
+def parse_model(path):
+    p = Path(path)
+    if p.suffix.lower() == ".pdb":
+        return parse_model_pdb(p)
+    return parse_model_cif(p)
+
+
+def localfold_seed_models(tag_dir):
+    tag_dir = Path(tag_dir)
+    files = list(tag_dir.glob("fold_seed*_sample*.pdb")) + list(tag_dir.glob("fold_seed*_sample*.cif"))
+    out = []
+    for p in sorted(set(files)):
+        m = re.match(r"fold_seed(\d+)_sample(\d+)$", p.stem)
+        if not m:
+            continue
+        seed, sample = int(m.group(1)), int(m.group(2))
+        out.append((seed, sample, str(p),
+                    str(tag_dir / (p.stem + "_confidences.json")),
+                    str(tag_dir / (p.stem + "_summary_confidences.json")),
+                    Path("seed-%d_sample-%d" % (seed, sample))))
+    out.sort(key=lambda x: (x[0], x[1]))
+    return out
+
+
+def localfold_summary_fields(summary):
+    out = {}
+    if summary.get("mean_plddt") is not None:
+        try:
+            out["mean_plddt"] = float(summary["mean_plddt"])
+        except Exception:
+            pass
+    chains = summary.get("chain_ids") or []
+    di = chains.index("D") if "D" in chains else 3
+    chain_iptm = summary.get("chain_iptm")
+    if isinstance(chain_iptm, list) and di < len(chain_iptm):
+        try:
+            out["chain_iptm_D"] = float(chain_iptm[di])
+        except Exception:
+            pass
+    def row_of(key):
+        mat = summary.get(key)
+        if not isinstance(mat, list) or di >= len(mat) or not isinstance(mat[di], list):
+            return [None, None, None]
+        vals = []
+        for j in range(3):
+            try:
+                vals.append(float(mat[di][j]))
+            except Exception:
+                vals.append(None)
+        return vals
+    pair = row_of("chain_pair_iptm")
+    pae = row_of("chain_pair_pae_min")
+    for j, ch in enumerate(("A", "B", "C")):
+        out["pair_iptm_D_%s" % ch] = pair[j]
+        out["pair_pae_min_D_%s" % ch] = pae[j]
+    return out
 
 
 def ordered_residues(residues, chain):
@@ -383,6 +479,8 @@ def main(argv=None):
     ap.add_argument("--ref-json", type=Path, default=ROOT / "binder" / "prep" / "ref.json")
     ap.add_argument("--ref-pdb", type=Path, default=ROOT / "binder" / "prep" / "target_MT_9LLU.pdb")
     ap.add_argument("--designs", type=Path, default=ROOT / "binder" / "analysis" / "rfd4_designs.tsv")
+    ap.add_argument("--layout", choices=["af3", "localfold"], default="af3")
+    ap.add_argument("--screen-min-ipae-max", type=float, default=2.5)
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args(argv)
     ref = json.loads(args.ref_json.read_text())
@@ -404,23 +502,30 @@ def main(argv=None):
         cid, state, confirm = parse_tag(tag_dir.name)
         if cid is None or confirm != want_confirm:
             continue
-        for model_dir in sorted([p for p in tag_dir.rglob("seed-*_sample-*") if p.is_dir()]):
-            m = re.match(r"seed-(\d+)_sample-(\d+)$", model_dir.name)
-            if not m:
-                continue
-            seed, sample = int(m.group(1)), int(m.group(2))
-            model_files = sorted(model_dir.glob("*_model.cif"))
-            if not model_files:
-                continue
-            model_path = model_files[0]
-            prefix = model_path.name[:-len("_model.cif")]
-            conf_path = model_dir / (prefix + "_confidences.json")
-            summary_path = model_dir / (prefix + "_summary_confidences.json")
+        models = []
+        if args.layout == "localfold":
+            for seed, sample, mp, cp, sp, rel in localfold_seed_models(tag_dir):
+                models.append((seed, sample, Path(mp), Path(cp), Path(sp), rel))
+        else:
+            for model_dir in sorted([p for p in tag_dir.rglob("seed-*_sample-*") if p.is_dir()]):
+                m = re.match(r"seed-(\d+)_sample-(\d+)$", model_dir.name)
+                if not m:
+                    continue
+                seed, sample = int(m.group(1)), int(m.group(2))
+                model_files = sorted(model_dir.glob("*_model.cif"))
+                if not model_files:
+                    continue
+                model_path = model_files[0]
+                prefix = model_path.name[:-len("_model.cif")]
+                conf_path = model_dir / (prefix + "_confidences.json")
+                summary_path = model_dir / (prefix + "_summary_confidences.json")
+                models.append((seed, sample, model_path, conf_path, summary_path, model_dir))
+        for seed, sample, model_path, conf_path, summary_path, model_dir in models:
             row = {k: None for k in MODEL_COLUMNS}
             row.update({"candidate_id": cid, "state": state, "seed": seed, "sample": sample,
                         "model_path": str(model_path), "confirm": confirm, "error": ""})
             try:
-                residues = parse_model_cif(model_path)
+                residues = parse_model(model_path)
                 conf = json.loads(conf_path.read_text()) if conf_path.exists() else {}
                 summary = json.loads(summary_path.read_text()) if summary_path.exists() else {}
                 # confidence summary fields
@@ -439,6 +544,10 @@ def main(argv=None):
                             row["iptm"] = max(vals)
                     except Exception:
                         pass
+                if summary:
+                    for k, v in localfold_summary_fields(summary).items():
+                        if v is not None:
+                            row[k] = v
                 chain_vals = {ch: chain_plddts(residues, ch) for ch in ("A", "B", "C", "D")}
                 for ch in ("A", "B", "C", "D"):
                     row["plddt_%s" % ch] = mean_or_none(chain_vals[ch])
@@ -728,7 +837,7 @@ def main(argv=None):
             continue
         ok = (finite(s.get("binder_plddt_median")) and float(s["binder_plddt_median"]) >= 75.0
               and finite(s.get("iptm_median")) and float(s["iptm_median"]) >= 0.70
-              and finite(s.get("min_ipae_binder_to_target_median")) and float(s["min_ipae_binder_to_target_median"]) <= 2.5
+              and finite(s.get("min_ipae_binder_to_target_median")) and float(s["min_ipae_binder_to_target_median"]) <= args.screen_min_ipae_max
               and finite(s.get("binder_rmsd_to_design_median")) and float(s["binder_rmsd_to_design_median"]) <= 3.0
               and finite(s.get("contact_P4_frac")) and float(s["contact_P4_frac"]) >= (1.0 / 3.0) - 1e-9
               and finite(s.get("contact_P5_frac")) and float(s["contact_P5_frac"]) >= (1.0 / 3.0) - 1e-9

@@ -1,0 +1,4 @@
+candidate_id	n_models	binder_plddt_median	iptm_median	min_ipae_binder_to_target_median	binder_rmsd_to_design_median	contact_P4_frac	contact_P5_frac	n_clash_seeds	has_clash_frac
+A_s203_r30	3	90.9234	0.8700	9.0274	2.2766	1.0000	1.0000	0	0.0000
+A_s205_r09	3	93.4503	0.9100	4.5218	1.9928	1.0000	1.0000	0	0.0000
+B_s301_r06	3	87.2076	0.8200	15.5157	2.9589	1.0000	1.0000	0	0.0000
