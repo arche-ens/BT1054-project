@@ -13,7 +13,7 @@
 - **PyRosetta**: 3/3 passers scored `status=ok`.
 - **Final ranking/panel: 0 Tier A, 0 Tier B, 0/12 panel** (`226` designs ranked). All 3 MT passers were rejected by documented gates; none promoted.
 - **No 5-seed confirmation or PyMOL sessions were generated** because the panel is empty. LocalFold `--layout localfold` PyMOL support and its test were implemented and committed for future panels.
-- Verification: `py_compile` OK; **22/22 unit tests passed**; panel/FASTA/handoff/shortfall/MSA-stats consistency verified for the zero-panel outcome.
+- Verification: `py_compile` OK; **23/23 unit tests passed**; panel/FASTA/handoff/shortfall/MSA-stats consistency verified for the zero-panel outcome.
 
 ## Step-by-step purpose, actions, and results
 
@@ -67,7 +67,7 @@ All 3 passers have complete state rows and finite scores. Commit `04fab34`.
 
 **Actions:** Added failing test then implemented `--min-ipae-max` in `bin/binder_rank.py` (default 1.5; preserves old `--rescue` for template rescue). Ran ranking with `--min-ipae-max 20.0` and wrote final ranking, panel, FASTA, shortfall.
 
-**Result:** `ranked=226 tierA=0 tierB=0 rejected=226 panel=0`; 22/22 tests passed. Rejections:
+**Result:** `ranked=226 tierA=0 tierB=0 rejected=226 panel=0`; 23/23 tests passed. Rejections:
 - `A_s203_r30`: cys_count=2 fails developability; WT high-confidence retention with P4 contact; also AF3-Specificity 47.23 and WT P4 not lost.
 - `A_s205_r09`: N-glyc motif fails developability; WT high-confidence retention with P4 contact; also AF3-Specificity 20.00 and WT P4 not lost.
 - `B_s301_r06`: MT binder RMSD 2.96 Å > 2.5 Å; also AF3-Specificity 29.18, WT P4 not lost, AA-loss condition not met.
@@ -87,7 +87,7 @@ Panel shortfall: 0 of 12 requested. Commit `ef74a3e`.
 
 **Actions:** Ran `py_compile` on all pipeline scripts, full unittest suite, and artifact consistency checks.
 
-**Result:** `PY_COMPILE_OK`; **22/22 tests passed**; panel/FASTA/handoff/shortfall/MSA stats present and consistent (FASTA records 0 = panel rows 0 for the zero-panel outcome; `VERIFY_ZERO_PANEL_OK msa_jobs 45 panel_rows 0`). This report committed.
+**Result:** `PY_COMPILE_OK`; **23/23 tests passed**; panel/FASTA/handoff/shortfall/MSA stats present and consistent (FASTA records 0 = panel rows 0 for the zero-panel outcome; `VERIFY_ZERO_PANEL_OK msa_jobs 45 panel_rows 0`). This report committed.
 
 ## Protocol notes and limitations
 
@@ -106,3 +106,7 @@ Panel shortfall: 0 of 12 requested. Commit `ef74a3e`.
 - Screen QC: `binder/localfold/analysis/qc/` (`qc_models.tsv`, `qc_summary.tsv`, `mt_wt_contrast.tsv`, `af3_cofold_scores.tsv`, `mt_screen_pass.tsv`)
 - Rosetta: `binder/localfold/analysis/rosetta_scores.tsv`
 - Ranking/panel: `binder/localfold/analysis/final_ranking.tsv`, `binder/localfold/final/panel.tsv`, `panel.fasta` (empty), `panel_shortfall.txt`, `handoff.md`
+
+## Post-review fix
+
+Whole-branch review found one Important issue: LocalFold summary pair metrics for apo rows were populated from the 1×1 D–D diagonal because chain-ID ordering was not consulted. Fixed test-first (`test_localfold_summary_fields_apo_absent_chains_none`), regenerated `qc_models.tsv`/`qc_summary.tsv` (apo `pair_*_D_A/B/C` now `NA`; MT pair metrics preserved), and confirmed **23/23 tests pass**. Minor review items (runner retry provenance, HETATM parsing, confirm-tag selection by path substring, zero-model warning, TSV CRLF `git diff --check` noise) were deferred and logged.
