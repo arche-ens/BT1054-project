@@ -468,6 +468,17 @@ class TestLocalFoldQCAdapter(unittest.TestCase):
         self.assertEqual([(s, k) for s, k, *_ in found], [(11, 0), (37, 0)])
         self.assertTrue(all(Path(m).name.startswith("fold_seed") for _, _, m, *_ in found))
 
+    def test_localfold_summary_fields_apo_absent_chains_none(self):
+        mod = self._mod()
+        summary = {"chain_ids": ["D"], "chain_iptm": [0.3],
+                   "chain_pair_iptm": [[0.78]], "chain_pair_pae_min": [[0.76]],
+                   "mean_plddt": 90.0}
+        got = mod.localfold_summary_fields(summary)
+        self.assertAlmostEqual(got["chain_iptm_D"], 0.3)
+        for ch in ("A", "B", "C"):
+            self.assertIsNone(got["pair_iptm_D_%s" % ch])
+            self.assertIsNone(got["pair_pae_min_D_%s" % ch])
+
     def test_localfold_summary_fields(self):
         mod = self._mod()
         summary = {"chain_ids": ["A", "B", "C", "D"],

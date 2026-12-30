@@ -277,22 +277,31 @@ def localfold_summary_fields(summary):
             out["mean_plddt"] = float(summary["mean_plddt"])
         except Exception:
             pass
-    chains = summary.get("chain_ids") or []
-    di = chains.index("D") if "D" in chains else 3
+    chains = summary.get("chain_ids")
+    if isinstance(chains, list) and chains:
+        idx = {str(c): i for i, c in enumerate(chains)}
+    else:
+        idx = {"A": 0, "B": 1, "C": 2, "D": 3}
+    di = idx.get("D")
     chain_iptm = summary.get("chain_iptm")
-    if isinstance(chain_iptm, list) and di < len(chain_iptm):
+    if di is not None and isinstance(chain_iptm, list) and di < len(chain_iptm):
         try:
             out["chain_iptm_D"] = float(chain_iptm[di])
         except Exception:
             pass
     def row_of(key):
         mat = summary.get(key)
-        if not isinstance(mat, list) or di >= len(mat) or not isinstance(mat[di], list):
+        if (not isinstance(mat, list) or di is None or di >= len(mat)
+                or not isinstance(mat[di], list)):
             return [None, None, None]
         vals = []
-        for j in range(3):
+        for ch in ("A", "B", "C"):
+            ci = idx.get(ch)
+            if ci is None or ci >= len(mat[di]):
+                vals.append(None)
+                continue
             try:
-                vals.append(float(mat[di][j]))
+                vals.append(float(mat[di][ci]))
             except Exception:
                 vals.append(None)
         return vals
