@@ -30,3 +30,8 @@ The planned empty-MSA AF3 screen (`binder/af3/out`, 8-candidate pilot) failed to
 - Recommended experimental order: test `B_s301_r06` first (only Tier B candidate) against MT pMHC, WT pMHC, and P4A/P5A (AA) pMHC controls; include HLA-A*02:01-only and irrelevant-peptide pMHC controls. If WT binding is confirmed, use the candidate as an MT-binding scaffold for specificity maturation rather than advancing it as a selective binder.
 - Optional Arm C (21GJ conformation-control RFD4 campaign) was skipped to conserve GPU time; the 21GJ spec and prepared CIF remain available (`binder/rfd4/specs/p53_y220d_pmhc_21gj_armA.yaml`, `binder/rfd4/prepared/`).
 - Empty-MSA pilot outputs remain under `binder/af3/out`; they are retained as evidence of the target-folding failure and were not used for the final panel.
+
+## Additional documentation
+
+- Step-by-step task report and lessons: `docs/superpowers/reports/2026-12-30-p53-y220d-pmhc-minibinder-report.md`
+- Updated workflow plan with troubleshooting and rescue commands: `docs/superpowers/plans/2026-12-29-p53-y220d-pmhc-minibinder.md`
