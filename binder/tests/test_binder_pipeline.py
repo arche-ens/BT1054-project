@@ -372,6 +372,18 @@ class TestRankingLogic(unittest.TestCase):
         mt_contact = dict(mt, contact_P4_frac=0.0)
         self.assertEqual(mod.evaluate_candidate(rfd4, mt_contact, wt, aa, contrast, cofold, rosetta)["tier"], "Rejected")
 
+    def test_calibrated_native_pae_gate(self):
+        mod = self._mod()
+        rfd4, mt, wt, aa, contrast, cofold, rosetta = self._inputs()
+        mt_native = dict(mt, min_ipae_binder_to_target_median=15.42)
+        rejected = mod.evaluate_candidate(rfd4, mt_native, wt, aa, contrast, cofold, rosetta)
+        accepted = mod.evaluate_candidate(rfd4, mt_native, wt, aa, contrast, cofold, rosetta,
+                                          min_ipae_max=20.0)
+        self.assertEqual(rejected["tier"], "Rejected")
+        self.assertIn("min_ipae", rejected["reason"])
+        self.assertEqual(accepted["tier"], "A")
+        self.assertIn("native AF3 PAE", accepted["missing_evidence"])
+
     def test_cluster_cap_and_arm_balance(self):
         mod = self._mod()
         rows = []
@@ -381,6 +393,115 @@ class TestRankingLogic(unittest.TestCase):
         sel = mod.select_panel(rows, panel_size=12)
         self.assertLessEqual(len(sel), 2)
         self.assertEqual(len({r["cluster_id"] for r in sel}), 1)
+
+
+class TestLocalFoldMSAStats(unittest.TestCase):
+    def _mod(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("msa", ROOT / "bin" / "binder_localfold_msa_stats.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
+    def test_parse_a3m_and_query_length(self):
+        mod = self._mod()
+        with tempfile.TemporaryDirectory() as td:
+            a3m = Path(td) / "fold.a3m"
+            a3m.write_text(">query\nACDE\n>hit1\nAC-E\n")
+            st = mod.parse_a3m(a3m)
+        self.assertEqual(st["a3m_rows"], 2)
+        self.assertEqual(st["query"], "ACDE")
+        self.assertEqual(len(st["query"]), 4)
+        self.assertEqual(len(st["a3m_sha256"]), 64)
+
+    def test_query_must_match_job_sequences(self):
+        mod = self._mod()
+        job = {"sequences": [{"protein": {"id": "A", "sequence": "ACDE"}},
+                             {"protein": {"id": "D", "sequence": "FGH"}}]}
+        apo = {"sequences": [{"protein": {"id": "D", "sequence": "FGH"}}]}
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "j.json"
+            p.write_text(json.dumps(job))
+            pa = Path(td) / "apo.json"
+            pa.write_text(json.dumps(apo))
+            ok = mod.check_a3m_against_job(p, {"query": "ACDEFGH", "a3m_rows": 2})
+            bad = mod.check_a3m_against_job(p, {"query": "ACDEF", "a3m_rows": 2})
+            empty = mod.check_a3m_against_job(p, {"query": "ACDEFGH", "a3m_rows": 1})
+            apo_ok = mod.check_a3m_against_job(pa, {"query": "FGH", "a3m_rows": 1})
+        self.assertEqual(ok, "")
+        self.assertIn("query length", bad)
+        self.assertIn("too few rows", empty)
+        self.assertEqual(apo_ok, "")
+
+
+class TestLocalFoldQCAdapter(unittest.TestCase):
+    def _mod(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("qc", ROOT / "bin" / "binder_af3_qc.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
+    def test_parse_model_pdb_chains_and_plddt(self):
+        mod = self._mod()
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "fold_seed11_sample0.pdb"
+            p.write_text(
+                "ATOM      1  CA  GLY A   1       0.000   0.000   0.000  1.00 81.50           C\n"
+                "ATOM      2  CA  ALA D   1       1.000   2.000   3.000  1.00 90.25           C\n")
+            res = mod.parse_model_pdb(p)
+            res2 = mod.parse_model(p)
+        self.assertEqual(set(res.keys()), {("A", 1), ("D", 1)})
+        self.assertAlmostEqual(res[("A", 1)]["ca_plddt"], 81.5)
+        self.assertAlmostEqual(res[("D", 1)]["ca_plddt"], 90.25)
+        self.assertEqual(res[("D", 1)]["atoms"][0][0], "CA")
+        self.assertEqual(set(res2.keys()), set(res.keys()))
+
+    def test_localfold_seed_discovery_ignores_best_fold(self):
+        mod = self._mod()
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td) / "B_s301_r06_MT"
+            d.mkdir()
+            for name in ("fold.pdb", "fold_seed11_sample0.pdb", "fold_seed37_sample0.pdb"):
+                (d / name).write_text("")
+            found = mod.localfold_seed_models(d)
+        self.assertEqual([(s, k) for s, k, *_ in found], [(11, 0), (37, 0)])
+        self.assertTrue(all(Path(m).name.startswith("fold_seed") for _, _, m, *_ in found))
+
+    def test_localfold_summary_fields(self):
+        mod = self._mod()
+        summary = {"chain_ids": ["A", "B", "C", "D"],
+                   "chain_iptm": [0.7, 0.6, 0.5, 0.3],
+                   "chain_pair_iptm": [[0,0,0,0],[0,0,0,0],[0,0,0,0],[0.4,0.3,0.2,0.0]],
+                   "chain_pair_pae_min": [[0,0,0,0],[0,0,0,0],[0,0,0,0],[9.0,10.0,14.0,0.0]],
+                   "mean_plddt": 91.5}
+        got = mod.localfold_summary_fields(summary)
+        self.assertAlmostEqual(got["chain_iptm_D"], 0.3)
+        self.assertAlmostEqual(got["pair_iptm_D_C"], 0.2)
+        self.assertAlmostEqual(got["pair_pae_min_D_C"], 14.0)
+        self.assertAlmostEqual(got["mean_plddt"], 91.5)
+
+
+class TestLocalFoldPyMOL(unittest.TestCase):
+    def _mod(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("pym", ROOT / "bin" / "binder_pymol_sessions.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
+    def test_find_model_localfold_picks_best_seed(self):
+        mod = self._mod()
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td) / "cand_MT"
+            d.mkdir()
+            for seed, score in ((11, 0.5), (37, 0.9)):
+                (d / ("fold_seed%d_sample0.pdb" % seed)).write_text("")
+                (d / ("fold_seed%d_sample0_summary_confidences.json" % seed)).write_text(
+                    json.dumps({"ranking_score": score}))
+            (d / "fold.pdb").write_text("")
+            got = mod.find_model(Path(td), "cand", "MT", layout="localfold")
+        self.assertTrue(got and got.endswith("fold_seed37_sample0.pdb"))
 
 
 if __name__ == "__main__":
